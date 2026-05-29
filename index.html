@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8"><!--
+    Define la codificación UTF-8.
+    Permite usar caracteres especiales, emojis y símbolos sin errores de interpretación.
+    -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Portafolio y hoja de vida de Edwar Alexander Villada Mártin, alias Alex The Kreator.">
+    <title>Alex The Kreator | Portafolio</title>
+    <link rel="preload" href="assets/img/foto-portafolio.jpg" as="image"><!--
+    preload le dice al navegador que cargue este recurso antes de tiempo.
+    Se usa para optimizar rendimiento y reducir tiempo de carga de imágenes importantes.
+    as="image" especifica que el recurso es una imagen.
+    -->
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body data-page="inicio"><!--
+Body contiene todo el contenido visible de la página.
+data-page es un atributo personalizado usado normalmente para JavaScript o CSS dinámico.
+-->
+    <header class="site-header">
+        <nav class="navbar container">
+            <a class="brand" href="index.html" aria-label="Ir al inicio del portafolio">
+                <img src="assets/img/logo-personal-dev.png" alt="Logo personal de Alex The Kreator" class="brand__logo">
+                <span class="brand__text">Alex The Kreator</span>
+            </a>
+
+            <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-menu">
+                <span></span>
+                <span></span>
+                <span></span>
+                <span class="sr-only">Abrir menú</span>
+            </button>
+
+            <div class="nav-links" id="site-menu">
+                <a href="index.html" data-link="inicio">Inicio</a>
+                <a href="sobre-mi.html" data-link="sobre-mi">Sobre mí</a>
+                <a href="experiencia.html" data-link="experiencia">Experiencia</a>
+                <a href="proyectos.html" data-link="proyectos">Proyectos</a>
+                <a href="contacto.html" data-link="contacto">Contacto</a>
+            </div>
+
+            <button class="theme-toggle" type="button" aria-label="Activar modo oscuro" title="Cambiar entre modo día y noche">
+                <span class="theme-toggle__icon theme-toggle__icon--sun" aria-hidden="true">☀</span>
+                <span class="theme-toggle__icon theme-toggle__icon--moon" aria-hidden="true">☾</span>
+                <span class="sr-only">Cambiar tema</span>
+            </button>
+        </nav>
+    </header>
+<!--
+           Botón utilizado para alternar entre tema claro y oscuro.
+           title muestra texto emergente al pasar el mouse.
+           -->
+
+    <main>
+        . -->
+        <section class="hero section">
+            <div class="hero__background"><!--
+            Contenedor visual usado para efectos gráficos de fondo.
+            -->
+
+                <span class="hero__mesh hero__mesh--one"></span>
+                <span class="hero__mesh hero__mesh--two"></span>
+                <span class="hero__glow hero__glow--one"></span>
+                <span class="hero__glow hero__glow--two"></span>
+            </div>
+            <!--
+                 Estos span decorativos normalmente se estilizan con CSS
+                 usando gradientes, blur, opacity o animaciones.
+                 -->
+            <div class="container hero__content">
+                <div class="hero__text reveal reveal--delay-1">
+                    <p class="eyebrow">Backend Jr · DevOps · U.Compensar</p>
+                    <p class="hero__lead">Te presento mi mundo: sistemas, ideas y código escrito a altas horas de la noche.</p>
+                    <h1 class="hero__title">
+                        <span>Edwar</span>
+                        <span>Alexander</span>
+                        <span>Villada Mártin</span>
+                    </h1>
+                    <p class="hero__alias">Alias <strong>“El Velociraptor”</strong></p>
+                    <p class="hero__quote">“Código, Bugs, Monster rosao', Metal y daño psicológico por Java.”</p>
+                    <p class="hero__summary">
+                        Construyo soluciones backend con enfoque en <strong>Java</strong>, <strong>bases de datos</strong>,
+                        sistemas administrativos y aprendizaje continuo para seguir creciendo entre arquitectura,
+                        despliegue y buenas prácticas.
+                    </p>
+
+                    <div class="hero__actions">
+                        <a class="button button--primary" href="proyectos.html">Ver proyectos</a>
+                        <a class="button button--secondary" href="contacto.html">Hablemos ve</a>
+                    </div>
+
+                    <ul class="hero__highlights">
+                        <li>Bogotá, Colombia</li>
+                        <li>Java - JPA - PostgreSQL</li>
+                        <li>Backend Jr con visión DevOps</li>
+                    </ul>
+                </div>
+                <!--
+                    ul crea una lista no ordenada.
+                    -->
+
+                <div class="hero__visual reveal reveal--delay-3">
+                    <div class="portrait-card">
+                        <img src="assets/img/foto-portafolio.jpg" alt="Foto de perfil de Edwar Alexander Villada Martin" class="portrait-card__photo">
+                        <div class="portrait-card__badge">
+                            <span> Model: 97's</span>
+                            <span> Alex The Kreator v28.0</span>
+                            <span> </span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="section section--soft">
+            <div class="container">
+                <div class="section-heading reveal">
+                    <p class="eyebrow">Perfil</p>
+                    <h2>Desarrollo backend con criterio técnico y ganas de seguir aprendiendo</h2>
+                </div>
+
+                <div class="feature-grid">
+                    <article class="feature-card reveal">
+                        <h3>Backend funcional</h3>
+                        <p>
+                            Trabajo con lógica de negocio, validaciones, CRUD, estructuras de datos y
+                            organización de aplicaciones web orientadas a procesos reales.
+                        </p>
+                    </article>
+
+                    <article class="feature-card reveal">
+                        <h3>Base de datos y control</h3>
+                        <p>
+                            Me enfoco en conectar sistemas con <strong>PostgreSQL</strong>, consultas SQL,
+                            persistencia y modelado pensado para sistemas administrativos.
+                        </p>
+                    </article>
+
+                    <article class="feature-card reveal">
+                        <h3>Aprendizaje continuo</h3>
+                        <p>
+                            Sigo fortaleciendo mi ruta en Java, despliegue, automatización y visión DevOps
+                            para convertir ideas en productos más estables.
+                        </p>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <section class="section">
+            <div class="container callout reveal">
+                <div>
+                    <p class="eyebrow">Explora más</p>
+                    <h2>Vení y conocé mi experiencia, mis proyectos y la forma en la que estoy creciendo como desarrollador.</h2>
+                </div>
+                <div class="callout__actions">
+                    <a class="button button--secondary" href="sobre-mi.html">Sobre mí</a>
+                    <a class="button button--ghost" href="experiencia.html">Experiencia</a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container footer-content">
+            <div>
+                <p class="footer-title">Alex The Kreator</p>
+                <p>Desarrollador Backend Jr - DevOps desde Bogotá, Colombia.</p>
+            </div>
+            <div class="footer-links">
+                <a href="mailto:alexmartin_724@icloud.com">alexmartin_724@icloud.com</a>
+                <a href="https://github.com/alex-the-kreator" target="_blank" rel="noopener noreferrer">GitHub</a>
+                <a href="https://www.instagram.com/alex_martin724?igsh=MWQyOGdpMzE1Mndzaw%3D%3D&utm_source=qr" target="_blank" rel="noopener noreferrer">Instagram</a>
+            </div>
+        </div>
+    </footer>
+    <!--target="_blank" abre enlaces en nueva pestaña.
+             rel="noopener noreferrer" mejora seguridad y rendimiento.
+             -->
+    <script src="script.js"></script>
+</body>
+</html>

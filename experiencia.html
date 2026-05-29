@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!--
+   Configura el viewport para diseño responsive.
+   width=device-width adapta el ancho al dispositivo.
+   initial-scale=1.0 evita zoom automático al cargar.
+   -->
+    <meta name="description" content="Experiencia académica y habilidades de Alex The Kreator.">
+    <title>Experiencia | Alex The Kreator</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body data-page="experiencia">
+
+    <header class="site-header">
+        <nav class="navbar container">
+            <a class="brand" href="index.html" aria-label="Ir al inicio del portafolio">
+                <img src="assets/img/logo-personal-dev.png" alt="Logo personal de Alex The Kreator" class="brand__logo">
+                <span class="brand__text">Alex The Kreator</span>
+            </a>
+
+            <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-menu">
+                <span></span>
+                <span></span>
+                <span></span>
+                <span class="sr-only">Abrir menú</span>
+            </button>
+
+            <div class="nav-links" id="site-menu">
+                <a href="index.html" data-link="inicio">Inicio</a>
+                <a href="sobre-mi.html" data-link="sobre-mi">Sobre mí</a>
+                <a href="experiencia.html" data-link="experiencia">Experiencia</a>
+                <a href="proyectos.html" data-link="proyectos">Proyectos</a>
+                <a href="contacto.html" data-link="contacto">Contacto</a>
+                <!--
+                data-link es un atributo personalizado.
+                Puede usarse para detectar cuál enlace está activo.
+                -->
+            </div>
+
+            <button class="theme-toggle" type="button" aria-label="Activar modo oscuro" title="Cambiar entre modo día y noche">
+                <span class="theme-toggle__icon theme-toggle__icon--sun" aria-hidden="true">☀</span>
+                <span class="theme-toggle__icon theme-toggle__icon--moon" aria-hidden="true">☾</span>
+                <!--
+               aria-hidden="true" oculta estos elementos a lectores de pantalla
+               porque son decorativos.
+               -->
+                <span class="sr-only">Cambiar tema</span>
+            </button>
+        </nav>
+    </header>
+
+    <main>
+        <section class="page-hero section section--compact">
+            <div class="container narrow reveal">
+                <!--
+            reveal probablemente se usa para animaciones al hacer scroll.
+            narrow posiblemente limita el ancho del contenido.
+            -->
+                <p class="eyebrow">Experiencia académica</p>
+                <h1>Formación, habilidades y herramientas que respaldan mi perfil</h1>
+                <p>
+                    Mi camino se ha enfocado en construir una base sólida en desarrollo de software,
+                    con interés especial en backend, datos, lógica, estructuras y sistemas web administrativos.
+                </p>
+            </div>
+        </section>
+
+        <!-- Yo aquí organizo la información académica en tabla porque así se lee rápido y queda formal. -->
+        <section class="section">
+            <div class="container">
+                <div class="section-heading reveal">
+                    <p class="eyebrow">Formación</p>
+                    <h2>Ruta académica actual</h2>
+                </div>
+                <!--
+                    table crea tablas HTML para representar datos estructurados.
+                    -->
+                <div class="table-card reveal">
+                    <table class="experience-table">
+                        <thead>
+                            <tr>
+                                <th>Institución</th>
+                                <th>Programa</th>
+                                <th>Semestre</th>
+                                <th>Periodo</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Fundación Universitaria Compensar</td>
+                                <td>Ingeniería de Software</td>
+                                <td>4to semestre</td>
+                                <td>I-2026</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <section class="section section--soft">
+            <div class="container">
+                <div class="section-heading reveal">
+                    <p class="eyebrow">Logros</p>
+                    <h2>Certificaciones y aprendizajes destacados</h2>
+                </div>
+
+                <div class="timeline-grid">
+                    <article class="timeline-card reveal">
+                        <span class="timeline-card__year">2023</span>
+                        <h3>Data Science e Inteligencia Artificial</h3>
+                        <p>Fortalecimiento de bases analíticas y comprensión inicial del trabajo con datos.</p>
+                    </article>
+
+                    <article class="timeline-card reveal">
+                        <span class="timeline-card__year">2023</span>
+                        <h3>Java Fundamentals</h3>
+                        <p>Consolidación de fundamentos esenciales del lenguaje y lógica de programación.</p>
+                    </article>
+
+                    <article class="timeline-card reveal">
+                        <span class="timeline-card__year">2023</span>
+                        <h3>Introducción a Ciencia de Datos</h3>
+                        <p>Aproximación al análisis de datos, interpretación de información y pensamiento estructurado.</p>
+                    </article>
+
+                    <article class="timeline-card reveal">
+                        <span class="timeline-card__year">2026</span>
+                        <h3>Java Programming</h3>
+                        <p>Profundización técnica con orientación a desarrollo más robusto y aplicaciones reales.</p>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- convertimos las habilidades en tarjetas para que se vean mejor distribuidas y más dinámicas. -->
+        <section class="section">
+            <div class="container">
+                <div class="section-heading reveal">
+                    <p class="eyebrow">Habilidades</p>
+                    <h2>Herramientas, conocimientos y fortalezas personales</h2>
+                </div>
+
+                <div class="skills-layout">
+                    <article class="skill-panel reveal">
+                        <h3>Lenguajes y tecnologías</h3>
+                        <ul class="chip-list">
+                            <li>Java</li>
+                            <li>SQL</li>
+                            <li>HTML</li>
+                            <li>CSS</li>
+                            <li>JavaScript</li>
+                            <li>Programación web</li>
+                            <li>Bases de datos</li>
+                            <li>Estructuras de datos</li>
+                        </ul>
+                    </article>
+
+                    <article class="skill-panel reveal">
+                        <h3>Herramientas y entorno</h3>
+                        <ul class="chip-list">
+                            <li>GitHub</li>
+                            <li>IntelliJ IDEA</li>
+                            <li>PostgreSQL</li>
+                            <li>Postman</li>
+                            <li>Tomcat</li>
+                            <li>Análisis y diseño de sistemas</li>
+                            <li>UX/UI</li>
+                        </ul>
+                    </article>
+
+                    <article class="skill-panel reveal">
+                        <h3>Fortalezas personales</h3>
+                        <ul class="chip-list">
+                            <li>Resolución de problemas</li>
+                            <li>Persistencia</li>
+                            <li>Paciencia</li>
+                            <li>Adaptabilidad</li>
+                            <li>Autonomía</li>
+                            <li>Aprendizaje autodidacta</li>
+                        </ul>
+                    </article>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container footer-content">
+            <div>
+                <p class="footer-title">Alex The Kreator</p>
+                <p>Formación en evolución constante con foco en backend y desarrollo web.</p>
+            </div>
+            <div class="footer-links">
+                <a href="sobre-mi.html">Conocer perfil</a>
+                <a href="proyectos.html">Ver proyectos</a>
+                <a href="contacto.html">Contactar</a>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Proyectos de Alex The Kreator con enfoque en backend, arquitectura y despliegue.">
+    <title>Proyectos | Alex The Kreator</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body data-page="proyectos">
+    <header class="site-header">
+        <nav class="navbar container">
+            <a class="brand" href="index.html" aria-label="Ir al inicio del portafolio">
+                <img src="assets/img/logo-personal-dev.png" alt="Logo personal de Alex The Kreator" class="brand__logo">
+                <span class="brand__text">Alex The Kreator</span>
+            </a>
+
+            <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-menu">
+                <span></span>
+                <span></span>
+                <span></span>
+                <span class="sr-only">Abrir menú</span>
+            </button>
+
+            <div class="nav-links" id="site-menu">
+                <a href="index.html" data-link="inicio">Inicio</a>
+                <a href="sobre-mi.html" data-link="sobre-mi">Sobre mí</a>
+                <a href="experiencia.html" data-link="experiencia">Experiencia</a>
+                <a href="proyectos.html" data-link="proyectos">Proyectos</a>
+                <a href="contacto.html" data-link="contacto">Contacto</a>
+            </div>
+
+            <button class="theme-toggle" type="button" aria-label="Activar modo oscuro" title="Cambiar entre modo día y noche">
+                <span class="theme-toggle__icon theme-toggle__icon--sun" aria-hidden="true">☀</span>
+                <span class="theme-toggle__icon theme-toggle__icon--moon" aria-hidden="true">☾</span>
+                <span class="sr-only">Cambiar tema</span>
+            </button>
+        </nav>
+    </header>
+
+    <main>
+        <section class="page-hero section section--compact">
+            <div class="container narrow reveal">
+                <p class="eyebrow">Proyectos</p>
+                <h1>Soluciones reales donde he aplicado backend, datos y estructura</h1>
+                <p>
+                    Cada proyecto reúne arquitectura, lógica y tecnologías aplicadas para construir soluciones funcionales y escalables.
+                </p>
+            </div>
+        </section>
+
+        <section class="section">
+            <div class="container">
+                <div class="projects-grid">
+                    <article class="project-card reveal" data-project-card>
+                        <button class="project-card__trigger" type="button" aria-expanded="false">
+                            <span class="project-card__media">
+                                <img src="assets/img/logo-mascota-feliz.png" alt="Logo del proyecto Mascota Feliz">
+                            </span>
+                            <span class="project-card__content">
+                                <span class="eyebrow">Proyecto 1</span>
+                                <h2>Mascota Feliz</h2>
+                                <p>Sistema Web de Seguimiento Veterinario</p>
+                            </span>
+                        </button>
+
+                        <div class="project-card__details" hidden>
+                            <p>
+                                <strong>Descripción:</strong> Sistema web para gestionar información de una clínica veterinaria.
+                                Permite administrar propietarios, veterinarios y mascotas mediante una plataforma centralizada.
+                                Integra CRUD, sala de espera, actividad reciente y estructuras de datos como pilas, colas,
+                                búsqueda binaria y árboles binarios.
+                            </p>
+                            <p>
+                                <strong>Tecnologías:</strong> Java, JSP, Servlets, JDBC, PostgreSQL, Apache Tomcat 9,
+                                HTML5, CSS3, JavaScript básico, MVC, IntelliJ IDEA, pgAdmin, Figma y PowerShell.
+                            </p>
+                            <p>
+                                <strong>¿QUE QUÉ HICE?:</strong> Reestructuración de sistema existente, módulos CRUD, integración
+                                PostgreSQL, validaciones, mensajes, estructuras de datos aplicadas, rediseño visual,
+                                despliegue en Tomcat, documentación técnica, UML, modelado de base de datos y pruebas funcionales.
+                            </p>
+                            <a class="inline-link" href="https://github.com/alex-the-kreator/Mascota-feliz" target="_blank" rel="noopener noreferrer">Ver repositorio en GitHub</a>
+                        </div>
+                    </article>
+                    <!-- target="_blank" abre el enlace en nueva pestaña.
+                            rel="noopener noreferrer" mejora seguridad
+                            y evita acceso a la ventana original.
+                            -->
+                    <article class="project-card reveal" data-project-card>
+                        <button class="project-card__trigger" type="button" aria-expanded="false">
+                            <span class="project-card__media">
+                                <img src="assets/img/logo-escape-planner.png" alt="Logo del proyecto Escape Planner">
+                            </span>
+                            <span class="project-card__content">
+                                <span class="eyebrow">Proyecto 2</span>
+                                <h2>Escape Planner</h2>
+                                <p>Gestión y seguimiento de eventos especiales</p>
+                            </span>
+                        </button>
+
+                        <div class="project-card__details" hidden>
+                            <p>
+                                <strong>Descripción:</strong> Sistema web para gestionar y hacer seguimiento de eventos
+                                especiales para Escape Room Colombia. Centraliza clientes, eventos, tareas, pagos,
+                                documentos y bloqueos de horarios.
+                            </p>
+                            <p>
+                                <strong>Tecnologías:</strong> Java 21, Spring Boot 3.3.5, Spring MVC, Spring Data JPA,
+                                Hibernate, Spring Security, Jakarta Validation, Maven, Thymeleaf, HTML5, CSS3, Bootstrap,
+                                JavaScript, PostgreSQL, pgAdmin, REST API, IntelliJ IDEA, Git, GitHub, Postman,
+                                AWS EC2, Amazon RDS, Nginx, Linux Ubuntu Server, Security Groups, Load Balancer y VPC.
+                            </p>
+                            <p>
+                                <strong>¿QUE QUÉ HICE?:</strong> Análisis del problema, levantamiento de requerimientos,
+                                arquitectura, modelo relacional, backend Spring Boot, REST controllers, servicios,
+                                JPA/Hibernate, conexión PostgreSQL, módulo de clientes y eventos, validaciones,
+                                manejo de errores, dashboard, login visual, CRUD, pruebas con Postman,
+                                versionamiento GitHub y propuesta de despliegue cloud.
+                            </p>
+                            <a class="inline-link" href="https://github.com/alex-the-kreator/escape-planner" target="_blank" rel="noopener noreferrer">Ver repositorio en GitHub</a>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container footer-content">
+            <div>
+                <p class="footer-title">Alex The Kreator</p>
+                <p>Proyectos pensados para resolver procesos con estructura técnica y buena base funcional.</p>
+            </div>
+            <div class="footer-links">
+                <a href="experiencia.html">Ver habilidades</a>
+                <a href="contacto.html">Hablar conmigo</a>
+                <a href="index.html">Volver al inicio</a>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

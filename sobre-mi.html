@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">  <!-- Permite usar caracteres especiales como tildes y la ñ -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"> <!-- Hace que la página se adapte correctamente a celulares y tablets -->
+    <meta name="description" content="Conoce el perfil profesional de Edwar Alexander Villada Mártin, alias Alex The Kreator.">
+    <title>Sobre mí | Alex The Kreator</title>
+    <link rel="stylesheet" href="styles.css"> <!-- Aquí conectamos el archivo CSS para darle diseño a la página -->
+</head>
+<body data-page="sobre-mi">
+    <!-- En esta sección repito la navegación para que todas las páginas mantengan la misma experiencia de uso. -->
+    <header class="site-header">
+        <nav class="navbar container">
+            <a class="brand" href="index.html" aria-label="Ir al inicio del portafolio"><!-- Este enlace lleva al inicio del portafolio -->
+                <img src="assets/img/logo-personal-dev.png" alt="Logo personal de Alex The Kreator" class="brand__logo">
+                <span class="brand__text">Alex The Kreator</span>
+            </a>
+            <!-- Botón para abrir el menú en dispositivos móviles -->
+            <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-menu">
+                <span></span>
+                <span></span>
+                <span></span>
+                <span class="sr-only">Abrir menú</span>
+            </button>
+            <!-- Cada enlace lleva a una página distinta -->
+            <div class="nav-links" id="site-menu">
+                <a href="index.html" data-link="inicio">Inicio</a>
+                <a href="sobre-mi.html" data-link="sobre-mi">Sobre mí</a>
+                <a href="experiencia.html" data-link="experiencia">Experiencia</a>
+                <a href="proyectos.html" data-link="proyectos">Proyectos</a>
+                <a href="contacto.html" data-link="contacto">Contacto</a>
+            </div>
+            <!-- Botón para cambiar entre modo claro y oscuro -->
+            <button class="theme-toggle" type="button" aria-label="Activar modo oscuro" title="Cambiar entre modo día y noche">
+                <span class="theme-toggle__icon theme-toggle__icon--sun" aria-hidden="true">☀</span> <!-- Ícono del sol -->
+                <span class="theme-toggle__icon theme-toggle__icon--moon" aria-hidden="true">☾</span>
+                <span class="sr-only">Cambiar tema</span>
+            </button>
+        </nav>
+    </header>
+
+    <main>
+        <!-- Main contiene el contenido principal -->
+        <section class="page-hero section section--compact">
+            <div class="container narrow reveal">
+                <p class="eyebrow">Sobre mí</p>
+                <h1>Backend, orden técnico y evolución constante</h1>
+                <p>
+                    Soy <strong>Edwar Alexander Villada Mártin</strong>, también conocido como <em>Alex The Kreator</em>.
+                    Me encuentro construyendo mi camino como <mark>Desarrollador Backend Jr - DevOps</mark>,
+                    con especial interés en <strong>Java</strong>, <strong>bases de datos</strong>,
+                    sistemas administrativos y el aprendizaje autónomo.
+                </p>
+            </div>
+        </section>
+
+        <!-- Sección dividida en imagen y texto -->
+        <section class="section">
+            <div class="container split-layout">
+                <div class="split-layout__visual reveal">
+                    <div class="profile-frame">
+                        <img src="assets/img/foto-portafolio.jpg" alt="Retrato profesional de Alex The Kreator" class="profile-frame__image">
+                    </div>
+                </div>
+
+                <div class="split-layout__content reveal">
+                    <h2>Quién soy en este momento profesional</h2>
+                    <p>
+                        Disfruto desarrollar soluciones donde el software aporte <strong>organización, claridad y eficiencia</strong> a los procesos.
+                        Me interesa entender cómo se conectan la lógica del negocio, la persistencia de datos y la experiencia del
+                        usuario para construir aplicaciones funcionales y bien estructuradas.
+                    </p>
+                    <p>
+                        Actualmente enfoco mi crecimiento en el desarrollo <strong>backend, bases de datos, validaciones, estructuras de datos</strong>
+                        y buenas prácticas relacionadas con despliegue y mantenimiento de sistemas.
+                    </p>
+                    <p>
+                        Me interesa crecer en proyectos donde pueda combinar <mark>análisis</mark>, <mark>programación</mark> y
+                        <mark>mejora continua</mark>, especialmente en entornos con Java, bases de datos relacionales y
+                        sistemas administrativos bien estructurados.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <section class="section section--soft">
+            <div class="container">
+                <div class="section-heading reveal">
+                    <p class="eyebrow">Mi enfoque</p>
+                    <h2>Una base técnica con mentalidad de crecimiento</h2>
+                </div>
+
+                <div class="feature-grid">
+                    <article class="feature-card reveal">
+                        <h3>Java como columna vertebral</h3>
+                        <p>
+                            Estoy consolidando mi manejo de Java para crear módulos más claros, mantenibles y conectados
+                            con necesidades reales del negocio.
+                        </p>
+                    </article>
+
+                    <article class="feature-card reveal">
+                        <h3>Bases de datos y sistemas administrativos</h3>
+                        <p>
+                            Me siento cómodo trabajando con estructuras relacionales, consultas, integraciones y diseño
+                            de flujos para plataformas administrativas.
+                        </p>
+                    </article>
+
+                    <article class="feature-card reveal">
+                        <h3>Aprender sin soltar el ritmo</h3>
+                        <p>
+                            Valoro mucho el aprendizaje autodidacta, la constancia y la paciencia para resolver problemas
+                            sin perder el foco del objetivo.
+                        </p>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <section class="section">
+            <div class="container statement reveal">
+                <p class="statement__lead">Mi meta es seguir construyendo software sólido, útil y mejor pensado.</p>
+                <p>
+                    Quiero aportar en equipos donde el backend no solo funcione, sino que también esté bien entendido,
+                    documentado y listo para evolucionar.
+                </p>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container footer-content">
+            <div>
+                <p class="footer-title">Alex The Kreator</p>
+                <p>Backend Jr - DevOps con enfoque en Java, datos y mejora continua.</p>
+            </div>
+            <div class="footer-links">
+                <a href="mailto:alexmartin_724@icloud.com">alexmartin_724@icloud.com</a>
+                <a href="proyectos.html">Ver proyectos</a>
+                <a href="contacto.html">Ir a contacto</a>
+            </div>
+        </div>
+    </footer>
+    <!-- Conecto el archivo JavaScript -->
+    <script src="script.js"></script>
+</body>
+</html>

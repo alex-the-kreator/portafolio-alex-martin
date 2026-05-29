@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Contacto de Alex The Kreator, desarrollador backend jr - devops desde Bogotá.">
+    <title>Contacto | Alex The Kreator</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body data-page="contacto">
+
+    <header class="site-header">
+        <nav class="navbar container">
+            <a class="brand" href="index.html" aria-label="Ir al inicio del portafolio">
+                <img src="assets/img/logo-personal-dev.png" alt="Logo personal de Alex The Kreator" class="brand__logo">
+                <span class="brand__text">Alex The Kreator</span>
+            </a>
+
+            <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-menu">
+                <span></span>
+                <span></span>
+                <span></span>
+                <span class="sr-only">Abrir menú</span>
+            </button>
+
+            <div class="nav-links" id="site-menu">
+                <a href="index.html" data-link="inicio">Inicio</a>
+                <a href="sobre-mi.html" data-link="sobre-mi">Sobre mí</a>
+                <a href="experiencia.html" data-link="experiencia">Experiencia</a>
+                <a href="proyectos.html" data-link="proyectos">Proyectos</a>
+                <a href="contacto.html" data-link="contacto">Contacto</a>
+            </div>
+
+            <button class="theme-toggle" type="button" aria-label="Activar modo oscuro" title="Cambiar entre modo día y noche">
+                <span class="theme-toggle__icon theme-toggle__icon--sun" aria-hidden="true">☀</span>
+                <span class="theme-toggle__icon theme-toggle__icon--moon" aria-hidden="true">☾</span>
+                <span class="sr-only">Cambiar tema</span>
+            </button>
+        </nav>
+    </header>
+
+    <main>
+
+        <section class="page-hero section section--compact">
+            <div class="container narrow reveal">
+                <p class="eyebrow">Contacto</p>
+                <h1>Call meee, call me any, anytime🎶...es Blondie</h1>
+                <p>
+                    Si quieres hablar de proyectos, backend, ideas o simplemente conectar, aquí dejo un canal claro para escribirme.
+                </p>
+            </div>
+        </section>
+
+        <!-- Aquí separo el formulario para que la página se vea organizada y cómoda en desktop y móvil. -->
+        <section class="section">
+            <div class="container contact-layout">
+                <article class="contact-card reveal">
+                    <p class="eyebrow">Datos directos</p>
+                    <h2>Hablemos vé</h2>
+                    <ul class="contact-list">
+                        <li><strong>Correo:</strong> <a href="mailto:alexmartin_724@icloud.com">alexmartin_724@icloud.com</a></li>
+                        <li><strong>Teléfono:</strong> <a href="tel:+573014871097">301-487-1097</a></li>
+                        <li><strong>Ciudad:</strong> Bogotá, Colombia</li>
+                        <li><strong>GitHub:</strong> <a href="https://github.com/alex-the-kreator" target="_blank" rel="noopener noreferrer">github.com/alex-the-kreator</a></li>
+                        <li><strong>Instagram:</strong> <a href="https://www.instagram.com/alex_martin724?igsh=MWQyOGdpMzE1Mndzaw%3D%3D&utm_source=qr" target="_blank" rel="noopener noreferrer">@alex_martin724</a></li>
+                    </ul>
+                </article>
+
+                <article class="form-card reveal">
+                    <form class="contact-form" id="contact-form" novalidate>
+                        <div class="form-grid"> <!-- Grid para organizar los inputs -->
+                            <label>
+                                <span>Nombre</span>
+                                <input type="text" name="nombre" id="nombre" placeholder="Tu nombre" required>
+                            </label>
+
+                            <label>
+                                <span>Correo</span>
+                                <input type="email" name="correo" id="correo" placeholder="tu@correo.com" required>
+                            </label>
+                        </div>
+
+                        <label>
+                            <span>Asunto</span>
+                            <input type="text" name="asunto" id="asunto" placeholder="¿Sobre qué quieres hablar?" required>
+                        </label>
+
+                        <label>
+                            <span>Mensaje</span>
+                            <textarea name="mensaje" id="mensaje" rows="6" placeholder="Escribe tu mensaje aquí..." required></textarea>
+                        </label>
+
+                        <button class="button button--primary" type="submit">Enviar mensaje</button>
+                        <p class="form-feedback" id="form-feedback" role="status" aria-live="polite"></p>
+                    </form>
+                </article>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container footer-content">
+            <div>
+                <p class="footer-title">Alex The Kreator</p>
+                <p>Disponible para conectar, aprender y construir mejores soluciones.</p>
+            </div>
+            <div class="footer-links"> <!-- Links rápidos -->
+                <a href="mailto:alexmartin_724@icloud.com">Escribirme</a>
+                <a href="https://github.com/alex-the-kreator" target="_blank" rel="noopener noreferrer">GitHub</a>
+                <a href="https://www.instagram.com/alex_martin724?igsh=MWQyOGdpMzE1Mndzaw%3D%3D&utm_source=qr" target="_blank" rel="noopener noreferrer">Instagram</a>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

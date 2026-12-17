@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Escape Planner · Caso de estudio | Alex The Kreator</title>
+    <meta name="description" content="Desarrollé un sistema para que Escape Room Colombia gestione clientes, eventos especiales y documentos desde una misma aplicación.">
+    <link rel="canonical" href="https://alex-the-kreator.github.io/portafolio-alex-martin/proyectos/escape-planner.html">
+    <meta property="og:title" content="Escape Planner · Caso de estudio | Alex The Kreator">
+    <meta property="og:description" content="Desarrollé un sistema para que Escape Room Colombia gestione clientes, eventos especiales y documentos desde una misma aplicación.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://alex-the-kreator.github.io/portafolio-alex-martin/proyectos/escape-planner.html">
+    <meta property="og:image" content="https://alex-the-kreator.github.io/portafolio-alex-martin/assets/img/foto-portafolio.jpg">
+    <meta property="og:locale" content="es_CO">
+    <link rel="icon" href="../assets/icons/favicon.svg" type="image/svg+xml">
+    <script src="../script.js"></script>
+    <link rel="stylesheet" href="../styles.css">
+    <link rel="stylesheet" href="../assets/css/music-player.css">
+    <script defer src="../assets/js/music-data.js"></script>
+    <script defer src="../assets/js/spotify-player.js"></script>
+    <script defer src="../assets/js/screens.js"></script>
+
+</head>
+<body data-page="proyectos/escape-planner">
+    <a class="skip" href="#contenido">Saltar al contenido</a>
+    <!-- Mantengo enlaces reales para que las páginas también abran desde el disco. -->
+    <header class="site-header">
+        <nav class="navbar container" aria-label="Principal">
+            <a class="brand" href="../index.html" aria-label="Alex The Kreator, inicio">
+                <img src="../assets/img/logo-personal-dev.png" alt="" class="brand__logo">
+                <span class="brand__text">Alex The Kreator</span>
+            </a>
+            <button class="nav-toggle" type="button" aria-label="Menú principal" aria-expanded="false" aria-controls="site-menu"><svg class="icon menu" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg><svg class="icon close" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5l14 14M19 5 5 19"/></svg></button>
+            <div class="nav-links" id="site-menu">
+                <a href="../index.html">Inicio</a>
+                <a href="../sobre-mi.html">Perfil</a>
+                <a href="../experiencia.html">Experiencia</a>
+                <a href="../proyectos.html" aria-current="location">Proyectos</a>
+                <a href="../certificados.html">Certificados</a>
+                <a href="../contacto.html">Contacto</a>
+            </div>
+            <a class="nav-cv" href="../assets/cv/edwar-alexander-villada-cv.pdf" download aria-label="Descargar CV en PDF"><svg class="icon down" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg> CV</a>
+            <button class="theme-toggle" type="button" aria-label="Cambiar tema"><svg class="icon moon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.7 14A9 9 0 0 1 10 3.3 9 9 0 1 0 20.7 14Z"/></svg><svg class="icon sun" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M17 12a5 5 0 1 1-10 0 5 5 0 1 1 10 0ZM12 1v2m0 18v2M1 12h2m18 0h2M4 4l1.5 1.5m13 13L20 20M4 20l1.5-1.5m13-13L20 4"/></svg></button>
+        </nav>
+        <progress class="reading" aria-label="Progreso de lectura" max="1" value="0"></progress>
+    </header>
+    <main id="contenido" class="container">
+        <a class="inline-link" href="../proyectos.html"><svg class="icon back" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12H4l7-7m-7 7 7 7"/></svg> Todos los proyectos</a>
+        <article data-case="escape-planner">
+            <header class="project-card">
+                <div class="art escape-planner"><img src="../assets/img/logo-escape-planner.png" loading="lazy" alt="Logo de Escape Planner"></div>
+                <div>
+                    <p class="eyebrow">Aplicación empresarial</p>
+                    <h1>Escape Planner</h1>
+                    <p>Desarrollé un sistema para que Escape Room Colombia gestione clientes, eventos especiales y documentos desde una misma aplicación.</p>
+                    <p><strong>En producción · AWS</strong> · Desarrollo individual</p>
+                    <p>Java 21 · Spring Boot · PostgreSQL · AWS EC2 y RDS</p>
+                </div>
+            </header>
+            <section class="editorial reveal">
+                <h2>Contexto empresarial</h2>
+                <div><p>En Escape Room Colombia, una reserva para un evento especial exige coordinar la información del cliente con los detalles del evento y su documentación. Conocí ese proceso mientras administraba una sede.</p></div>
+            </section>
+            <section class="editorial reveal">
+                <h2>El problema</h2>
+                <div><p>El equipo necesitaba relacionar esos datos y consultar el avance de cada evento. También era necesario delimitar las acciones de cada usuario.</p></div>
+            </section>
+            <section class="editorial reveal">
+                <h2>La solución</h2>
+                <div><p>Construí una aplicación web en Java 21 y Spring Boot con vistas de servidor y APIs REST. Separé las reglas del negocio de la interfaz y de la persistencia.</p></div>
+            </section>
+            <section class="editorial reveal">
+                <h2>Arquitectura por capas</h2>
+                <div><p>Selecciona cada componente para recorrer el camino de una solicitud desde el navegador hasta la base de datos.</p><div class="diagram" aria-label="Componentes de la aplicación" role="group">
+            <button type="button" aria-pressed="true" aria-controls="layer" data-uso="Las vistas Thymeleaf entregan HTML, CSS, JavaScript y Bootstrap al navegador.">Navegador</button>
+            <svg viewBox="0 0 32 16" aria-hidden="true"><path d="M0 8H30L24 2M30 8L24 14" stroke="currentColor" stroke-width="2" fill="none"/></svg>
+            <button type="button" aria-pressed="false" aria-controls="layer" data-uso="Recibe las solicitudes web y actúa como proxy inverso hacia la aplicación Java.">Nginx</button>
+            <svg viewBox="0 0 32 16" aria-hidden="true"><path d="M0 8H30L24 2M30 8L24 14" stroke="currentColor" stroke-width="2" fill="none"/></svg>
+            <button type="button" aria-pressed="false" aria-controls="layer" data-uso="Los controladores reciben solicitudes REST y peticiones de vistas. Spring Security verifica el acceso y Jakarta Validation comprueba los datos de entrada.">Spring MVC</button>
+            <svg viewBox="0 0 32 16" aria-hidden="true"><path d="M0 8H30L24 2M30 8L24 14" stroke="currentColor" stroke-width="2" fill="none"/></svg>
+            <button type="button" aria-pressed="false" aria-controls="layer" data-uso="La capa de servicio aplica las reglas de negocio para gestionar clientes, eventos y documentos.">Servicios</button>
+            <svg viewBox="0 0 32 16" aria-hidden="true"><path d="M0 8H30L24 2M30 8L24 14" stroke="currentColor" stroke-width="2" fill="none"/></svg>
+            <button type="button" aria-pressed="false" aria-controls="layer" data-uso="Los repositorios Spring Data JPA utilizan Hibernate para traducir operaciones sobre entidades a consultas SQL.">JPA e Hibernate</button>
+            <svg viewBox="0 0 32 16" aria-hidden="true"><path d="M0 8H30L24 2M30 8L24 14" stroke="currentColor" stroke-width="2" fill="none"/></svg>
+            <button type="button" aria-pressed="false" aria-controls="layer" data-uso="La base relacional en Amazon RDS conserva los datos entre solicitudes y reinicios de la aplicación.">PostgreSQL</button>
+        </div>
+        <p id="layer" aria-live="polite">Las vistas Thymeleaf entregan HTML, CSS, JavaScript y Bootstrap al navegador.</p></div>
+            </section>
+            <section class="editorial reveal">
+                <h2>Módulos funcionales</h2>
+                <div><p>El sistema reúne clientes, eventos, usuarios y documentos. También incorporé notificaciones internas y la exportación de información en formato CSV.</p></div>
+            </section>
+            <section class="editorial reveal">
+                <h2>Seguridad aplicada</h2>
+                <div><p>Con Spring Security implementé autenticación y autorización por roles. Usé BCrypt para el hash de contraseñas, protección CSRF en los formularios y Jakarta Validation para validar entradas.</p></div>
+            </section>
+            <section class="editorial reveal">
+                <h2>Infraestructura y despliegue</h2>
+                <div><p>Preparé la aplicación con Maven y la desplegué en una instancia Linux de AWS EC2. Configuré Nginx, administré el servicio con systemd y utilicé SSH para la operación remota. PostgreSQL se ejecuta en Amazon RDS.</p></div>
+            </section>
+            <section class="editorial reveal">
+                <h2>Mi contribución</h2>
+                <div><p>Me encargué del análisis, el modelo de datos, el backend, las vistas y el despliegue. Empecé durante mis prácticas de febrero a junio de 2026 y amplié el sistema después.</p></div>
+            </section>
+            <section class="editorial reveal">
+                <h2>Aprendizajes técnicos</h2>
+                <div><p>Al diagnosticar fallos en producción aprendí a seguir una petición entre el proxy, el servicio y la base de datos. Revisar los registros me ayudó a localizar la capa donde se originaba cada problema.</p></div>
+            </section>
+            <!-- Solo muestro esta sección cuando hay capturas reales con su descripción. -->
+            <section id="screens" hidden><h2>Capturas de la aplicación</h2></section>
+            <section class="editorial">
+                <h2>Repositorio</h2>
+                <a class="inline-link" href="https://github.com/alex-the-kreator/escape-planner"><svg class="icon github" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 22v-4c-4 1-4-2-6-2m12 6v-3.5a3 3 0 0 0-.8-2.3C18 15.8 21 14.5 21 9a6 6 0 0 0-1.6-4.1 6 6 0 0 0-.2-3.4s-1.4-.4-4.1 1.4a14 14 0 0 0-6.2 0C6.2 1.1 4.8 1.5 4.8 1.5a6 6 0 0 0-.2 3.4A6 6 0 0 0 3 9c0 5.5 3 6.8 6.8 7.2a3 3 0 0 0-.8 2.3"/></svg> Repositorio en GitHub <svg class="icon out" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+            </section>
+        </article>
+    </main>
+    <footer class="site-footer">
+        <div class="container footer-content">
+            <a href="../index.html">Alex The Kreator</a>
+            <a href="mailto:villadaedwar@gmail.com">villadaedwar@gmail.com</a>
+            <div class="socials">
+    <a href="https://www.linkedin.com/in/alexander-m%C3%A1rtin-545bb2182/"><svg class="icon linkedin" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9h3v12H3ZM4.5 3a1.6 1.6 0 1 1 0 3.2 1.6 1.6 0 1 1 0-3.2ZM10 9h3v1.8C15 7.6 21 8 21 14v7h-3v-6.5c0-3.7-5-3.7-5 0V21h-3Z"/></svg> LinkedIn</a>
+    <a href="https://github.com/alex-the-kreator"><svg class="icon github" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 22v-4c-4 1-4-2-6-2m12 6v-3.5a3 3 0 0 0-.8-2.3C18 15.8 21 14.5 21 9a6 6 0 0 0-1.6-4.1 6 6 0 0 0-.2-3.4s-1.4-.4-4.1 1.4a14 14 0 0 0-6.2 0C6.2 1.1 4.8 1.5 4.8 1.5a6 6 0 0 0-.2 3.4A6 6 0 0 0 3 9c0 5.5 3 6.8 6.8 7.2a3 3 0 0 0-.8 2.3"/></svg> GitHub</a>
+</div>
+        </div>
+    </footer>
+</body>
+</html>

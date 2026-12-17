@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Certificados y cursos | Alex The Kreator</title>
+    <meta name="description" content="Siete certificados de cursos de Cisco Networking Academy, Oracle Academy y Platzi. Filtra por institución o área y consulta los PDF originales.">
+    <link rel="canonical" href="https://alex-the-kreator.github.io/portafolio-alex-martin/certificados.html">
+    <meta property="og:title" content="Certificados y cursos | Alex The Kreator">
+    <meta property="og:description" content="Siete certificados de cursos de Cisco Networking Academy, Oracle Academy y Platzi. Filtra por institución o área y consulta los PDF originales.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://alex-the-kreator.github.io/portafolio-alex-martin/certificados.html">
+    <meta property="og:image" content="https://alex-the-kreator.github.io/portafolio-alex-martin/assets/img/foto-portafolio.jpg">
+    <meta property="og:locale" content="es_CO">
+    <link rel="icon" href="assets/icons/favicon.svg" type="image/svg+xml">
+    <script src="script.js"></script>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="assets/css/music-player.css">
+    <script defer src="assets/js/music-data.js"></script>
+    <script defer src="assets/js/spotify-player.js"></script>
+    <script defer src="assets/js/certificates-data.js"></script>
+    <script defer src="assets/js/certificates.js"></script>
+
+</head>
+<body data-page="certificados">
+    <a class="skip" href="#contenido">Saltar al contenido</a>
+    <!-- Mantengo enlaces reales para que las páginas también abran desde el disco. -->
+    <header class="site-header">
+        <nav class="navbar container" aria-label="Principal">
+            <a class="brand" href="index.html" aria-label="Alex The Kreator, inicio">
+                <img src="assets/img/logo-personal-dev.png" alt="" class="brand__logo">
+                <span class="brand__text">Alex The Kreator</span>
+            </a>
+            <button class="nav-toggle" type="button" aria-label="Menú principal" aria-expanded="false" aria-controls="site-menu"><svg class="icon menu" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg><svg class="icon close" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5l14 14M19 5 5 19"/></svg></button>
+            <div class="nav-links" id="site-menu">
+                <a href="index.html">Inicio</a>
+                <a href="sobre-mi.html">Perfil</a>
+                <a href="experiencia.html">Experiencia</a>
+                <a href="proyectos.html">Proyectos</a>
+                <a href="certificados.html" aria-current="page">Certificados</a>
+                <a href="contacto.html">Contacto</a>
+            </div>
+            <a class="nav-cv" href="assets/cv/edwar-alexander-villada-cv.pdf" download aria-label="Descargar CV en PDF"><svg class="icon down" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg> CV</a>
+            <button class="theme-toggle" type="button" aria-label="Cambiar tema"><svg class="icon moon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.7 14A9 9 0 0 1 10 3.3 9 9 0 1 0 20.7 14Z"/></svg><svg class="icon sun" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M17 12a5 5 0 1 1-10 0 5 5 0 1 1 10 0ZM12 1v2m0 18v2M1 12h2m18 0h2M4 4l1.5 1.5m13 13L20 20M4 20l1.5-1.5m13-13L20 4"/></svg></button>
+        </nav>
+
+    </header>
+    <main id="contenido" class="container">
+        <header class="intro">
+            <p class="eyebrow">Formación complementaria</p>
+            <h1>Certificados<span class="dot">.</span></h1>
+            <p>Estos documentos acreditan la finalización de cursos. Las certificaciones profesionales oficiales requieren una acreditación distinta.</p>
+        </header>
+        <section aria-label="Galería documental">
+            <div class="filters">
+                <label>Categoría<select id="category"><option value="">Todas las categorías</option></select></label>
+                <label>Institución<select id="issuer"><option value="">Todas las instituciones</option></select></label>
+                <button class="inline-link" type="button" id="reset">Limpiar filtros</button>
+                <span id="count" role="status"></span>
+            </div>
+            <div class="gallery" id="gallery"></div>
+            <noscript>Activa JavaScript para consultar la galería o revisa la formación en mi CV.</noscript>
+        </section>
+        <section class="section editorial">
+            <h2>Otros cursos</h2>
+            <div><h3>Fundación Universitaria Compensar</h3><p>Excel avanzado · 48 horas</p><p>Power BI avanzado · 48 horas</p></div>
+        </section>
+        <!-- El diálogo nativo mantiene el foco dentro del visor y permite cerrar con Escape. -->
+        <dialog id="viewer" aria-labelledby="doc-title">
+            <div class="bar">
+                <span id="position" aria-live="polite"></span>
+                <button type="button" id="shrink" aria-label="Reducir"><svg class="icon minus" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16"/></svg></button>
+                <button type="button" id="zoom" aria-label="Restablecer zoom">100%</button>
+                <button type="button" id="grow" aria-label="Ampliar"><svg class="icon plus" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16M12 4v16"/></svg></button>
+                <button type="button" id="close" autofocus aria-label="Cerrar visor"><svg class="icon close" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5l14 14M19 5 5 19"/></svg></button>
+            </div>
+            <div id="canvas" tabindex="0" role="region" aria-label="Documento ampliable"><img id="document" alt=""></div>
+            <h2 id="doc-title" aria-live="polite"></h2>
+            <div class="bar">
+                <button type="button" id="prev" aria-label="Anterior"><svg class="icon back" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12H4l7-7m-7 7 7 7"/></svg></button>
+                <button type="button" id="next" aria-label="Siguiente"><svg class="icon arrow" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></button>
+                <a id="original" target="_blank" rel="noopener">Abrir PDF <svg class="icon out" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+                <a id="save" download>Descargar <svg class="icon down" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg></a>
+            </div>
+        </dialog>
+    </main>
+    <footer class="site-footer">
+        <div class="container footer-content">
+            <a href="index.html">Alex The Kreator</a>
+            <a href="mailto:villadaedwar@gmail.com">villadaedwar@gmail.com</a>
+            <div class="socials">
+    <a href="https://www.linkedin.com/in/alexander-m%C3%A1rtin-545bb2182/"><svg class="icon linkedin" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9h3v12H3ZM4.5 3a1.6 1.6 0 1 1 0 3.2 1.6 1.6 0 1 1 0-3.2ZM10 9h3v1.8C15 7.6 21 8 21 14v7h-3v-6.5c0-3.7-5-3.7-5 0V21h-3Z"/></svg> LinkedIn</a>
+    <a href="https://github.com/alex-the-kreator"><svg class="icon github" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 22v-4c-4 1-4-2-6-2m12 6v-3.5a3 3 0 0 0-.8-2.3C18 15.8 21 14.5 21 9a6 6 0 0 0-1.6-4.1 6 6 0 0 0-.2-3.4s-1.4-.4-4.1 1.4a14 14 0 0 0-6.2 0C6.2 1.1 4.8 1.5 4.8 1.5a6 6 0 0 0-.2 3.4A6 6 0 0 0 3 9c0 5.5 3 6.8 6.8 7.2a3 3 0 0 0-.8 2.3"/></svg> GitHub</a>
+</div>
+        </div>
+    </footer>
+</body>
+</html>

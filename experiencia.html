@@ -2,206 +2,105 @@
 <html lang="es">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <!--
-   Configura el viewport para diseño responsive.
-   width=device-width adapta el ancho al dispositivo.
-   initial-scale=1.0 evita zoom automático al cargar.
-   -->
-    <meta name="description" content="Experiencia académica y habilidades de Alex The Kreator.">
-    <title>Experiencia | Alex The Kreator</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Experiencia laboral y formación | Alex The Kreator</title>
+    <meta name="description" content="Trayectoria en Escape Room Colombia desde marzo de 2021 hasta diciembre de 2026. Desarrollo de software, administración de sede y formación.">
+    <link rel="canonical" href="https://alex-the-kreator.github.io/portafolio-alex-martin/experiencia.html">
+    <meta property="og:title" content="Experiencia laboral y formación | Alex The Kreator">
+    <meta property="og:description" content="Trayectoria en Escape Room Colombia desde marzo de 2021 hasta diciembre de 2026. Desarrollo de software, administración de sede y formación.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://alex-the-kreator.github.io/portafolio-alex-martin/experiencia.html">
+    <meta property="og:image" content="https://alex-the-kreator.github.io/portafolio-alex-martin/assets/img/foto-portafolio.jpg">
+    <meta property="og:locale" content="es_CO">
+    <link rel="icon" href="assets/icons/favicon.svg" type="image/svg+xml">
+    <script src="script.js"></script>
     <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="assets/css/music-player.css">
+    <script defer src="assets/js/music-data.js"></script>
+    <script defer src="assets/js/spotify-player.js"></script>
+
+
 </head>
 <body data-page="experiencia">
-
+    <a class="skip" href="#contenido">Saltar al contenido</a>
+    <!-- Mantengo enlaces reales para que las páginas también abran desde el disco. -->
     <header class="site-header">
-        <nav class="navbar container">
-            <a class="brand" href="index.html" aria-label="Ir al inicio del portafolio">
-                <img src="assets/img/logo-personal-dev.png" alt="Logo personal de Alex The Kreator" class="brand__logo">
+        <nav class="navbar container" aria-label="Principal">
+            <a class="brand" href="index.html" aria-label="Alex The Kreator, inicio">
+                <img src="assets/img/logo-personal-dev.png" alt="" class="brand__logo">
                 <span class="brand__text">Alex The Kreator</span>
             </a>
-
-            <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-menu">
-                <span></span>
-                <span></span>
-                <span></span>
-                <span class="sr-only">Abrir menú</span>
-            </button>
-
+            <button class="nav-toggle" type="button" aria-label="Menú principal" aria-expanded="false" aria-controls="site-menu"><svg class="icon menu" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg><svg class="icon close" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5l14 14M19 5 5 19"/></svg></button>
             <div class="nav-links" id="site-menu">
-                <a href="index.html" data-link="inicio">Inicio</a>
-                <a href="sobre-mi.html" data-link="sobre-mi">Sobre mí</a>
-                <a href="experiencia.html" data-link="experiencia">Experiencia</a>
-                <a href="proyectos.html" data-link="proyectos">Proyectos</a>
-                <a href="contacto.html" data-link="contacto">Contacto</a>
-                <!--
-                data-link es un atributo personalizado.
-                Puede usarse para detectar cuál enlace está activo.
-                -->
+                <a href="index.html">Inicio</a>
+                <a href="sobre-mi.html">Perfil</a>
+                <a href="experiencia.html" aria-current="page">Experiencia</a>
+                <a href="proyectos.html">Proyectos</a>
+                <a href="certificados.html">Certificados</a>
+                <a href="contacto.html">Contacto</a>
             </div>
-
-            <button class="theme-toggle" type="button" aria-label="Activar modo oscuro" title="Cambiar entre modo día y noche">
-                <span class="theme-toggle__icon theme-toggle__icon--sun" aria-hidden="true">☀</span>
-                <span class="theme-toggle__icon theme-toggle__icon--moon" aria-hidden="true">☾</span>
-                <!--
-               aria-hidden="true" oculta estos elementos a lectores de pantalla
-               porque son decorativos.
-               -->
-                <span class="sr-only">Cambiar tema</span>
-            </button>
+            <a class="nav-cv" href="assets/cv/edwar-alexander-villada-cv.pdf" download aria-label="Descargar CV en PDF"><svg class="icon down" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg> CV</a>
+            <button class="theme-toggle" type="button" aria-label="Cambiar tema"><svg class="icon moon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.7 14A9 9 0 0 1 10 3.3 9 9 0 1 0 20.7 14Z"/></svg><svg class="icon sun" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M17 12a5 5 0 1 1-10 0 5 5 0 1 1 10 0ZM12 1v2m0 18v2M1 12h2m18 0h2M4 4l1.5 1.5m13 13L20 20M4 20l1.5-1.5m13-13L20 4"/></svg></button>
         </nav>
+
     </header>
-
-    <main>
-        <section class="page-hero section section--compact">
-            <div class="container narrow reveal">
-                <!--
-            reveal probablemente se usa para animaciones al hacer scroll.
-            narrow posiblemente limita el ancho del contenido.
-            -->
-                <p class="eyebrow">Experiencia académica</p>
-                <h1>Formación, habilidades y herramientas que respaldan mi perfil</h1>
-                <p>
-                    Mi camino se ha enfocado en construir una base sólida en desarrollo de software,
-                    con interés especial en backend, datos, lógica, estructuras y sistemas web administrativos.
-                </p>
-            </div>
+    <main id="contenido" class="container">
+        <header class="intro">
+            <p class="eyebrow">Escape Room Colombia · Marzo de 2021 a diciembre de 2026</p>
+            <h1>Experiencia laboral<span class="dot">.</span></h1>
+            <p>Durante casi seis años trabajé con clientes, coordiné un equipo y desarrollé una aplicación para la empresa. Realicé las prácticas mientras administraba la sede.</p>
+        </header>
+        <!-- Uso detalles nativos para que los cargos se puedan abrir con el teclado incluso sin JavaScript. -->
+        <section class="timeline" aria-label="Cargos en Escape Room Colombia">
+            <details open>
+                <summary><span>Febrero a junio de 2026</span>Practicante de desarrollo de software</summary>
+                <ul>
+                    <li>Desarrollé Escape Planner de forma individual con Java, Spring Boot y PostgreSQL. Implementé APIs REST y persistencia con JPA e Hibernate.</li>
+                    <li>Incorporé autenticación, permisos por rol, BCrypt, protección CSRF y validaciones. Amplié la aplicación con notificaciones internas y exportaciones CSV.</li>
+                    <li>Desplegué el sistema en AWS EC2 y RDS con Linux, SSH, Nginx y systemd. Revisé los registros para diagnosticar fallos.</li>
+                </ul>
+                <a class="inline-link" href="proyectos/escape-planner.html">Explorar Escape Planner <svg class="icon arrow" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
+            </details>
+            <details>
+                <summary><span>Mayo de 2023 a diciembre de 2026</span>Administrador de sede</summary>
+                <ul>
+                    <li>Coordiné equipos de hasta 10 personas y supervisé la operación de las salas.</li>
+                    <li>Hice seguimiento a las metas comerciales y analicé indicadores de gestión.</li>
+                    <li>Preparé informes de ventas, variaciones y brechas en Power BI y los presenté a la junta directiva.</li>
+                </ul>
+            </details>
+            <details>
+                <summary><span>Marzo de 2021 a abril de 2023</span>Game Master</summary>
+                <p>Acompañé a los participantes, operé las experiencias de escape y resolví problemas durante las sesiones.</p>
+            </details>
         </section>
-
-        <!-- Yo aquí organizo la información académica en tabla porque así se lee rápido y queda formal. -->
-        <section class="section">
-            <div class="container">
-                <div class="section-heading reveal">
-                    <p class="eyebrow">Formación</p>
-                    <h2>Ruta académica actual</h2>
-                </div>
-                <!--
-                    table crea tablas HTML para representar datos estructurados.
-                    -->
-                <div class="table-card reveal">
-                    <table class="experience-table">
-                        <thead>
-                            <tr>
-                                <th>Institución</th>
-                                <th>Programa</th>
-                                <th>Semestre</th>
-                                <th>Periodo</th>
-                            </tr>
-                        </thead>
-                        <tbody>
-                            <tr>
-                                <td>Fundación Universitaria Compensar</td>
-                                <td>Ingeniería de Software</td>
-                                <td>4to semestre</td>
-                                <td>I-2026</td>
-                            </tr>
-                        </tbody>
-                    </table>
-                </div>
+        <section class="section reveal" id="formacion">
+            <p class="eyebrow">Estudios</p>
+            <h2>Formación académica</h2>
+            <div class="table-card" tabindex="0" role="region" aria-label="Formación académica, tabla desplazable">
+                <table class="experience-table">
+                    <caption class="sr-only">Programas, instituciones, estado y fechas de formación</caption>
+                    <thead><tr><th scope="col">Programa</th><th scope="col">Institución</th><th scope="col">Estado</th><th scope="col">Fechas</th></tr></thead>
+                    <tbody>
+                        <tr><th scope="row">Ingeniería de Software</th><td>Fundación Universitaria Compensar</td><td>En curso. Próximo a cursar sexto semestre.</td><td>Desde el segundo semestre de 2023</td></tr>
+                        <tr><th scope="row">Técnico Profesional en Desarrollo de Aplicaciones</th><td>Fundación Universitaria Compensar</td><td>Estudios finalizados. Diploma pendiente.</td><td>Entrega prevista para abril de 2027</td></tr>
+                        <tr><th scope="row">Tecnología en Desarrollo de Aplicaciones Web y Móviles</th><td>Fundación Universitaria Compensar</td><td>En curso</td><td>Finalización prevista para junio de 2027</td></tr>
+                        <tr><th scope="row">Tecnólogo en Entrenamiento Deportivo</th><td>Universidad CENDA</td><td>Graduado</td><td>2019</td></tr>
+                    </tbody>
+                </table>
             </div>
-        </section>
-
-        <section class="section section--soft">
-            <div class="container">
-                <div class="section-heading reveal">
-                    <p class="eyebrow">Logros</p>
-                    <h2>Certificaciones y aprendizajes destacados</h2>
-                </div>
-
-                <div class="timeline-grid">
-                    <article class="timeline-card reveal">
-                        <span class="timeline-card__year">2023</span>
-                        <h3>Data Science e Inteligencia Artificial</h3>
-                        <p>Fortalecimiento de bases analíticas y comprensión inicial del trabajo con datos.</p>
-                    </article>
-
-                    <article class="timeline-card reveal">
-                        <span class="timeline-card__year">2023</span>
-                        <h3>Java Fundamentals</h3>
-                        <p>Consolidación de fundamentos esenciales del lenguaje y lógica de programación.</p>
-                    </article>
-
-                    <article class="timeline-card reveal">
-                        <span class="timeline-card__year">2023</span>
-                        <h3>Introducción a Ciencia de Datos</h3>
-                        <p>Aproximación al análisis de datos, interpretación de información y pensamiento estructurado.</p>
-                    </article>
-
-                    <article class="timeline-card reveal">
-                        <span class="timeline-card__year">2026</span>
-                        <h3>Java Programming</h3>
-                        <p>Profundización técnica con orientación a desarrollo más robusto y aplicaciones reales.</p>
-                    </article>
-                </div>
-            </div>
-        </section>
-
-        <!-- convertimos las habilidades en tarjetas para que se vean mejor distribuidas y más dinámicas. -->
-        <section class="section">
-            <div class="container">
-                <div class="section-heading reveal">
-                    <p class="eyebrow">Habilidades</p>
-                    <h2>Herramientas, conocimientos y fortalezas personales</h2>
-                </div>
-
-                <div class="skills-layout">
-                    <article class="skill-panel reveal">
-                        <h3>Lenguajes y tecnologías</h3>
-                        <ul class="chip-list">
-                            <li>Java</li>
-                            <li>SQL</li>
-                            <li>HTML</li>
-                            <li>CSS</li>
-                            <li>JavaScript</li>
-                            <li>Programación web</li>
-                            <li>Bases de datos</li>
-                            <li>Estructuras de datos</li>
-                        </ul>
-                    </article>
-
-                    <article class="skill-panel reveal">
-                        <h3>Herramientas y entorno</h3>
-                        <ul class="chip-list">
-                            <li>GitHub</li>
-                            <li>IntelliJ IDEA</li>
-                            <li>PostgreSQL</li>
-                            <li>Postman</li>
-                            <li>Tomcat</li>
-                            <li>Análisis y diseño de sistemas</li>
-                            <li>UX/UI</li>
-                        </ul>
-                    </article>
-
-                    <article class="skill-panel reveal">
-                        <h3>Fortalezas personales</h3>
-                        <ul class="chip-list">
-                            <li>Resolución de problemas</li>
-                            <li>Persistencia</li>
-                            <li>Paciencia</li>
-                            <li>Adaptabilidad</li>
-                            <li>Autonomía</li>
-                            <li>Aprendizaje autodidacta</li>
-                        </ul>
-                    </article>
-                </div>
-            </div>
+            <a class="inline-link" href="certificados.html">Ver certificados y cursos <svg class="icon arrow" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
         </section>
     </main>
-
     <footer class="site-footer">
         <div class="container footer-content">
-            <div>
-                <p class="footer-title">Alex The Kreator</p>
-                <p>Formación en evolución constante con foco en backend y desarrollo web.</p>
-            </div>
-            <div class="footer-links">
-                <a href="sobre-mi.html">Conocer perfil</a>
-                <a href="proyectos.html">Ver proyectos</a>
-                <a href="contacto.html">Contactar</a>
-            </div>
+            <a href="index.html">Alex The Kreator</a>
+            <a href="mailto:villadaedwar@gmail.com">villadaedwar@gmail.com</a>
+            <div class="socials">
+    <a href="https://www.linkedin.com/in/alexander-m%C3%A1rtin-545bb2182/"><svg class="icon linkedin" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9h3v12H3ZM4.5 3a1.6 1.6 0 1 1 0 3.2 1.6 1.6 0 1 1 0-3.2ZM10 9h3v1.8C15 7.6 21 8 21 14v7h-3v-6.5c0-3.7-5-3.7-5 0V21h-3Z"/></svg> LinkedIn</a>
+    <a href="https://github.com/alex-the-kreator"><svg class="icon github" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 22v-4c-4 1-4-2-6-2m12 6v-3.5a3 3 0 0 0-.8-2.3C18 15.8 21 14.5 21 9a6 6 0 0 0-1.6-4.1 6 6 0 0 0-.2-3.4s-1.4-.4-4.1 1.4a14 14 0 0 0-6.2 0C6.2 1.1 4.8 1.5 4.8 1.5a6 6 0 0 0-.2 3.4A6 6 0 0 0 3 9c0 5.5 3 6.8 6.8 7.2a3 3 0 0 0-.8 2.3"/></svg> GitHub</a>
+</div>
         </div>
     </footer>
-
-    <script src="script.js"></script>
 </body>
 </html>

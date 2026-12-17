@@ -2,144 +2,91 @@
 <html lang="es">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Proyectos de Alex The Kreator con enfoque en backend, arquitectura y despliegue.">
-    <title>Proyectos | Alex The Kreator</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Proyectos de software | Alex The Kreator</title>
+    <meta name="description" content="Dos casos de desarrollo individual en Java. Escape Planner, en producción en AWS, y Mascota Feliz, aplicación veterinaria local en Tomcat.">
+    <link rel="canonical" href="https://alex-the-kreator.github.io/portafolio-alex-martin/proyectos.html">
+    <meta property="og:title" content="Proyectos de software | Alex The Kreator">
+    <meta property="og:description" content="Dos casos de desarrollo individual en Java. Escape Planner, en producción en AWS, y Mascota Feliz, aplicación veterinaria local en Tomcat.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://alex-the-kreator.github.io/portafolio-alex-martin/proyectos.html">
+    <meta property="og:image" content="https://alex-the-kreator.github.io/portafolio-alex-martin/assets/img/foto-portafolio.jpg">
+    <meta property="og:locale" content="es_CO">
+    <link rel="icon" href="assets/icons/favicon.svg" type="image/svg+xml">
+    <script src="script.js"></script>
     <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="assets/css/music-player.css">
+    <script defer src="assets/js/music-data.js"></script>
+    <script defer src="assets/js/spotify-player.js"></script>
+
+
 </head>
 <body data-page="proyectos">
+    <a class="skip" href="#contenido">Saltar al contenido</a>
+    <!-- Mantengo enlaces reales para que las páginas también abran desde el disco. -->
     <header class="site-header">
-        <nav class="navbar container">
-            <a class="brand" href="index.html" aria-label="Ir al inicio del portafolio">
-                <img src="assets/img/logo-personal-dev.png" alt="Logo personal de Alex The Kreator" class="brand__logo">
+        <nav class="navbar container" aria-label="Principal">
+            <a class="brand" href="index.html" aria-label="Alex The Kreator, inicio">
+                <img src="assets/img/logo-personal-dev.png" alt="" class="brand__logo">
                 <span class="brand__text">Alex The Kreator</span>
             </a>
-
-            <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-menu">
-                <span></span>
-                <span></span>
-                <span></span>
-                <span class="sr-only">Abrir menú</span>
-            </button>
-
+            <button class="nav-toggle" type="button" aria-label="Menú principal" aria-expanded="false" aria-controls="site-menu"><svg class="icon menu" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg><svg class="icon close" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5l14 14M19 5 5 19"/></svg></button>
             <div class="nav-links" id="site-menu">
-                <a href="index.html" data-link="inicio">Inicio</a>
-                <a href="sobre-mi.html" data-link="sobre-mi">Sobre mí</a>
-                <a href="experiencia.html" data-link="experiencia">Experiencia</a>
-                <a href="proyectos.html" data-link="proyectos">Proyectos</a>
-                <a href="contacto.html" data-link="contacto">Contacto</a>
+                <a href="index.html">Inicio</a>
+                <a href="sobre-mi.html">Perfil</a>
+                <a href="experiencia.html">Experiencia</a>
+                <a href="proyectos.html" aria-current="page">Proyectos</a>
+                <a href="certificados.html">Certificados</a>
+                <a href="contacto.html">Contacto</a>
             </div>
-
-            <button class="theme-toggle" type="button" aria-label="Activar modo oscuro" title="Cambiar entre modo día y noche">
-                <span class="theme-toggle__icon theme-toggle__icon--sun" aria-hidden="true">☀</span>
-                <span class="theme-toggle__icon theme-toggle__icon--moon" aria-hidden="true">☾</span>
-                <span class="sr-only">Cambiar tema</span>
-            </button>
+            <a class="nav-cv" href="assets/cv/edwar-alexander-villada-cv.pdf" download aria-label="Descargar CV en PDF"><svg class="icon down" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg> CV</a>
+            <button class="theme-toggle" type="button" aria-label="Cambiar tema"><svg class="icon moon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.7 14A9 9 0 0 1 10 3.3 9 9 0 1 0 20.7 14Z"/></svg><svg class="icon sun" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M17 12a5 5 0 1 1-10 0 5 5 0 1 1 10 0ZM12 1v2m0 18v2M1 12h2m18 0h2M4 4l1.5 1.5m13 13L20 20M4 20l1.5-1.5m13-13L20 4"/></svg></button>
         </nav>
+
     </header>
-
-    <main>
-        <section class="page-hero section section--compact">
-            <div class="container narrow reveal">
-                <p class="eyebrow">Proyectos</p>
-                <h1>Soluciones reales donde he aplicado backend, datos y estructura</h1>
-                <p>
-                    Cada proyecto reúne arquitectura, lógica y tecnologías aplicadas para construir soluciones funcionales y escalables.
-                </p>
-            </div>
-        </section>
-
-        <section class="section">
-            <div class="container">
-                <div class="projects-grid">
-                    <article class="project-card reveal" data-project-card>
-                        <button class="project-card__trigger" type="button" aria-expanded="false">
-                            <span class="project-card__media">
-                                <img src="assets/img/logo-mascota-feliz.png" alt="Logo del proyecto Mascota Feliz">
-                            </span>
-                            <span class="project-card__content">
-                                <span class="eyebrow">Proyecto 1</span>
-                                <h2>Mascota Feliz</h2>
-                                <p>Sistema Web de Seguimiento Veterinario</p>
-                            </span>
-                        </button>
-
-                        <div class="project-card__details" hidden>
-                            <p>
-                                <strong>Descripción:</strong> Sistema web para gestionar información de una clínica veterinaria.
-                                Permite administrar propietarios, veterinarios y mascotas mediante una plataforma centralizada.
-                                Integra CRUD, sala de espera, actividad reciente y estructuras de datos como pilas, colas,
-                                búsqueda binaria y árboles binarios.
-                            </p>
-                            <p>
-                                <strong>Tecnologías:</strong> Java, JSP, Servlets, JDBC, PostgreSQL, Apache Tomcat 9,
-                                HTML5, CSS3, JavaScript básico, MVC, IntelliJ IDEA, pgAdmin, Figma y PowerShell.
-                            </p>
-                            <p>
-                                <strong>¿QUE QUÉ HICE?:</strong> Reestructuración de sistema existente, módulos CRUD, integración
-                                PostgreSQL, validaciones, mensajes, estructuras de datos aplicadas, rediseño visual,
-                                despliegue en Tomcat, documentación técnica, UML, modelado de base de datos y pruebas funcionales.
-                            </p>
-                            <a class="inline-link" href="https://github.com/alex-the-kreator/Mascota-feliz" target="_blank" rel="noopener noreferrer">Ver repositorio en GitHub</a>
-                        </div>
-                    </article>
-                    <!-- target="_blank" abre el enlace en nueva pestaña.
-                            rel="noopener noreferrer" mejora seguridad
-                            y evita acceso a la ventana original.
-                            -->
-                    <article class="project-card reveal" data-project-card>
-                        <button class="project-card__trigger" type="button" aria-expanded="false">
-                            <span class="project-card__media">
-                                <img src="assets/img/logo-escape-planner.png" alt="Logo del proyecto Escape Planner">
-                            </span>
-                            <span class="project-card__content">
-                                <span class="eyebrow">Proyecto 2</span>
-                                <h2>Escape Planner</h2>
-                                <p>Gestión y seguimiento de eventos especiales</p>
-                            </span>
-                        </button>
-
-                        <div class="project-card__details" hidden>
-                            <p>
-                                <strong>Descripción:</strong> Sistema web para gestionar y hacer seguimiento de eventos
-                                especiales para Escape Room Colombia. Centraliza clientes, eventos, tareas, pagos,
-                                documentos y bloqueos de horarios.
-                            </p>
-                            <p>
-                                <strong>Tecnologías:</strong> Java 21, Spring Boot 3.3.5, Spring MVC, Spring Data JPA,
-                                Hibernate, Spring Security, Jakarta Validation, Maven, Thymeleaf, HTML5, CSS3, Bootstrap,
-                                JavaScript, PostgreSQL, pgAdmin, REST API, IntelliJ IDEA, Git, GitHub, Postman,
-                                AWS EC2, Amazon RDS, Nginx, Linux Ubuntu Server, Security Groups, Load Balancer y VPC.
-                            </p>
-                            <p>
-                                <strong>¿QUE QUÉ HICE?:</strong> Análisis del problema, levantamiento de requerimientos,
-                                arquitectura, modelo relacional, backend Spring Boot, REST controllers, servicios,
-                                JPA/Hibernate, conexión PostgreSQL, módulo de clientes y eventos, validaciones,
-                                manejo de errores, dashboard, login visual, CRUD, pruebas con Postman,
-                                versionamiento GitHub y propuesta de despliegue cloud.
-                            </p>
-                            <a class="inline-link" href="https://github.com/alex-the-kreator/escape-planner" target="_blank" rel="noopener noreferrer">Ver repositorio en GitHub</a>
-                        </div>
-                    </article>
+    <main id="contenido" class="container">
+        <header class="intro">
+            <p class="eyebrow">Casos de estudio</p>
+            <h1>Proyectos<span class="dot">.</span></h1>
+        </header>
+        <article class="project-card reveal">
+            <div class="art escape-planner"><img src="assets/img/logo-escape-planner.png" loading="lazy" alt="Logo de Escape Planner"></div>
+            <div>
+                <p class="eyebrow">01 / Aplicación empresarial</p>
+                <h2>Escape Planner</h2>
+                <p>Desarrollé un sistema para que Escape Room Colombia gestione clientes, eventos especiales y documentos desde una misma aplicación.</p>
+                <p><strong>En producción · AWS</strong><br>Desarrollo individual</p>
+                <p>Java 21 · Spring Boot · PostgreSQL · AWS EC2 y RDS</p>
+                <div class="hero__actions">
+                    <a class="button button--primary" href="proyectos/escape-planner.html" aria-label="Explorar proyecto Escape Planner">Explorar proyecto <svg class="icon arrow" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
+                    <a class="inline-link" href="https://github.com/alex-the-kreator/escape-planner"><svg class="icon github" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 22v-4c-4 1-4-2-6-2m12 6v-3.5a3 3 0 0 0-.8-2.3C18 15.8 21 14.5 21 9a6 6 0 0 0-1.6-4.1 6 6 0 0 0-.2-3.4s-1.4-.4-4.1 1.4a14 14 0 0 0-6.2 0C6.2 1.1 4.8 1.5 4.8 1.5a6 6 0 0 0-.2 3.4A6 6 0 0 0 3 9c0 5.5 3 6.8 6.8 7.2a3 3 0 0 0-.8 2.3"/></svg> Repositorio en GitHub <svg class="icon out" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
                 </div>
             </div>
-        </section>
+        </article>
+        <article class="project-card reveal">
+            <div class="art mascota-feliz"><img src="assets/img/logo-mascota-feliz.png" loading="lazy" alt="Logo de Mascota Feliz"></div>
+            <div>
+                <p class="eyebrow">02 / Proyecto académico</p>
+                <h2>Mascota Feliz</h2>
+                <p>Construí una aplicación de gestión veterinaria para registrar y consultar la información de propietarios, mascotas y veterinarios.</p>
+                <p><strong>Ejecución local · Tomcat</strong><br>Desarrollo individual</p>
+                <p>Java · JSP · Servlets · JDBC · MySQL · Tomcat</p>
+                <div class="hero__actions">
+                    <a class="button button--primary" href="proyectos/mascota-feliz.html" aria-label="Explorar proyecto Mascota Feliz">Explorar proyecto <svg class="icon arrow" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
+                    <a class="inline-link" href="https://github.com/alex-the-kreator/Mascota-feliz"><svg class="icon github" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 22v-4c-4 1-4-2-6-2m12 6v-3.5a3 3 0 0 0-.8-2.3C18 15.8 21 14.5 21 9a6 6 0 0 0-1.6-4.1 6 6 0 0 0-.2-3.4s-1.4-.4-4.1 1.4a14 14 0 0 0-6.2 0C6.2 1.1 4.8 1.5 4.8 1.5a6 6 0 0 0-.2 3.4A6 6 0 0 0 3 9c0 5.5 3 6.8 6.8 7.2a3 3 0 0 0-.8 2.3"/></svg> Repositorio en GitHub <svg class="icon out" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+                </div>
+            </div>
+        </article>
     </main>
-
     <footer class="site-footer">
         <div class="container footer-content">
-            <div>
-                <p class="footer-title">Alex The Kreator</p>
-                <p>Proyectos pensados para resolver procesos con estructura técnica y buena base funcional.</p>
-            </div>
-            <div class="footer-links">
-                <a href="experiencia.html">Ver habilidades</a>
-                <a href="contacto.html">Hablar conmigo</a>
-                <a href="index.html">Volver al inicio</a>
-            </div>
+            <a href="index.html">Alex The Kreator</a>
+            <a href="mailto:villadaedwar@gmail.com">villadaedwar@gmail.com</a>
+            <div class="socials">
+    <a href="https://www.linkedin.com/in/alexander-m%C3%A1rtin-545bb2182/"><svg class="icon linkedin" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9h3v12H3ZM4.5 3a1.6 1.6 0 1 1 0 3.2 1.6 1.6 0 1 1 0-3.2ZM10 9h3v1.8C15 7.6 21 8 21 14v7h-3v-6.5c0-3.7-5-3.7-5 0V21h-3Z"/></svg> LinkedIn</a>
+    <a href="https://github.com/alex-the-kreator"><svg class="icon github" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 22v-4c-4 1-4-2-6-2m12 6v-3.5a3 3 0 0 0-.8-2.3C18 15.8 21 14.5 21 9a6 6 0 0 0-1.6-4.1 6 6 0 0 0-.2-3.4s-1.4-.4-4.1 1.4a14 14 0 0 0-6.2 0C6.2 1.1 4.8 1.5 4.8 1.5a6 6 0 0 0-.2 3.4A6 6 0 0 0 3 9c0 5.5 3 6.8 6.8 7.2a3 3 0 0 0-.8 2.3"/></svg> GitHub</a>
+</div>
         </div>
     </footer>
-
-    <script src="script.js"></script>
 </body>
 </html>

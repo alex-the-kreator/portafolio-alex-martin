@@ -1,148 +1,222 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-    <meta charset="UTF-8">  <!-- Permite usar caracteres especiales como tildes y la ñ -->
-    <meta name="viewport" content="width=device-width, initial-scale=1.0"> <!-- Hace que la página se adapte correctamente a celulares y tablets -->
-    <meta name="description" content="Conoce el perfil profesional de Edwar Alexander Villada Mártin, alias Alex The Kreator.">
-    <title>Sobre mí | Alex The Kreator</title>
-    <link rel="stylesheet" href="styles.css"> <!-- Aquí conectamos el archivo CSS para darle diseño a la página -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Perfil profesional y tecnologías | Alex The Kreator</title>
+    <meta name="description" content="Perfil de Edwar Alexander Villada Mártin, desarrollador Java Backend Junior. Aplicaciones web, datos, seguridad y operación en AWS.">
+    <link rel="canonical" href="https://alex-the-kreator.github.io/portafolio-alex-martin/sobre-mi.html">
+    <meta property="og:title" content="Perfil profesional y tecnologías | Alex The Kreator">
+    <meta property="og:description" content="Perfil de Edwar Alexander Villada Mártin, desarrollador Java Backend Junior. Aplicaciones web, datos, seguridad y operación en AWS.">
+    <meta property="og:type" content="profile">
+    <meta property="og:url" content="https://alex-the-kreator.github.io/portafolio-alex-martin/sobre-mi.html">
+    <meta property="og:image" content="https://alex-the-kreator.github.io/portafolio-alex-martin/assets/img/foto-portafolio.jpg">
+    <meta property="og:locale" content="es_CO">
+    <link rel="icon" href="assets/icons/favicon.svg" type="image/svg+xml">
+    <script src="script.js"></script>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="assets/css/music-player.css">
+    <script defer src="assets/js/music-data.js"></script>
+    <script defer src="assets/js/spotify-player.js"></script>
+
+    <script type="application/ld+json">{
+    "@context": "https://schema.org",
+    "@type": "ProfilePage",
+    "url": "https://alex-the-kreator.github.io/portafolio-alex-martin/sobre-mi.html",
+    "mainEntity": {
+        "@type": "Person",
+        "@id": "https://alex-the-kreator.github.io/portafolio-alex-martin/#edwar",
+        "name": "Edwar Alexander Villada Mártin",
+        "alternateName": "Alex The Kreator",
+        "jobTitle": "Desarrollador Java Backend Junior",
+        "url": "https://alex-the-kreator.github.io/portafolio-alex-martin/",
+        "image": "https://alex-the-kreator.github.io/portafolio-alex-martin/assets/img/foto-portafolio.jpg",
+        "email": "villadaedwar@gmail.com",
+        "sameAs": [
+            "https://www.linkedin.com/in/alexander-m%C3%A1rtin-545bb2182/",
+            "https://github.com/alex-the-kreator"
+        ],
+        "address": {
+            "@type": "PostalAddress",
+            "addressLocality": "Bogotá",
+            "addressCountry": "CO"
+        },
+        "knowsLanguage": [
+            "es",
+            "en"
+        ]
+    }
+}</script>
 </head>
 <body data-page="sobre-mi">
-    <!-- En esta sección repito la navegación para que todas las páginas mantengan la misma experiencia de uso. -->
+    <a class="skip" href="#contenido">Saltar al contenido</a>
+    <!-- Mantengo enlaces reales para que las páginas también abran desde el disco. -->
     <header class="site-header">
-        <nav class="navbar container">
-            <a class="brand" href="index.html" aria-label="Ir al inicio del portafolio"><!-- Este enlace lleva al inicio del portafolio -->
-                <img src="assets/img/logo-personal-dev.png" alt="Logo personal de Alex The Kreator" class="brand__logo">
+        <nav class="navbar container" aria-label="Principal">
+            <a class="brand" href="index.html" aria-label="Alex The Kreator, inicio">
+                <img src="assets/img/logo-personal-dev.png" alt="" class="brand__logo">
                 <span class="brand__text">Alex The Kreator</span>
             </a>
-            <!-- Botón para abrir el menú en dispositivos móviles -->
-            <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-menu">
-                <span></span>
-                <span></span>
-                <span></span>
-                <span class="sr-only">Abrir menú</span>
-            </button>
-            <!-- Cada enlace lleva a una página distinta -->
+            <button class="nav-toggle" type="button" aria-label="Menú principal" aria-expanded="false" aria-controls="site-menu"><svg class="icon menu" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg><svg class="icon close" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5l14 14M19 5 5 19"/></svg></button>
             <div class="nav-links" id="site-menu">
-                <a href="index.html" data-link="inicio">Inicio</a>
-                <a href="sobre-mi.html" data-link="sobre-mi">Sobre mí</a>
-                <a href="experiencia.html" data-link="experiencia">Experiencia</a>
-                <a href="proyectos.html" data-link="proyectos">Proyectos</a>
-                <a href="contacto.html" data-link="contacto">Contacto</a>
+                <a href="index.html">Inicio</a>
+                <a href="sobre-mi.html" aria-current="page">Perfil</a>
+                <a href="experiencia.html">Experiencia</a>
+                <a href="proyectos.html">Proyectos</a>
+                <a href="certificados.html">Certificados</a>
+                <a href="contacto.html">Contacto</a>
             </div>
-            <!-- Botón para cambiar entre modo claro y oscuro -->
-            <button class="theme-toggle" type="button" aria-label="Activar modo oscuro" title="Cambiar entre modo día y noche">
-                <span class="theme-toggle__icon theme-toggle__icon--sun" aria-hidden="true">☀</span> <!-- Ícono del sol -->
-                <span class="theme-toggle__icon theme-toggle__icon--moon" aria-hidden="true">☾</span>
-                <span class="sr-only">Cambiar tema</span>
-            </button>
+            <a class="nav-cv" href="assets/cv/edwar-alexander-villada-cv.pdf" download aria-label="Descargar CV en PDF"><svg class="icon down" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg> CV</a>
+            <button class="theme-toggle" type="button" aria-label="Cambiar tema"><svg class="icon moon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.7 14A9 9 0 0 1 10 3.3 9 9 0 1 0 20.7 14Z"/></svg><svg class="icon sun" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M17 12a5 5 0 1 1-10 0 5 5 0 1 1 10 0ZM12 1v2m0 18v2M1 12h2m18 0h2M4 4l1.5 1.5m13 13L20 20M4 20l1.5-1.5m13-13L20 4"/></svg></button>
         </nav>
+
     </header>
-
-    <main>
-        <!-- Main contiene el contenido principal -->
-        <section class="page-hero section section--compact">
-            <div class="container narrow reveal">
-                <p class="eyebrow">Sobre mí</p>
-                <h1>Backend, orden técnico y evolución constante</h1>
-                <p>
-                    Soy <strong>Edwar Alexander Villada Mártin</strong>, también conocido como <em>Alex The Kreator</em>.
-                    Me encuentro construyendo mi camino como <mark>Desarrollador Backend Jr - DevOps</mark>,
-                    con especial interés en <strong>Java</strong>, <strong>bases de datos</strong>,
-                    sistemas administrativos y el aprendizaje autónomo.
-                </p>
+    <main id="contenido" class="container">
+        <section class="split-layout">
+            <div>
+                <p class="eyebrow">Perfil · Alex The Kreator</p>
+                <h1>De la operación al código<span class="dot">.</span></h1>
+                <p>Soy <strong>Edwar Alexander Villada Mártin</strong>. Desarrollo APIs REST y aplicaciones web con Java, Spring Boot y SQL.</p>
+                <p>En casi seis años en Escape Room Colombia conocí el trabajo de una sede desde dos perspectivas. Primero atendí a los jugadores. Después coordiné al equipo y analicé los resultados de la operación.</p>
+                <p>Mientras administraba la sede, hice mis prácticas de desarrollo. Construí <a class="inline-link" href="proyectos/escape-planner.html">Escape Planner</a> y lo desplegué en AWS para uso en producción.</p>
             </div>
+            <img class="profile-frame" src="assets/img/foto-portafolio.jpg" alt="Edwar Villada, Alex The Kreator">
         </section>
-
-        <!-- Sección dividida en imagen y texto -->
-        <section class="section">
-            <div class="container split-layout">
-                <div class="split-layout__visual reveal">
-                    <div class="profile-frame">
-                        <img src="assets/img/foto-portafolio.jpg" alt="Retrato profesional de Alex The Kreator" class="profile-frame__image">
+        <section id="stack" class="section">
+            <p class="eyebrow">Stack tecnológico</p>
+            <h2>Qué uso y dónde</h2>
+            <p>Selecciona una tecnología para ver cómo la he utilizado o estudiado.</p>
+            <div class="stack">
+                <section>
+                    <h3><svg class="icon code" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 6l-6 6 6 6M17 6l6 6-6 6M14 3l-4 18"/></svg> Backend</h3>
+                    <div class="chip-list">
+                        <button type="button" aria-pressed="true" aria-controls="uso-0" data-uso="En ambos proyectos programé la lógica de negocio en Java. Usé Java 21 en Escape Planner.">Java</button>
+                        <button type="button" aria-pressed="false" aria-controls="uso-0" data-uso="Organicé los servicios y el arranque de Escape Planner.">Spring Boot</button>
+                        <button type="button" aria-pressed="false" aria-controls="uso-0" data-uso="Conecté las solicitudes web con los controladores y vistas de Escape Planner.">Spring MVC</button>
+                        <button type="button" aria-pressed="false" aria-controls="uso-0" data-uso="Implementé operaciones para gestionar datos de Escape Planner desde clientes HTTP.">APIs REST</button>
+                        <button type="button" aria-pressed="false" aria-controls="uso-0" data-uso="Modelé propietarios, mascotas y veterinarios como objetos en Mascota Feliz.">POO</button>
                     </div>
-                </div>
-
-                <div class="split-layout__content reveal">
-                    <h2>Quién soy en este momento profesional</h2>
-                    <p>
-                        Disfruto desarrollar soluciones donde el software aporte <strong>organización, claridad y eficiencia</strong> a los procesos.
-                        Me interesa entender cómo se conectan la lógica del negocio, la persistencia de datos y la experiencia del
-                        usuario para construir aplicaciones funcionales y bien estructuradas.
-                    </p>
-                    <p>
-                        Actualmente enfoco mi crecimiento en el desarrollo <strong>backend, bases de datos, validaciones, estructuras de datos</strong>
-                        y buenas prácticas relacionadas con despliegue y mantenimiento de sistemas.
-                    </p>
-                    <p>
-                        Me interesa crecer en proyectos donde pueda combinar <mark>análisis</mark>, <mark>programación</mark> y
-                        <mark>mejora continua</mark>, especialmente en entornos con Java, bases de datos relacionales y
-                        sistemas administrativos bien estructurados.
-                    </p>
-                </div>
+                    <p id="uso-0" aria-live="polite">En ambos proyectos programé la lógica de negocio en Java. Usé Java 21 en Escape Planner.</p>
+                </section>
+                <section>
+                    <h3><svg class="icon db" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5a9 3 0 1 0 18 0 9 3 0 1 0-18 0Zm0 0v14a9 3 0 0 0 18 0V5M3 12a9 3 0 0 0 18 0"/></svg> Persistencia</h3>
+                    <div class="chip-list">
+                        <button type="button" aria-pressed="true" aria-controls="uso-1" data-uso="Mapeé entidades del modelo relacional con Spring Data JPA en Escape Planner.">JPA</button>
+                        <button type="button" aria-pressed="false" aria-controls="uso-1" data-uso="Lo usé como proveedor de persistencia de JPA en Escape Planner.">Hibernate</button>
+                        <button type="button" aria-pressed="false" aria-controls="uso-1" data-uso="Conecté los DAO de Mascota Feliz con MySQL.">JDBC</button>
+                        <button type="button" aria-pressed="false" aria-controls="uso-1" data-uso="Consulté y actualicé datos relacionales en ambos proyectos.">SQL</button>
+                        <button type="button" aria-pressed="false" aria-controls="uso-1" data-uso="Almacené los datos de Escape Planner en Amazon RDS.">PostgreSQL</button>
+                        <button type="button" aria-pressed="false" aria-controls="uso-1" data-uso="Guardé las fichas de mascotas y propietarios de Mascota Feliz.">MySQL</button>
+                    </div>
+                    <p id="uso-1" aria-live="polite">Mapeé entidades del modelo relacional con Spring Data JPA en Escape Planner.</p>
+                </section>
+                <section>
+                    <h3><svg class="icon web" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 4h20v16H2ZM2 9h20M6 6.5h1"/></svg> Frontend</h3>
+                    <div class="chip-list">
+                        <button type="button" aria-pressed="true" aria-controls="uso-2" data-uso="Estructuré las páginas y los formularios de este sitio.">HTML</button>
+                        <button type="button" aria-pressed="false" aria-controls="uso-2" data-uso="Diseñé los temas y las composiciones adaptables del portafolio.">CSS</button>
+                        <button type="button" aria-pressed="false" aria-controls="uso-2" data-uso="Programé los filtros y el visor de certificados de este sitio.">JavaScript</button>
+                        <button type="button" aria-pressed="false" aria-controls="uso-2" data-uso="Rendericé las vistas de Escape Planner desde el servidor.">Thymeleaf</button>
+                        <button type="button" aria-pressed="false" aria-controls="uso-2" data-uso="Lo usé para la interfaz de Escape Planner.">Bootstrap</button>
+                    </div>
+                    <p id="uso-2" aria-live="polite">Estructuré las páginas y los formularios de este sitio.</p>
+                </section>
+                <section>
+                    <h3><svg class="icon cloud" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 19H6A5 5 0 0 1 5 9a7 7 0 0 1 14 1 4.5 4.5 0 0 1-1 9h-2m-4 2V11m-3 3 3-3 3 3"/></svg> Cloud y operación</h3>
+                    <div class="chip-list">
+                        <button type="button" aria-pressed="true" aria-controls="uso-3" data-uso="Ejecuté Escape Planner en una instancia de Linux.">AWS EC2</button>
+                        <button type="button" aria-pressed="false" aria-controls="uso-3" data-uso="Usé el servicio administrado de AWS para la base PostgreSQL.">RDS</button>
+                        <button type="button" aria-pressed="false" aria-controls="uso-3" data-uso="Configuré el entorno de ejecución de Escape Planner.">Linux</button>
+                        <button type="button" aria-pressed="false" aria-controls="uso-3" data-uso="Administré la instancia de EC2 de forma remota.">SSH</button>
+                        <button type="button" aria-pressed="false" aria-controls="uso-3" data-uso="Configuré el proxy inverso de Escape Planner.">Nginx</button>
+                        <button type="button" aria-pressed="false" aria-controls="uso-3" data-uso="Gestioné la aplicación como servicio y revisé sus registros.">systemd</button>
+                    </div>
+                    <p id="uso-3" aria-live="polite">Ejecuté Escape Planner en una instancia de Linux.</p>
+                </section>
+                <section>
+                    <h3><svg class="icon shield" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 3 6q0 13 9 16 9-3 9-16ZM8 12l3 3 5-6"/></svg> Seguridad</h3>
+                    <div class="chip-list">
+                        <button type="button" aria-pressed="true" aria-controls="uso-4" data-uso="Gestioné el acceso de usuarios de Escape Planner.">Spring Security</button>
+                        <button type="button" aria-pressed="false" aria-controls="uso-4" data-uso="Protegí las contraseñas mediante hash en Escape Planner.">BCrypt</button>
+                        <button type="button" aria-pressed="false" aria-controls="uso-4" data-uso="Apliqué protección CSRF a los formularios de Escape Planner.">CSRF</button>
+                        <button type="button" aria-pressed="false" aria-controls="uso-4" data-uso="Restringí acciones según el rol del usuario en Escape Planner.">Autorización por roles</button>
+                    </div>
+                    <p id="uso-4" aria-live="polite">Gestioné el acceso de usuarios de Escape Planner.</p>
+                </section>
+                <section>
+                    <h3><svg class="icon work" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16q2 0 2 2v10q0 2-2 2H4q-2 0-2-2V9q0-2 2-2ZM8 7V5q0-2 2-2h4q2 0 2 2v2M2 12q10 4 20 0m-10 1v3"/></svg> Herramientas</h3>
+                    <div class="chip-list">
+                        <button type="button" aria-pressed="true" aria-controls="uso-5" data-uso="Registré los cambios de Escape Planner.">Git</button>
+                        <button type="button" aria-pressed="false" aria-controls="uso-5" data-uso="Organicé el código y la documentación de ambos proyectos.">GitHub</button>
+                        <button type="button" aria-pressed="false" aria-controls="uso-5" data-uso="Desarrollé y ejecuté mis aplicaciones Java.">IntelliJ IDEA</button>
+                        <button type="button" aria-pressed="false" aria-controls="uso-5" data-uso="Gestioné dependencias y compilé Escape Planner.">Maven</button>
+                        <button type="button" aria-pressed="false" aria-controls="uso-5" data-uso="Probé solicitudes y respuestas de las APIs REST de Escape Planner.">Postman</button>
+                        <button type="button" aria-pressed="false" aria-controls="uso-5" data-uso="Ejecuté tareas locales del entorno Tomcat de Mascota Feliz.">PowerShell</button>
+                    </div>
+                    <p id="uso-5" aria-live="polite">Registré los cambios de Escape Planner.</p>
+                </section>
+                <section>
+                    <h3><svg class="icon chart" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 3v18h17M9 17v-5m5 5V6m5 11V9"/></svg> Análisis de datos</h3>
+                    <div class="chip-list">
+                        <button type="button" aria-pressed="true" aria-controls="uso-6" data-uso="Preparé informes de ventas y variaciones para la junta directiva.">Power BI</button>
+                        <button type="button" aria-pressed="false" aria-controls="uso-6" data-uso="Cursé 48 horas de formación complementaria en UCompensar.">Excel avanzado</button>
+                    </div>
+                    <p id="uso-6" aria-live="polite">Preparé informes de ventas y variaciones para la junta directiva.</p>
+                </section>
+                <section>
+                    <h3><svg class="icon lock" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10h16v12H4ZM7 10V7a5 5 0 1 1 10 0v3m-5 5v2"/></svg> Ciberseguridad</h3>
+                    <div class="chip-list">
+                        <button type="button" aria-pressed="true" aria-controls="uso-7" data-uso="Estudié amenazas en el curso introductorio de Cisco Networking Academy.">Amenazas</button>
+                        <button type="button" aria-pressed="false" aria-controls="uso-7" data-uso="Estudié ataques en el curso introductorio de Cisco Networking Academy.">Ataques</button>
+                        <button type="button" aria-pressed="false" aria-controls="uso-7" data-uso="Estudié vulnerabilidades en el curso introductorio de Cisco Networking Academy.">Vulnerabilidades</button>
+                        <button type="button" aria-pressed="false" aria-controls="uso-7" data-uso="Estudié privacidad en el curso introductorio de Cisco Networking Academy.">Privacidad</button>
+                        <button type="button" aria-pressed="false" aria-controls="uso-7" data-uso="Estudié confidencialidad en el curso introductorio de Cisco Networking Academy.">Confidencialidad</button>
+                        <button type="button" aria-pressed="false" aria-controls="uso-7" data-uso="Estudié buenas prácticas de protección digital en el curso introductorio de Cisco Networking Academy.">Protección digital</button>
+                    </div>
+                    <p id="uso-7" aria-live="polite">Estudié amenazas en el curso introductorio de Cisco Networking Academy.</p>
+                </section>
             </div>
         </section>
-
-        <section class="section section--soft">
-            <div class="container">
-                <div class="section-heading reveal">
-                    <p class="eyebrow">Mi enfoque</p>
-                    <h2>Una base técnica con mentalidad de crecimiento</h2>
-                </div>
-
-                <div class="feature-grid">
-                    <article class="feature-card reveal">
-                        <h3>Java como columna vertebral</h3>
-                        <p>
-                            Estoy consolidando mi manejo de Java para crear módulos más claros, mantenibles y conectados
-                            con necesidades reales del negocio.
-                        </p>
-                    </article>
-
-                    <article class="feature-card reveal">
-                        <h3>Bases de datos y sistemas administrativos</h3>
-                        <p>
-                            Me siento cómodo trabajando con estructuras relacionales, consultas, integraciones y diseño
-                            de flujos para plataformas administrativas.
-                        </p>
-                    </article>
-
-                    <article class="feature-card reveal">
-                        <h3>Aprender sin soltar el ritmo</h3>
-                        <p>
-                            Valoro mucho el aprendizaje autodidacta, la constancia y la paciencia para resolver problemas
-                            sin perder el foco del objetivo.
-                        </p>
-                    </article>
-                </div>
+        <section class="section editorial reveal">
+            <h2>Formación e idiomas</h2>
+            <div>
+                <p>Estudio <strong>Ingeniería de Software</strong> en la Fundación Universitaria Compensar. Finalicé los estudios del programa Técnico Profesional en Desarrollo de Aplicaciones. La entrega del diploma está prevista para abril de 2027.</p>
+                <p>Español · Inglés A2</p>
+                <a class="inline-link" href="experiencia.html#formacion">Ver formación completa <svg class="icon arrow" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
             </div>
         </section>
-
-        <section class="section">
-            <div class="container statement reveal">
-                <p class="statement__lead">Mi meta es seguir construyendo software sólido, útil y mejor pensado.</p>
-                <p>
-                    Quiero aportar en equipos donde el backend no solo funcione, sino que también esté bien entendido,
-                    documentado y listo para evolucionar.
-                </p>
+        <section class="section editorial reveal">
+            <h2>Cómo trabajo</h2>
+            <div>
+                <p><strong>Empiezo por el usuario.</strong> Antes de diseñar una API, busco entender qué tarea le cuesta resolver y qué información necesita.</p>
+                <p><strong>Pienso en el mantenimiento.</strong> Separo la lógica de negocio del acceso a datos y aplico validaciones y permisos desde el servidor.</p>
+                <p><strong>Aprendo de los fallos.</strong> Revisar los registros de una aplicación en producción me ayuda a entender qué mejorar en la próxima versión.</p>
             </div>
+        </section>
+        <section class="section music-editorial" id="behind-the-code" aria-labelledby="behind-the-code-title">
+            <div>
+                <p class="eyebrow">THE KREATOR FM</p>
+                <h2 id="behind-the-code-title">Behind the Code<span class="dot">.</span></h2>
+                <p class="music-editorial__lead">No todo en mi vida son controladores REST, excepciones y consultas SQL.</p>
+                <p>La música me acompaña cuando programo y cuando cierro el editor. Entre el metal y el post-punk hay espacio tanto para concentrarme como para subir el volumen.</p>
+                <a class="inline-link" href="https://open.spotify.com/user/31b5u66xkfbhcjnqwmzdjqs66gyi" target="_blank" rel="noopener">Mi perfil de Spotify <span aria-hidden="true">↗</span></a>
+            </div>
+            <figure class="music-editorial__art">
+                <div class="music-disc" aria-hidden="true"></div>
+                <figcaption>Good code. Loud music.</figcaption>
+            </figure>
+            <div class="music-editorial__catalog" data-music-editorial hidden></div>
         </section>
     </main>
-
     <footer class="site-footer">
         <div class="container footer-content">
-            <div>
-                <p class="footer-title">Alex The Kreator</p>
-                <p>Backend Jr - DevOps con enfoque en Java, datos y mejora continua.</p>
-            </div>
-            <div class="footer-links">
-                <a href="mailto:alexmartin_724@icloud.com">alexmartin_724@icloud.com</a>
-                <a href="proyectos.html">Ver proyectos</a>
-                <a href="contacto.html">Ir a contacto</a>
-            </div>
+            <a href="index.html">Alex The Kreator</a>
+            <a href="mailto:villadaedwar@gmail.com">villadaedwar@gmail.com</a>
+            <div class="socials">
+    <a href="https://www.linkedin.com/in/alexander-m%C3%A1rtin-545bb2182/"><svg class="icon linkedin" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9h3v12H3ZM4.5 3a1.6 1.6 0 1 1 0 3.2 1.6 1.6 0 1 1 0-3.2ZM10 9h3v1.8C15 7.6 21 8 21 14v7h-3v-6.5c0-3.7-5-3.7-5 0V21h-3Z"/></svg> LinkedIn</a>
+    <a href="https://github.com/alex-the-kreator"><svg class="icon github" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 22v-4c-4 1-4-2-6-2m12 6v-3.5a3 3 0 0 0-.8-2.3C18 15.8 21 14.5 21 9a6 6 0 0 0-1.6-4.1 6 6 0 0 0-.2-3.4s-1.4-.4-4.1 1.4a14 14 0 0 0-6.2 0C6.2 1.1 4.8 1.5 4.8 1.5a6 6 0 0 0-.2 3.4A6 6 0 0 0 3 9c0 5.5 3 6.8 6.8 7.2a3 3 0 0 0-.8 2.3"/></svg> GitHub</a>
+</div>
         </div>
     </footer>
-    <!-- Conecto el archivo JavaScript -->
-    <script src="script.js"></script>
 </body>
 </html>

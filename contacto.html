@@ -2,116 +2,109 @@
 <html lang="es">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Contacto de Alex The Kreator, desarrollador backend jr - devops desde Bogotá.">
-    <title>Contacto | Alex The Kreator</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Contacto y hoja de vida | Alex The Kreator</title>
+    <meta name="description" content="Contacta a Edwar Villada para oportunidades de desarrollo Java Backend Junior en Bogotá o en remoto. Consulta o descarga su CV.">
+    <link rel="canonical" href="https://alex-the-kreator.github.io/portafolio-alex-martin/contacto.html">
+    <meta property="og:title" content="Contacto y hoja de vida | Alex The Kreator">
+    <meta property="og:description" content="Contacta a Edwar Villada para oportunidades de desarrollo Java Backend Junior en Bogotá o en remoto. Consulta o descarga su CV.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://alex-the-kreator.github.io/portafolio-alex-martin/contacto.html">
+    <meta property="og:image" content="https://alex-the-kreator.github.io/portafolio-alex-martin/assets/img/foto-portafolio.jpg">
+    <meta property="og:locale" content="es_CO">
+    <link rel="icon" href="assets/icons/favicon.svg" type="image/svg+xml">
+    <script src="script.js"></script>
     <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="assets/css/music-player.css">
+    <script defer src="assets/js/music-data.js"></script>
+    <script defer src="assets/js/spotify-player.js"></script>
+
+
 </head>
 <body data-page="contacto">
-
+    <a class="skip" href="#contenido">Saltar al contenido</a>
+    <!-- Mantengo enlaces reales para que las páginas también abran desde el disco. -->
     <header class="site-header">
-        <nav class="navbar container">
-            <a class="brand" href="index.html" aria-label="Ir al inicio del portafolio">
-                <img src="assets/img/logo-personal-dev.png" alt="Logo personal de Alex The Kreator" class="brand__logo">
+        <nav class="navbar container" aria-label="Principal">
+            <a class="brand" href="index.html" aria-label="Alex The Kreator, inicio">
+                <img src="assets/img/logo-personal-dev.png" alt="" class="brand__logo">
                 <span class="brand__text">Alex The Kreator</span>
             </a>
-
-            <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-menu">
-                <span></span>
-                <span></span>
-                <span></span>
-                <span class="sr-only">Abrir menú</span>
-            </button>
-
+            <button class="nav-toggle" type="button" aria-label="Menú principal" aria-expanded="false" aria-controls="site-menu"><svg class="icon menu" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg><svg class="icon close" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5l14 14M19 5 5 19"/></svg></button>
             <div class="nav-links" id="site-menu">
-                <a href="index.html" data-link="inicio">Inicio</a>
-                <a href="sobre-mi.html" data-link="sobre-mi">Sobre mí</a>
-                <a href="experiencia.html" data-link="experiencia">Experiencia</a>
-                <a href="proyectos.html" data-link="proyectos">Proyectos</a>
-                <a href="contacto.html" data-link="contacto">Contacto</a>
+                <a href="index.html">Inicio</a>
+                <a href="sobre-mi.html">Perfil</a>
+                <a href="experiencia.html">Experiencia</a>
+                <a href="proyectos.html">Proyectos</a>
+                <a href="certificados.html">Certificados</a>
+                <a href="contacto.html" aria-current="page">Contacto</a>
             </div>
-
-            <button class="theme-toggle" type="button" aria-label="Activar modo oscuro" title="Cambiar entre modo día y noche">
-                <span class="theme-toggle__icon theme-toggle__icon--sun" aria-hidden="true">☀</span>
-                <span class="theme-toggle__icon theme-toggle__icon--moon" aria-hidden="true">☾</span>
-                <span class="sr-only">Cambiar tema</span>
-            </button>
+            <a class="nav-cv" href="assets/cv/edwar-alexander-villada-cv.pdf" download aria-label="Descargar CV en PDF"><svg class="icon down" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg> CV</a>
+            <button class="theme-toggle" type="button" aria-label="Cambiar tema"><svg class="icon moon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.7 14A9 9 0 0 1 10 3.3 9 9 0 1 0 20.7 14Z"/></svg><svg class="icon sun" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M17 12a5 5 0 1 1-10 0 5 5 0 1 1 10 0ZM12 1v2m0 18v2M1 12h2m18 0h2M4 4l1.5 1.5m13 13L20 20M4 20l1.5-1.5m13-13L20 4"/></svg></button>
         </nav>
+
     </header>
-
-    <main>
-
-        <section class="page-hero section section--compact">
-            <div class="container narrow reveal">
-                <p class="eyebrow">Contacto</p>
-                <h1>Call meee, call me any, anytime🎶...es Blondie</h1>
-                <p>
-                    Si quieres hablar de proyectos, backend, ideas o simplemente conectar, aquí dejo un canal claro para escribirme.
-                </p>
+    <main id="contenido" class="container">
+        <section class="contact-layout">
+            <div>
+                <p class="availability">Disponible para trabajar</p>
+                <h1>Hablemos<span class="dot">.</span></h1>
+                <p>Busco un puesto de desarrollo Java Backend Junior de jornada completa en Bogotá, Colombia, o en modalidad remota.</p>
+                <div class="email">
+                    <a href="mailto:villadaedwar@gmail.com" id="correo-publico">villadaedwar@gmail.com</a>
+                    <button id="copy" type="button" aria-label="Copiar correo" title="Copiar correo"><svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 8h13v13H8ZM16 5V3H3v13h2"/></svg></button>
+                </div>
+                <span role="status" id="copy-status"></span>
+                <div class="socials">
+            <a href="https://www.linkedin.com/in/alexander-m%C3%A1rtin-545bb2182/"><svg class="icon linkedin" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9h3v12H3ZM4.5 3a1.6 1.6 0 1 1 0 3.2 1.6 1.6 0 1 1 0-3.2ZM10 9h3v1.8C15 7.6 21 8 21 14v7h-3v-6.5c0-3.7-5-3.7-5 0V21h-3Z"/></svg> LinkedIn</a>
+            <a href="https://github.com/alex-the-kreator"><svg class="icon github" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 22v-4c-4 1-4-2-6-2m12 6v-3.5a3 3 0 0 0-.8-2.3C18 15.8 21 14.5 21 9a6 6 0 0 0-1.6-4.1 6 6 0 0 0-.2-3.4s-1.4-.4-4.1 1.4a14 14 0 0 0-6.2 0C6.2 1.1 4.8 1.5 4.8 1.5a6 6 0 0 0-.2 3.4A6 6 0 0 0 3 9c0 5.5 3 6.8 6.8 7.2a3 3 0 0 0-.8 2.3"/></svg> GitHub</a>
+        </div>
+                <div class="hero__actions">
+                    <a class="button button--primary" href="assets/cv/edwar-alexander-villada-cv.pdf" download><svg class="icon down" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg> Descargar CV</a>
+                    <a class="button button--secondary" href="assets/cv/edwar-alexander-villada-cv.pdf" target="_blank" rel="noopener">Ver CV en PDF <svg class="icon out" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+                </div>
             </div>
-        </section>
-
-        <!-- Aquí separo el formulario para que la página se vea organizada y cómoda en desktop y móvil. -->
-        <section class="section">
-            <div class="container contact-layout">
-                <article class="contact-card reveal">
-                    <p class="eyebrow">Datos directos</p>
-                    <h2>Hablemos vé</h2>
-                    <ul class="contact-list">
-                        <li><strong>Correo:</strong> <a href="mailto:alexmartin_724@icloud.com">alexmartin_724@icloud.com</a></li>
-                        <li><strong>Teléfono:</strong> <a href="tel:+573014871097">301-487-1097</a></li>
-                        <li><strong>Ciudad:</strong> Bogotá, Colombia</li>
-                        <li><strong>GitHub:</strong> <a href="https://github.com/alex-the-kreator" target="_blank" rel="noopener noreferrer">github.com/alex-the-kreator</a></li>
-                        <li><strong>Instagram:</strong> <a href="https://www.instagram.com/alex_martin724?igsh=MWQyOGdpMzE1Mndzaw%3D%3D&utm_source=qr" target="_blank" rel="noopener noreferrer">@alex_martin724</a></li>
-                    </ul>
-                </article>
-
-                <article class="form-card reveal">
-                    <form class="contact-form" id="contact-form" novalidate>
-                        <div class="form-grid"> <!-- Grid para organizar los inputs -->
-                            <label>
-                                <span>Nombre</span>
-                                <input type="text" name="nombre" id="nombre" placeholder="Tu nombre" required>
-                            </label>
-
-                            <label>
-                                <span>Correo</span>
-                                <input type="email" name="correo" id="correo" placeholder="tu@correo.com" required>
-                            </label>
-                        </div>
-
+            <div class="form-card">
+                <h2>Escríbeme</h2>
+                <form class="contact-form" id="contact-form" action="mailto:villadaedwar@gmail.com" method="post" enctype="text/plain">
+                    <div class="form-grid">
                         <label>
-                            <span>Asunto</span>
-                            <input type="text" name="asunto" id="asunto" placeholder="¿Sobre qué quieres hablar?" required>
+                            <span>Nombre</span>
+                            <input type="text" name="nombre" id="nombre" autocomplete="name" maxlength="100" placeholder="Tu nombre" required>
                         </label>
 
                         <label>
-                            <span>Mensaje</span>
-                            <textarea name="mensaje" id="mensaje" rows="6" placeholder="Escribe tu mensaje aquí..." required></textarea>
+                            <span>Correo</span>
+                            <input type="email" name="correo" id="correo" autocomplete="email" placeholder="tu@correo.com" required>
                         </label>
+                    </div>
 
-                        <button class="button button--primary" type="submit">Enviar mensaje</button>
-                        <p class="form-feedback" id="form-feedback" role="status" aria-live="polite"></p>
-                    </form>
-                </article>
+                    <label>
+                        <span>Asunto</span>
+                        <input type="text" name="asunto" id="asunto" maxlength="150" placeholder="¿Sobre qué quieres hablar?" required>
+                    </label>
+
+                    <label>
+                        <span>Mensaje</span>
+                        <textarea name="mensaje" id="mensaje" rows="5" placeholder="Escribe tu mensaje aquí..." required></textarea>
+                    </label>
+
+                    <p>Se abrirá tu aplicación de correo con un borrador. Revísalo y envíalo desde allí.</p>
+                    <button class="button button--primary" type="submit">Abrir mi correo <svg class="icon out" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></button>
+                    <p class="form-feedback" id="form-feedback" role="status" aria-live="polite"></p>
+                </form>
             </div>
         </section>
     </main>
-
     <footer class="site-footer">
         <div class="container footer-content">
-            <div>
-                <p class="footer-title">Alex The Kreator</p>
-                <p>Disponible para conectar, aprender y construir mejores soluciones.</p>
-            </div>
-            <div class="footer-links"> <!-- Links rápidos -->
-                <a href="mailto:alexmartin_724@icloud.com">Escribirme</a>
-                <a href="https://github.com/alex-the-kreator" target="_blank" rel="noopener noreferrer">GitHub</a>
-                <a href="https://www.instagram.com/alex_martin724?igsh=MWQyOGdpMzE1Mndzaw%3D%3D&utm_source=qr" target="_blank" rel="noopener noreferrer">Instagram</a>
-            </div>
+            <a href="index.html">Alex The Kreator</a>
+            <a href="mailto:villadaedwar@gmail.com">villadaedwar@gmail.com</a>
+            <div class="socials">
+    <a href="https://www.linkedin.com/in/alexander-m%C3%A1rtin-545bb2182/"><svg class="icon linkedin" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9h3v12H3ZM4.5 3a1.6 1.6 0 1 1 0 3.2 1.6 1.6 0 1 1 0-3.2ZM10 9h3v1.8C15 7.6 21 8 21 14v7h-3v-6.5c0-3.7-5-3.7-5 0V21h-3Z"/></svg> LinkedIn</a>
+    <a href="https://github.com/alex-the-kreator"><svg class="icon github" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 22v-4c-4 1-4-2-6-2m12 6v-3.5a3 3 0 0 0-.8-2.3C18 15.8 21 14.5 21 9a6 6 0 0 0-1.6-4.1 6 6 0 0 0-.2-3.4s-1.4-.4-4.1 1.4a14 14 0 0 0-6.2 0C6.2 1.1 4.8 1.5 4.8 1.5a6 6 0 0 0-.2 3.4A6 6 0 0 0 3 9c0 5.5 3 6.8 6.8 7.2a3 3 0 0 0-.8 2.3"/></svg> GitHub</a>
+</div>
         </div>
     </footer>
-
-    <script src="script.js"></script>
 </body>
 </html>

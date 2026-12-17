@@ -1,0 +1,128 @@
+/* Uso los colores de ambos temas. El panel crece hacia arriba y permite
+   desplazarse si la pantalla es baja. Los diálogos nativos quedan encima. */
+.music-player {
+    position: fixed;
+    z-index: 20;
+    inset-inline-start: max(.85rem, env(safe-area-inset-left));
+    inset-block-end: max(.85rem, env(safe-area-inset-bottom));
+    width: min(23rem, calc(100% - 1.7rem - env(safe-area-inset-left)));
+    pointer-events: none;
+    font-size: .94rem;
+}
+
+.fm-launch,
+.fm-panel {
+    pointer-events: auto;
+    color: var(--title);
+    border: 1px solid var(--line);
+    background: var(--glass);
+    box-shadow: var(--shadow);
+    -webkit-backdrop-filter: blur(20px);
+    backdrop-filter: blur(20px);
+}
+
+.fm-launch {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    gap: .65rem;
+    padding: .35rem .8rem .35rem .4rem;
+    border-radius: 2rem;
+    font-size: .83rem;
+    letter-spacing: .04em;
+}
+
+.fm-note,
+.fm-icon-button {
+    display: grid;
+    flex: none;
+    place-items: center;
+    border-radius: 50%;
+    background: var(--soft);
+    color: var(--accent);
+    line-height: 1;
+}
+
+.fm-note { width: 32px; height: 32px; font-size: 1.1rem; }
+.fm-icon-button { width: 44px; height: 44px; font-size: 1.25rem; }
+.fm-launch:hover, .fm-icon-button:hover { border-color: var(--accent); background: var(--tint); }
+.fm-launch:hover { transform: translateY(-2px); }
+.fm-dot { width: .45rem; height: .45rem; border-radius: 50%; background: var(--control); }
+.fm-playing .fm-dot { background: #12d8c4; box-shadow: 0 0 0 3px var(--soft); }
+
+.fm-panel {
+    padding: 1rem;
+    border-radius: 1.4rem;
+    background-color: var(--menu);
+    background-image: linear-gradient(155deg, var(--glass), transparent 70%);
+    max-height: min(37rem, calc(100vh - 6.5rem));
+    max-height: min(37rem, calc(100dvh - 6.5rem));
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    scroll-padding: .8rem;
+}
+
+.fm-header {
+    display: flex;
+    align-items: center;
+    gap: .4rem;
+}
+.fm-header > div { flex: 1; min-width: 0; }
+.fm-header .eyebrow { margin: 0 0 .3rem; font-size: .73rem; }
+.fm-header h2 { font-size: 1.15rem; letter-spacing: -.02em; }
+.fm-tagline { margin: .35rem 0 .8rem; color: var(--color-muted); }
+.fm-status { margin: .75rem 0; color: var(--color-muted); }
+.fm-controls label { font-size: .9rem; }
+.fm-select { padding: .5rem .7rem; }
+.fm-selection { display: flex; gap: .45rem; align-items: baseline; padding: .4rem 0; }
+.fm-selection span { color: var(--accent); border-bottom: 2px solid var(--playlist-accent, var(--accent)); }
+.fm-selection p { margin: 0; }
+.fm-embed iframe { display: block; border: 0; width: 100%; }
+.fm-retry { padding: .45rem .7rem; border: 1px solid var(--control); border-radius: .65rem; }
+.fm-links { display: flex; flex-wrap: wrap; gap: 0 .85rem; }
+
+/* Doy espacio adicional en el pie para el acceso flotante en pantallas estrechas. */
+body:has(.music-player) .site-footer { padding-bottom: max(4.75rem, calc(4rem + env(safe-area-inset-bottom))); }
+
+.music-editorial {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, .65fr);
+    align-items: center;
+    gap: 2rem;
+    padding-block-end: 1rem;
+}
+.music-editorial__lead { font-size: clamp(1.05rem, 2vw, 1.3rem); color: var(--title); }
+.music-editorial .inline-link { margin-block-start: .8rem; }
+.music-editorial__art {
+    margin: 0;
+    padding: clamp(1.25rem, 4vw, 2.5rem);
+    border: 1px solid var(--line);
+    border-radius: 1.75rem;
+    background: var(--tint);
+}
+.music-disc {
+    width: min(82%, 12rem);
+    aspect-ratio: 1;
+    margin: auto;
+    border-radius: 50%;
+    background:
+        radial-gradient(circle, var(--tint) 0 3%, #0bdaa9 4% 25%, transparent 26%),
+        conic-gradient(from 20deg, #ffffff16, transparent 15% 46%, #ffffff16 55%, transparent 66% 100%),
+        repeating-radial-gradient(circle, #162e35 0 2px, #0a1920 3px 6px);
+    box-shadow: 0 .5rem 1rem #07101435;
+}
+.music-editorial__catalog { grid-column: 1 / -1; }
+.music-editorial__catalog h3 { margin-top: 1rem; }
+
+@media (max-width: 650px) {
+    .music-editorial { grid-template-columns: minmax(0, 1fr); }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .fm-panel:not([hidden]) { animation: fm-open .2s ease-out both; transform-origin: bottom left; }
+}
+
+@keyframes fm-open {
+    from { opacity: 0; transform: translateY(.45rem) scale(.98); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
+}

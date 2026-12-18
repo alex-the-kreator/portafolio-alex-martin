@@ -241,14 +241,25 @@ strong { color: var(--title); }
 .hero__text { position: relative; z-index: 1; }
 .hero__text .availability {
     margin: 0 0 1.7rem .32rem;
-    font: 400 clamp(.78rem, 1.8vw, 1rem)/1.4 "Bungee Spice", "DM Sans", sans-serif;
 }
 
+.hero__text .availability,
 .eyebrow.profile-kicker,
 .music-editorial__art .music-caption {
-    font: 400 clamp(.78rem, 1.8vw, 1rem)/1.4 "Bungee Spice", "DM Sans", sans-serif;
+    font: 400 clamp(.78rem, 1.8vw, 1rem)/1.4 "Bungee Spice", "Bungee Shade", sans-serif;
     letter-spacing: normal;
     text-transform: none;
+}
+
+/* Si el navegador no dibuja los colores de Spice, conservo la familia Bungee. */
+@supports not font-tech(color-COLRv1) {
+    .hero__text .availability, .eyebrow.profile-kicker, .music-editorial__art .music-caption {
+        font-family: "Bungee Shade", sans-serif;
+        color: #943600;
+    }
+    .theme-dark :is(.hero__text .availability, .eyebrow.profile-kicker, .music-editorial__art .music-caption) {
+        color: #ffad56;
+    }
 }
 
 .music-editorial__art .music-caption {
@@ -357,6 +368,8 @@ figcaption {
 .stack-reel {
     position: relative;
     display: grid;
+    /* El ancho del carril no debe modificar el ancho de la pantalla en móviles. */
+    grid-template-columns: minmax(0, 1fr);
     align-items: center;
     min-block-size: 8.3rem;
     min-inline-size: 0;
@@ -367,6 +380,7 @@ figcaption {
 }
 
 .stack-reel__window {
+    position: relative;
     min-inline-size: 0;
     overflow-x: auto;
     scrollbar-width: thin;
@@ -1102,11 +1116,15 @@ dialog h2 { font: 700 1.13rem/1.25 "DM Sans", sans-serif; letter-spacing: -.02em
     main { padding-block: 7.8rem 3.7rem; }
     .site-header { top: .9rem; }
     .navbar { width: 95%; padding: .45rem; gap: .25rem; }
-    .brand__text { font-size: clamp(.72rem, 3vw, .95rem); white-space: normal; max-width: 10em; }
+    .brand__text { font-size: clamp(.85rem, 4vw, 1.05rem); white-space: normal; max-width: 8em; }
     .brand__logo, .brand::before { width: 40px; height: 40px; flex: none; }
     .nav-cv { padding: .6rem; font-size: .9rem; }
     .nav-cv .icon { display: none; }
-    .hero__text .availability { margin-bottom: 1.3rem; }
+    .hero__text .availability { margin: 0 0 1.3rem; }
+    .hero__text .availability, .eyebrow.profile-kicker, .music-editorial__art .music-caption {
+        font-size: clamp(.9rem, 4vw, 1rem);
+        text-wrap: balance;
+    }
     .hero__title { font-size: 10vw; }
     .hero__text h2 { margin-top: 1.25rem; }
     .hero__actions { gap: .7rem; margin-top: 1.5rem; }
@@ -1130,7 +1148,7 @@ dialog h2 { font: 700 1.13rem/1.25 "DM Sans", sans-serif; letter-spacing: -.02em
 @media (max-width: 370px) {
     .intro h1 { font-size: 11.5vw; }
     .brand { gap: .2rem; }
-    .brand__text { font-size: .65rem; }
+    .brand__text { font-size: .8rem; }
     .navbar { gap: .1rem; }
     .theme-toggle, .nav-toggle { width: 40px; }
 }

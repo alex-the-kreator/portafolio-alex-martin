@@ -44,6 +44,14 @@
 }
 
 .fm-note { width: 32px; height: 32px; font-size: 1.1rem; }
+/* Dejo solo la nota en el celular y conservo el nombre para lectores de pantalla. */
+@media (max-width: 640px) {
+    [data-page="contacto"] .music-player { inset-inline: auto max(.85rem, env(safe-area-inset-right)); }
+    [data-page="contacto"] .fm-launch { float: right; }
+    .fm-launch { width: 46px; padding: 0; justify-content: center; }
+    .fm-launch > strong { position: absolute; clip-path: inset(50%); white-space: nowrap; }
+    .fm-launch > span:not(.fm-note, .sr-only) { display: none; }
+}
 .fm-icon-button { width: 44px; height: 44px; font-size: 1.25rem; }
 .fm-launch:hover, .fm-icon-button:hover { border-color: var(--accent); background: var(--tint); }
 .fm-launch:hover { transform: translateY(-2px); }

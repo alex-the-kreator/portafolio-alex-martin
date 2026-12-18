@@ -5,12 +5,13 @@
     z-index: 20;
     inset-inline-start: max(.85rem, env(safe-area-inset-left));
     inset-block-end: max(.85rem, env(safe-area-inset-bottom));
-    width: min(23rem, calc(100% - 1.7rem - env(safe-area-inset-left)));
+    width: min(23rem, calc(100% - 1.7rem - env(safe-area-inset-left) - env(safe-area-inset-right)));
     pointer-events: none;
     font-size: .94rem;
 }
 
 .fm-launch,
+.fm-mini-action,
 .fm-panel {
     pointer-events: auto;
     color: var(--title);
@@ -32,26 +33,25 @@
     letter-spacing: .04em;
 }
 
-.fm-note,
-.fm-icon-button {
+.fm-mini { display: inline-flex; align-items: center; gap: .35rem; max-width: 100%; }
+.fm-cover { object-fit: cover; border-radius: .75rem; flex: none; }
+.fm-launch .fm-cover { border-radius: 50%; }
+.fm-launch strong { font-size: .84rem; letter-spacing: 0; }
+.fm-icon-button, .fm-action, .fm-mini-action {
     display: grid;
-    flex: none;
     place-items: center;
-    border-radius: 50%;
-    background: var(--soft);
+    min-height: 44px;
+    min-width: 44px;
+    border-radius: 2rem;
+    background-color: var(--soft);
     color: var(--accent);
-    line-height: 1;
+    font-weight: 700;
+    line-height: 1.12;
 }
-
-.fm-note { width: 32px; height: 32px; font-size: 1.1rem; }
-/* Dejo solo la nota en el celular y conservo el nombre para lectores de pantalla. */
-@media (max-width: 640px) {
-    [data-page="contacto"] .music-player { inset-inline: auto max(.85rem, env(safe-area-inset-right)); }
-    [data-page="contacto"] .fm-launch { float: right; }
-    .fm-launch { width: 46px; padding: 0; justify-content: center; }
-    .fm-launch > strong { position: absolute; clip-path: inset(50%); white-space: nowrap; }
-    .fm-launch > span:not(.fm-note, .sr-only) { display: none; }
-}
+.fm-action, .fm-mini-action { padding: .6rem .85rem; font-size: .86rem; }
+.fm-mini-action:hover, .fm-action:hover { border-color: var(--accent); box-shadow: 0 0 14px #12d8c42b; }
+.fm-playing .fm-launch { border-color: var(--accent); box-shadow: 0 0 18px #12d8c42b; }
+.fm-playing .fm-mini-action { background: linear-gradient(135deg, #12d8c4, #00e893); color: #071014; }
 .fm-icon-button { width: 44px; height: 44px; font-size: 1.25rem; }
 .fm-launch:hover, .fm-icon-button:hover { border-color: var(--accent); background: var(--tint); }
 .fm-launch:hover { transform: translateY(-2px); }
@@ -64,10 +64,20 @@
     background-color: var(--menu);
     background-image: linear-gradient(155deg, var(--glass), transparent 70%);
     max-height: min(37rem, calc(100vh - 6.5rem));
-    max-height: min(37rem, calc(100dvh - 6.5rem));
+    max-height: min(39rem, calc(100dvh - 7rem - env(safe-area-inset-bottom) - env(safe-area-inset-top)));
+    box-shadow: 0 12px 34px #07101424, 0 0 22px #00cec813;
+    border-color: color-mix(in srgb, var(--accent) 26%, transparent);
     overflow-y: auto;
     overscroll-behavior: contain;
     scroll-padding: .8rem;
+}
+
+/* Al minimizar dejo el Embed montado y con dimensiones, fuera del orden de foco. */
+.fm-panel[inert] {
+    position: absolute;
+    inset: auto 0 0;
+    visibility: hidden;
+    pointer-events: none;
 }
 
 .fm-header {
@@ -76,18 +86,38 @@
     gap: .4rem;
 }
 .fm-header > div { flex: 1; min-width: 0; }
-.fm-header .eyebrow { margin: 0 0 .3rem; font-size: .73rem; }
-.fm-header h2 { font-size: 1.15rem; letter-spacing: -.02em; }
-.fm-tagline { margin: .35rem 0 .8rem; color: var(--color-muted); }
-.fm-status { margin: .75rem 0; color: var(--color-muted); }
-.fm-controls label { font-size: .9rem; }
+.fm-header .eyebrow { margin: 0 0 .3rem; font-size: .73rem; letter-spacing: .06em; }
+.fm-header h2 { font-size: 1rem; letter-spacing: -.02em; }
+.fm-tagline { margin: .35rem 0 .8rem; font: 600 1.32rem/1.2 Caveat, cursive; color: var(--accent); }
+.fm-status { margin: .75rem 0; color: var(--color-muted); font-size: .86rem; }
+.fm-source { gap: .35rem; margin-bottom: .7rem; }
 .fm-select { padding: .5rem .7rem; }
-.fm-selection { display: flex; gap: .45rem; align-items: baseline; padding: .4rem 0; }
-.fm-selection span { color: var(--accent); border-bottom: 2px solid var(--playlist-accent, var(--accent)); }
-.fm-selection p { margin: 0; }
-.fm-embed iframe { display: block; border: 0; width: 100%; }
-.fm-retry { padding: .45rem .7rem; border: 1px solid var(--control); border-radius: .65rem; }
-.fm-links { display: flex; flex-wrap: wrap; gap: 0 .85rem; }
+.fm-embed iframe { display: block; border: 0; width: 100%; border-radius: .8rem; }
+.fm-links { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: .4rem; font-size: .86rem; }
+.fm-links .inline-link { min-height: 44px; }
+.fm-header .fm-icon-button { flex: none; }
+
+@media (max-width: 640px) {
+    .fm-panel { padding: .7rem; }
+    .fm-header .fm-cover { width: 46px; height: 46px; }
+    .fm-launch { gap: .45rem; padding: .25rem .6rem .25rem .25rem; }
+    .fm-launch strong { font-size: .75rem; }
+    .fm-mini-action { padding-inline: .65rem; font-size: .8rem; }
+    .fm-mini { gap: .25rem; }
+    .music-player {
+        inset-inline-start: max(.35rem, env(safe-area-inset-left));
+        width: min(24rem, calc(100% - .7rem - env(safe-area-inset-left) - env(safe-area-inset-right)));
+    }
+    .fm-embed { margin-inline: -.45rem; }
+    .contact-form :is(input, textarea, button), .hero__actions .button { scroll-margin-bottom: 5rem; }
+    .fm-launch .fm-cover { width: 34px; height: 34px; }
+}
+@media (max-width: 370px) {
+    .fm-launch strong { max-width: 6em; line-height: 1.1; }
+    .fm-header h2 { font-size: .9rem; }
+    .fm-header .eyebrow { font-size: .65rem; }
+}
+
 
 /* Doy espacio adicional en el pie para el acceso flotante en pantallas estrechas. */
 body:has(.music-player) .site-footer { padding-bottom: max(4.75rem, calc(4rem + env(safe-area-inset-bottom))); }
@@ -127,10 +157,16 @@ body:has(.music-player) .site-footer { padding-bottom: max(4.75rem, calc(4rem + 
 }
 
 @media (prefers-reduced-motion: no-preference) {
-    .fm-panel:not([hidden]) { animation: fm-open .2s ease-out both; transform-origin: bottom left; }
+    .fm-playing .fm-dot { animation: fm-pulse 2.2s ease-in-out infinite alternate; }
+    .fm-mini:not([hidden]), .fm-panel:not([inert]) { animation: fm-open .2s ease-out both; transform-origin: bottom left; }
 }
 
 @keyframes fm-open {
     from { opacity: 0; transform: translateY(.45rem) scale(.98); }
     to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+/* Es un pulso decorativo del estado confirmado, no un medidor de audio. */
+@keyframes fm-pulse {
+    to { transform: scale(1.35); box-shadow: 0 0 10px var(--accent); }
 }

@@ -4,25 +4,27 @@ function fechaCurso(curso) {
     return curso.fecha.split("-").reverse().join("/");
 }
 
-const ultimo = document.querySelector("#latest-preview");
-if (ultimo) {
-    const curso = certificados[0];
-    const vista = "assets/certificates/previews/" + curso.id + ".webp";
-    ultimo.href = "assets/certificates/pdf/" + curso.id + ".pdf";
-    ultimo.setAttribute("aria-label", "Abrir el PDF de " + curso.nombre);
-    const imagen = ultimo.querySelector("img");
-    if (imagen.getAttribute("src") !== vista) {
-        imagen.removeAttribute("width");
-        imagen.removeAttribute("height");
-        imagen.src = vista;
+function iniciarCertificados() {
+    const ultimo = document.querySelector("#latest-preview");
+    if (ultimo) {
+        const curso = certificados[0];
+        const vista = "assets/certificates/previews/" + curso.id + ".webp";
+        ultimo.href = "assets/certificates/pdf/" + curso.id + ".pdf";
+        ultimo.setAttribute("aria-label", "Abrir el PDF de " + curso.nombre);
+        const imagen = ultimo.querySelector("img");
+        if (imagen.getAttribute("src") !== vista) {
+            imagen.removeAttribute("width");
+            imagen.removeAttribute("height");
+            imagen.src = vista;
+        }
+        document.querySelector("#latest-name").textContent = curso.nombre;
+        document.querySelector("#latest-meta").textContent = curso.entidad + " · " + fechaCurso(curso);
+        const contexto = document.querySelector("#latest-context");
+        if (contexto) contexto.hidden = contexto.dataset.certificado !== curso.id;
     }
-    document.querySelector("#latest-name").textContent = curso.nombre;
-    document.querySelector("#latest-meta").textContent = curso.entidad + " · " + fechaCurso(curso);
-    const contexto = document.querySelector("#latest-context");
-    if (contexto) contexto.hidden = contexto.dataset.certificado !== curso.id;
-}
 
-if (document.querySelector("#gallery")) activarGaleria();
+    if (document.querySelector("#gallery")) activarGaleria();
+}
 
 function activarGaleria() {
     const buscar = id => document.getElementById(id);

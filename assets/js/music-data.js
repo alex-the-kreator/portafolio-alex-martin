@@ -2,7 +2,10 @@
    oficial. Las colecciones pendientes quedan fuera de la interfaz. */
 const kreatorMusic = {
     perfil: "https://open.spotify.com/user/31b5u66xkfbhcjnqwmzdjqs66gyi",
+    /* Si añado favoritas con title, artist, uri y category, inicio con una por sesión. */
+    favoritas: [],
     playlists: [
+        { nombre: "THE KREATOR FM", descripcion: "Mi música para programar.", url: "https://open.spotify.com/playlist/2mG0ulfJL233WczJRvLp76" },
         { id: null, nombre: "Deep Focus", descripcion: "Para concentrarme al programar.", url: "", categoria: "Deep Focus", icono: "◉", acento: "#00cec8" },
         { id: null, nombre: "Java & Distortion", descripcion: "Guitarras y distorsión.", url: "", categoria: "Java & Distortion", icono: "ϟ", acento: "#12d8c4" },
         { id: null, nombre: "Post-Punk Runtime", descripcion: "Una selección de post-punk.", url: "", categoria: "Post-Punk Runtime", icono: "◇", acento: "#0bdaa9" },

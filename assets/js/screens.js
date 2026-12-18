@@ -4,12 +4,15 @@ const capturas = {
     "escape-planner": [],
     "mascota-feliz": []
 };
-const galeria = document.querySelector("#screens");
-for (const captura of capturas[document.querySelector("[data-case]").dataset.case]) {
-    const imagen = new Image();
-    imagen.loading = "lazy";
-    imagen.alt = captura.alt;
-    imagen.src = captura.src;
-    galeria.append(imagen);
-    galeria.hidden = false;
+function iniciarCapturas() {
+    const galeria = document.querySelector("#screens");
+    if (!galeria) return;
+    for (const captura of capturas[document.querySelector("[data-case]").dataset.case]) {
+        const imagen = new Image();
+        imagen.loading = "lazy";
+        imagen.alt = captura.alt;
+        imagen.src = captura.src;
+        galeria.append(imagen);
+        galeria.hidden = false;
+    }
 }

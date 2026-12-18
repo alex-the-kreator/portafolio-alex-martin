@@ -64,15 +64,19 @@ El formulario valida los campos y abre un borrador mediante `mailto`. El visitan
 
 ## THE KREATOR FM
 
-El módulo se comparte entre las ocho páginas mediante `assets/css/music-player.css`, `assets/js/music-data.js` y `assets/js/spotify-player.js`. Behind the Code, en Perfil, presenta las playlists y canciones del mismo catálogo.
+Uso una sola instancia de la [iFrame API oficial](https://developer.spotify.com/documentation/embeds/references/iframe-api) para las ocho páginas. La [playlist principal](https://open.spotify.com/playlist/2mG0ulfJL233WczJRvLp76) está en `assets/js/music-data.js`. La miniportada local es `assets/img/kreator-fm.png`; el contenido, la portada de Spotify y sus controles pertenecen al Embed. No guardo audio, credenciales ni tokens.
 
-Para habilitar una playlist, añade su URL pública de Spotify en `music-data.js`. El identificador se toma de la URL. Si indicas un `id` de Spotify, debe coincidir con la URL. Para añadir la canción destacada o Track of the Week, configura un objeto con `nombre`, `artista` y `url` de tipo track. Las entradas pendientes quedan fuera de la interfaz.
+- Para cambiar la selección, edita el enlace público o URI de la primera playlist. Las entradas vacías se ignoran. Si configuras varias, el selector carga la elegida con `loadEntity`.
+- Opcionalmente añade objetos con `title`, `artist`, `uri` (spotify:track: seguido del ID real) y `category` en `favoritas`. Si hay pistas válidas se elige una al iniciar la pestaña y se ofrece volver a la playlist. No se controla ni simula el orden aleatorio de la cola. En Perfil también se admiten `destacada` y `trackOfTheWeek` con nombre, artista y url.
+- Al entrar se contacta a Spotify salvo si el visitante cerró el reproductor. Al recibir `ready` intento reproducir una vez si no se guardó pausa. Solo los eventos `playback_started` y `playback_update` confirman el estado. Sin confirmación aparece **Activar música**. Minimizar o pulsar Escape conserva el iframe. Cerrar lo destruye y permite volver a abrirlo sin arranque automático.
+- En localStorage uso `fm-musica` para activa, pausa o cerrada, y `fm-ultima` para evitar repetir favoritas. En sessionStorage uso `fm-favorita`. El tema sigue en `alex-theme`. Si el almacenamiento está bloqueado, las preferencias pueden perderse al recargar.
+- Spotify aplica sus políticas de privacidad y cookies. Puede ofrecer solo muestras, pedir inicio de sesión o restringir contenido según cuenta, región y navegador. El Embed no siempre informa la causa de una restricción; uso el aviso oficial, la opción de reintento ante fallos de carga y un enlace directo a Spotify.
 
-La [iFrame API de Spotify](https://developer.spotify.com/documentation/embeds/references/iframe-api) se solicita al expandir el reproductor con un catálogo disponible. Crea el Embed oficial y permite cambiar de playlist con `loadEntity`. La reproducción empieza desde los controles de Spotify. Minimizar mantiene la sesión de la página y cerrar elimina el iframe. Si Spotify tarda o falla, se ofrece reintentar o abrir Spotify directamente.
+### Navegación y pruebas
 
-Al cargar el Embed, el navegador se comunica con Spotify y aplica sus políticas de privacidad y cookies. La disponibilidad y la reproducción dependen de Spotify, la cuenta, la región y el navegador. El sitio funciona en GitHub Pages con enlaces relativos y archivos estáticos.
+Desde la raíz del repositorio, sirve los archivos por HTTP (por ejemplo, `py -m http.server 8000 --bind 127.0.0.1` en Windows con Python) y abre http://127.0.0.1:8000/. Prueba la reproducción y la pausa desde la barra compacta, el cierre, la recarga, la navegación interna y los botones atrás y adelante. Prueba también con reproducción automática restringida y con el dominio de Spotify bloqueado.
 
-Cada enlace del portafolio carga un documento HTML independiente. Al salir de la página se libera el reproductor y termina la reproducción. History API por sí sola no mantiene el iframe. Para conservarlo haría falta interceptar enlaces, cargar contenido y reinicializar la navegación accesible, el foco, los metadatos y los componentes de cada página.
+En HTTP(S), `script.js` usa Fetch e History para cambiar encabezado, contenido, pie y metadatos sin desconectar el reproductor. Las páginas conservan su HTML independiente, su URL y sus enlaces relativos. Al cambiar de página limpio los observadores y eventos globales y vuelvo a iniciar los componentes locales. El formulario no guarda borradores al salir de Contacto. Los PDF, descargas y enlaces externos mantienen la navegación normal. Con `file://`, sin JavaScript, al recargar, abrir otra pestaña o si falla la navegación parcial, no hay continuidad del audio entre documentos.
 
 ## Comprobación y publicación manual
 

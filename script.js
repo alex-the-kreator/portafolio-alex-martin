@@ -18,7 +18,21 @@ function aplicarTemaGuardado() {
 }
 aplicarTemaGuardado();
 
+const baseSitio = new URL(".", document.currentScript.src);
+let pagina;
+
 document.addEventListener("DOMContentLoaded", () => {
+    sistema.addEventListener("change", aplicarTemaGuardado);
+    iniciarPagina();
+    if (/^https?:$/.test(location.protocol)) activarNavegacion();
+});
+
+/* Cada documento tiene sus propios eventos. El reproductor vive fuera de este ciclo. */
+function iniciarPagina() {
+    pagina = new AbortController();
+    if (typeof iniciarCertificados === "function") iniciarCertificados();
+    if (typeof iniciarCapturas === "function") iniciarCapturas();
+    mostrarCatalogoMusical();
     activarCambioTema();
     activarMenuMovil();
     activarNavbarFlotante();
@@ -26,7 +40,7 @@ document.addEventListener("DOMContentLoaded", () => {
     activarSelecciones();
     activarFormularioContacto();
     activarCarreteStack();
-});
+}
 
 /* La copia visual cierra el ciclo. Los lectores de pantalla leen una sola lista. */
 function activarCarreteStack() {
@@ -55,13 +69,12 @@ function activarCarreteStack() {
         boton.setAttribute("aria-label", pausado ? "Reanudar carrete de tecnologías" : "Pausar carrete de tecnologías");
         boton.firstElementChild.textContent = pausado ? "▶" : "Ⅱ";
     });
-    movimientoReducido.addEventListener("change", aplicarMovimiento);
+    movimientoReducido.addEventListener("change", aplicarMovimiento, { signal: pagina.signal });
     aplicarMovimiento();
 }
 
 function activarCambioTema() {
     aplicarTemaGuardado();
-    sistema.addEventListener("change", aplicarTemaGuardado);
     document.querySelector(".theme-toggle").addEventListener("click", () => {
         preferencia = raiz.classList.contains("theme-dark") ? "light" : "dark";
         aplicarTemaGuardado();
@@ -93,7 +106,7 @@ function activarMenuMovil() {
     for (const tipo of ["focusin", "click"]) {
         document.addEventListener(tipo, evento => {
             if (!nav.contains(evento.target)) mostrar(false);
-        });
+        }, { signal: pagina.signal });
     }
 }
 
@@ -115,9 +128,9 @@ function activarNavbarFlotante() {
     };
 
     actualizarEstado();
-    window.addEventListener("resize", actualizarEstado);
-    window.addEventListener("load", actualizarEstado);
-    window.addEventListener("scroll", actualizarEstado, { passive: true });
+    window.addEventListener("resize", actualizarEstado, { signal: pagina.signal });
+    window.addEventListener("load", actualizarEstado, { signal: pagina.signal });
+    window.addEventListener("scroll", actualizarEstado, { passive: true, signal: pagina.signal });
 }
 
 /* Animo cada bloque cuando empieza a entrar en pantalla, sin ocultarlo si falta JavaScript. */
@@ -146,6 +159,7 @@ function activarElementosReveal() {
         });
     }, { rootMargin: "0px 0px -48px" });
 
+    pagina.signal.addEventListener("abort", () => observador.disconnect());
     elementos.forEach((elemento) => observador.observe(elemento));
 
     /* Al filtrar certificados, dejo de observar las tarjetas anteriores y registro las nuevas. */
@@ -161,6 +175,7 @@ function activarElementosReveal() {
                 });
             }
         });
+        pagina.signal.addEventListener("abort", () => cambios.disconnect());
         cambios.observe(galeria, { childList: true });
     }
 }
@@ -225,5 +240,108 @@ function activarFormularioContacto() {
         const cuerpo = mensaje.value.trim() + "\n\n" + nombre.value.trim() + "\n" + remitente.value.trim();
         feedback.textContent = "Envía el borrador desde tu aplicación de correo. Si no se abre, copia mi dirección y escríbeme directamente.";
         location.href = correo.href + "?subject=" + encodeURIComponent(asunto.value.trim()) + "&body=" + encodeURIComponent(cuerpo);
+    });
+}
+
+/* Cargo una sola vez las herramientas de las páginas que no estaban en la entrada inicial. */
+const scriptsPagina = new Map();
+function cargarHerramienta(nombre) {
+    const src = new URL("assets/js/" + nombre + ".js", baseSitio).href;
+    if (!scriptsPagina.has(src)) {
+        const script = document.createElement("script");
+        script.src = src;
+        scriptsPagina.set(src, new Promise((resolve, reject) => {
+            script.onload = resolve;
+            script.onerror = reject;
+            document.head.append(script);
+        }));
+    }
+    return scriptsPagina.get(src);
+}
+
+async function prepararPagina(id) {
+    if (["index", "certificados"].includes(id) && typeof iniciarCertificados !== "function") {
+        await cargarHerramienta("certificates-data");
+        await cargarHerramienta("certificates");
+    }
+    if (id.startsWith("proyectos/") && typeof iniciarCapturas !== "function") {
+        await cargarHerramienta("screens");
+    }
+}
+
+function activarNavegacion() {
+    /* Fijo las rutas compartidas antes de entrar en el subdirectorio de proyectos. */
+    document.querySelectorAll('link[rel="icon"], link[rel="stylesheet"]').forEach(link => {
+        link.href = link.href;
+    });
+    const rutas = new Map(["index", "sobre-mi", "experiencia", "proyectos", "certificados",
+        "contacto", "proyectos/escape-planner", "proyectos/mascota-feliz"]
+        .map(id => [new URL(id + ".html", baseSitio).pathname, id]));
+    rutas.set(baseSitio.pathname, "index");
+    let peticion;
+    let actual = location.pathname + location.search;
+    history.scrollRestoration = "manual";
+    let desplazamiento = scrollY;
+    window.addEventListener("scroll", () => { desplazamiento = scrollY; }, { passive: true });
+
+    async function visitar(url, regreso = false) {
+        peticion?.abort();
+        const solicitud = new AbortController();
+        peticion = solicitud;
+        try {
+            const respuesta = await fetch(url, { signal: solicitud.signal });
+            if (!respuesta.ok || respuesta.redirected) throw new Error();
+            const html = await respuesta.text();
+            const destino = new DOMParser().parseFromString(html, "text/html");
+            const id = destino.body.dataset.page;
+            const bloques = [".site-header", "#contenido", ".site-footer"];
+            if (id !== rutas.get(url.pathname) || bloques.some(s => !destino.querySelector(s))) throw new Error();
+            await prepararPagina(id);
+            if (solicitud.signal.aborted) return;
+
+            if (!regreso) {
+                history.replaceState({ y: desplazamiento }, "", location.href);
+                history.pushState({ y: 0 }, "", url);
+            }
+            actual = url.pathname + url.search;
+            pagina.abort();
+            document.body.dataset.page = id;
+            document.title = destino.title;
+            const metas = 'meta[name="description"], meta[property^="og:"], link[rel="canonical"], script[type="application/ld+json"]';
+            document.head.querySelectorAll(metas).forEach(n => n.remove());
+            destino.head.querySelectorAll(metas).forEach(n => document.head.append(n));
+            /* Cambio solo estas regiones para no desconectar el iframe ni recargar la música. */
+            for (const selector of bloques) {
+                document.querySelector(selector).replaceWith(destino.querySelector(selector));
+            }
+            iniciarPagina();
+            const ancla = document.getElementById(url.hash.slice(1));
+            const foco = ancla || document.querySelector("#contenido");
+            foco.tabIndex = -1;
+            foco.focus({ preventScroll: true });
+            if (ancla) ancla.scrollIntoView({ behavior: "instant" });
+            else scrollTo({ top: regreso ? history.state?.y || 0 : 0, behavior: "instant" });
+        } catch {
+            // Si falta una página o falla la red, el enlace sigue funcionando de forma convencional.
+            if (!solicitud.signal.aborted) location.assign(url);
+        }
+    }
+
+    document.addEventListener("click", evento => {
+        const enlace = evento.target.closest("a[href]");
+        if (!enlace || evento.defaultPrevented || evento.button || evento.ctrlKey || evento.metaKey ||
+            evento.altKey || evento.shiftKey || enlace.hasAttribute("download") || enlace.target) return;
+        const url = new URL(enlace.href);
+        if (url.origin !== location.origin || !rutas.has(url.pathname)) return;
+        if (url.pathname + url.search === actual && url.hash) {
+            peticion?.abort();
+            return;
+        }
+        evento.preventDefault();
+        visitar(url);
+    });
+    window.addEventListener("popstate", () => {
+        peticion?.abort();
+        if (location.pathname + location.search !== actual) visitar(new URL(location.href), true);
     });
 }

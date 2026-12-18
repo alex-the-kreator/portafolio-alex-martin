@@ -79,14 +79,6 @@
     font-display: swap;
 }
 
-@font-face {
-    font-family: "Bungee Spice";
-    src: url("assets/fonts/Bungee_Spice/BungeeSpice-Regular.ttf") format("truetype");
-    font-weight: 400;
-    font-style: normal;
-    font-display: swap;
-}
-
 *, *::before, *::after { box-sizing: border-box; }
 html { scroll-behavior: smooth; scroll-padding-top: 7rem; }
 body {
@@ -246,21 +238,16 @@ strong { color: var(--title); }
 .hero__text .availability,
 .eyebrow.profile-kicker,
 .music-editorial__art .music-caption {
-    font: 400 clamp(.78rem, 1.8vw, 1rem)/1.4 "Bungee Spice", "Bungee Shade", sans-serif;
+    font-size: clamp(.78rem, 1.8vw, 1rem);
     letter-spacing: normal;
     text-transform: none;
 }
 
-/* Si el navegador no dibuja los colores de Spice, conservo la familia Bungee. */
-@supports not font-tech(color-COLRv1) {
-    .hero__text .availability, .eyebrow.profile-kicker, .music-editorial__art .music-caption {
-        font-family: "Bungee Shade", sans-serif;
-        color: #943600;
-    }
-    .theme-dark :is(.hero__text .availability, .eyebrow.profile-kicker, .music-editorial__art .music-caption) {
-        color: #ffad56;
-    }
-}
+/* Conservo los degradados de Bungee Spice como trazados, sin depender de fuentes de color. */
+.spice { height: auto; min-width: 0; }
+.availability .spice { width: 15.907em; }
+.profile-kicker .spice { width: 21.902em; }
+.music-caption .spice { width: 12.781em; margin-inline: auto; }
 
 .music-editorial__art .music-caption {
     text-align: center;
@@ -1123,7 +1110,6 @@ dialog h2 { font: 700 1.13rem/1.25 "DM Sans", sans-serif; letter-spacing: -.02em
     .hero__text .availability { margin: 0 0 1.3rem; }
     .hero__text .availability, .eyebrow.profile-kicker, .music-editorial__art .music-caption {
         font-size: clamp(.9rem, 4vw, 1rem);
-        text-wrap: balance;
     }
     .hero__title { font-size: 10vw; }
     .hero__text h2 { margin-top: 1.25rem; }

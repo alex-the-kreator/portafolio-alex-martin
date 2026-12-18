@@ -361,7 +361,7 @@ figcaption {
     min-block-size: 8.3rem;
     min-inline-size: 0;
     border-block-end: 1px solid var(--line);
-    /* Sombreo la franja completa para que los PNG queden sin recuadros. */
+    /* Mantengo una sombra común sin recuadros individuales. */
     background: linear-gradient(90deg, transparent, var(--tint) 12% 88%, transparent);
     box-shadow: inset 0 8px 24px -16px rgba(0, 24, 30, .4);
 }
@@ -385,86 +385,37 @@ figcaption {
     list-style: none;
 }
 
+/* Dejo que cada SVG conserve su proporción y separo los nombres de los símbolos. */
 .stack-reel__list li {
     display: flex;
+    align-items: center;
     justify-content: center;
     flex: none;
+    gap: .65em;
     margin: 0;
-    padding: 0 .5rem;
+    padding-inline: clamp(1rem, 2vw, 2rem);
+    font-size: clamp(1rem, 1.4vw, 1.25rem);
+    font-weight: 700;
+    line-height: 1.12;
+    color: var(--title);
 }
 
-/* Mantengo el nombre de cada tecnología para lectores de pantalla. */
-.stack-reel__logo + span {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    overflow: hidden;
-    clip-path: inset(50%);
-    white-space: nowrap;
+.stack-reel__list img {
+    width: clamp(4.4rem, 7vw, 5.7rem);
+    height: clamp(4.4rem, 7vw, 5.7rem);
+    object-fit: contain;
 }
 
-.stack-reel__logo {
-    position: relative;
-    font-size: clamp(13px, 1.3vw, 16px);
-    width: var(--slot, 8em);
-    height: 7em;
-    overflow: hidden;
-    --cut: brightness(1);
-    --ink: brightness(1);
-}
+.stack-reel__list span { max-width: 5em; }
+.stack-reel__list img[src$="/nginx.svg"] { width: clamp(8rem, 11vw, 10rem); height: auto; }
+.stack-reel__list img[src$="/aws.svg"] { width: clamp(7rem, 10vw, 9rem); }
 
-/* Centro el dibujo, no el lienzo. Solo fijo el ancho para conservar la proporción. */
-.stack-reel__logo img {
-    position: absolute;
-    top: 50%;
-    left: 50%;
-    width: var(--size, 6em);
-    max-width: none;
-    height: auto;
-    transform: translate(var(--x, -50%), var(--y, -50%));
-    filter: var(--cut) var(--ink) brightness(var(--logo-light, 1));
-}
-
-.stack-reel__logo.cutout { --cut: url(#reel-cutout); }
-.theme-dark .stack-reel__logo.lift-ink { --ink: url(#reel-ink); }
-.theme-dark .stack-reel__logo { --logo-light: 1.12; }
-.theme-dark [data-logo="js"], .theme-dark [data-logo="ec2"] { --ink: url(#reel-ink); }
-.theme-dark [data-logo="jpa"], .theme-dark [data-logo="bootstrap"] { --logo-light: 2; }
-.theme-dark [data-logo="github"], .theme-dark [data-logo="thymeleaf"] { --ink: brightness(0) invert(1); }
-[data-logo="spring"], [data-logo="security"], [data-logo="postman"],
-[data-logo="aws"], [data-logo="jdbc"], [data-logo="ec2"], [data-logo="jsp"] { --logo-light: .78; }
-[data-logo="jpa"] { --cut: url(#reel-cutout) contrast(1.35); --logo-light: .62; }
-.theme-dark [data-logo="jpa"] { --cut: url(#reel-cutout); }
-/* Conservo las letras blancas dentro del cuadrado negro de IntelliJ. */
-[data-logo="idea"]::before {
-    content: "";
-    position: absolute;
-    inset: 28% 31%;
-    background: white;
-}
-.theme-dark [data-logo="linux"] img { filter: drop-shadow(0 0 2px #89dace); }
-
-/* Compenso el margen vacío de cada archivo y doy más espacio a las marcas largas. */
-[data-logo="java"]      { --size: 7.7em; --y: -53%; }
-[data-logo="spring"]    { --slot: 11em; --size: 10em; --y: -46%; }
-[data-logo="security"]  { --slot: 12em; --size: 13em; }
-[data-logo="jpa"]       { --slot: 12em; --size: 22em; --y: -56%; }
-[data-logo="jdbc"]      { --slot: 11em; --size: 16em; }
-[data-logo="postgres"]  { --slot: 15em; --size: 14em; }
-[data-logo="jsp"]       { --size: 17em; --x: -52%; --y: -48%; }
-[data-logo="thymeleaf"] { --slot: 15em; --size: 15em; }
-[data-logo="html"]      { --size: 6.8em; }
-[data-logo="css"]       { --size: 4.2em; }
-[data-logo="js"]        { --size: 11em; }
-[data-logo="bootstrap"] { --slot: 13em; --size: 13em; }
-[data-logo="aws"]       { --slot: 11em; --size: 13em; }
-[data-logo="ec2"]       { --slot: 12em; --size: 13.5em; --x: -46%; }
-[data-logo="rds"]       { --slot: 11em; --size: 10em; }
-[data-logo="linux"]     { --size: 5em; }
-[data-logo="nginx"]     { --size: 7.8em; }
-[data-logo="ssh"]       { --size: 5.4em; }
-[data-logo="github"]    { --slot: 13em; --size: 17em; }
-[data-logo="postman"]   { --slot: 13em; --size: 12em; }
+/* Solo aclaro los símbolos que se pierden sobre la franja oscura. */
+.theme-dark .stack-reel__list [src$="/github.svg"] { filter: invert(1); }
+.theme-dark .stack-reel__list :is([src$="/java.svg"], [src$="/nginx.svg"]) { filter: brightness(1.45); }
+.theme-dark .stack-reel__list [src$="/aws.svg"] { filter: brightness(0) invert(1); }
+.theme-dark .stack-reel__list :is([src$="/hibernate.svg"], [src$="/thymeleaf.svg"]) { filter: brightness(1.55); }
+.theme-dark .stack-reel__list [src$="/linux.svg"] { filter: drop-shadow(0 0 2px #89dace); }
 
 .stack-reel__toggle {
     position: absolute;

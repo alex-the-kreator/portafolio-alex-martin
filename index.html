@@ -14,7 +14,7 @@
     <meta property="og:locale" content="es_CO">
     <link rel="icon" href="assets/icons/favicon.svg" type="image/svg+xml">
     <script src="script.js"></script>
-    <link rel="stylesheet" href="styles.css?v=spice2">
+    <link rel="stylesheet" href="styles.css?v=stack-svg">
     <link rel="stylesheet" href="assets/css/music-player.css">
     <script defer src="assets/js/music-data.js"></script>
     <script defer src="assets/js/spotify-player.js"></script>
@@ -113,42 +113,31 @@
         </dl>
         <section class="stack-reel" aria-labelledby="stack-reel-title">
             <h2 class="sr-only" id="stack-reel-title">Tecnologías que uso</h2>
-            <!-- Quito los fondos claros incrustados y aclaro la tinta oscura sin tocar los PNG. -->
-            <svg width="0" height="0" aria-hidden="true" style="position:absolute">
-                <defs>
-                    <filter id="reel-cutout" color-interpolation-filters="sRGB">
-                        <feColorMatrix values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  -.75 -.75 -.75 2.04 0"/>
-                    </filter>
-                    <filter id="reel-ink" color-interpolation-filters="sRGB">
-                        <feColorMatrix values="0 0 0 0 .88  0 0 0 0 1  0 0 0 0 .98  -1 -1 -1 1.42 0"/>
-                        <feComposite in2="SourceGraphic" operator="atop"/>
-                    </filter>
-                </defs>
-            </svg>
+            <!-- Comparto el símbolo de Java entre Java, JDBC y JSP y distingo cada tecnología por su nombre. -->
             <div class="stack-reel__window" role="group" aria-label="Logos de tecnologías" tabindex="0">
                 <div class="stack-reel__track">
                     <ul class="stack-reel__list" role="list">
-                        <li><span class="stack-reel__logo cutout" data-logo="java"><img src="logos%20stack/Java.png" alt="" loading="lazy" decoding="async"></span><span>Java</span></li>
-                        <li><span class="stack-reel__logo" data-logo="spring"><img src="logos%20stack/spring-boot.png" alt="" loading="lazy" decoding="async"></span><span>Spring Boot</span></li>
-                        <li><span class="stack-reel__logo cutout" data-logo="security"><img src="logos%20stack/Spring%20security.png" alt="" loading="lazy" decoding="async"></span><span>Spring Security</span></li>
-                        <li><span class="stack-reel__logo cutout" data-logo="jpa"><img src="logos%20stack/jpa%20hibernate%20png.png" alt="" loading="lazy" decoding="async"></span><span>JPA / Hibernate</span></li>
-                        <li><span class="stack-reel__logo cutout lift-ink" data-logo="jdbc"><img src="logos%20stack/jdbc.png" alt="" loading="lazy" decoding="async"></span><span>JDBC</span></li>
-                        <li><span class="stack-reel__logo lift-ink" data-logo="postgres"><img src="logos%20stack/PostgreSQL-Logo.png" alt="" loading="lazy" decoding="async"></span><span>PostgreSQL</span></li>
-                        <li><span class="stack-reel__logo cutout" data-logo="jsp"><img src="logos%20stack/jsp-featured-image.png" alt="" loading="lazy" decoding="async"></span><span>JSP</span></li>
-                        <li><span class="stack-reel__logo cutout lift-ink" data-logo="thymeleaf"><img src="logos%20stack/thymeleaf_logo_white.png" alt="" loading="lazy" decoding="async"></span><span>Thymeleaf</span></li>
-                        <li><span class="stack-reel__logo cutout lift-ink" data-logo="html"><img src="logos%20stack/html%205.png" alt="" loading="lazy" decoding="async"></span><span>HTML5</span></li>
-                        <li><span class="stack-reel__logo cutout lift-ink" data-logo="css"><img src="logos%20stack/css%20png.png" alt="" loading="lazy" decoding="async"></span><span>CSS3</span></li>
-                        <li><span class="stack-reel__logo" data-logo="js"><img src="logos%20stack/JavaScript-Symbol.png" alt="" loading="lazy" decoding="async"></span><span>JavaScript</span></li>
-                        <li><span class="stack-reel__logo cutout" data-logo="bootstrap"><img src="logos%20stack/bootstrap-logo-png_seeklogo-258859.png" alt="" loading="lazy" decoding="async"></span><span>Bootstrap</span></li>
-                        <li><span class="stack-reel__logo cutout" data-logo="aws"><img src="logos%20stack/AWS%20PNG.png" alt="" loading="lazy" decoding="async"></span><span>AWS</span></li>
-                        <li><span class="stack-reel__logo cutout" data-logo="ec2"><img src="logos%20stack/Amazon%20ec2.png" alt="" loading="lazy" decoding="async"></span><span>Amazon EC2</span></li>
-                        <li><span class="stack-reel__logo lift-ink" data-logo="rds"><img src="logos%20stack/Amazon%20rds.png" alt="" loading="lazy" decoding="async"></span><span>Amazon RDS</span></li>
-                        <li><span class="stack-reel__logo" data-logo="linux"><img src="logos%20stack/Linux_mascot_tux.png" alt="" loading="lazy" decoding="async"></span><span>Linux</span></li>
-                        <li><span class="stack-reel__logo" data-logo="nginx"><img src="logos%20stack/nginx-logo-png_seeklogo-373802.png" alt="" loading="lazy" decoding="async"></span><span>Nginx</span></li>
-                        <li><span class="stack-reel__logo" data-logo="ssh"><img src="logos%20stack/ssh.png" alt="" loading="lazy" decoding="async"></span><span>SSH</span></li>
-                        <li><span class="stack-reel__logo cutout lift-ink" data-logo="github"><img src="logos%20stack/github.png" alt="" loading="lazy" decoding="async"></span><span>GitHub</span></li>
-                        <li><span class="stack-reel__logo cutout" data-logo="idea"><img src="logos%20stack/intellij.png" alt="" loading="lazy" decoding="async"></span><span>IntelliJ IDEA</span></li>
-                        <li><span class="stack-reel__logo" data-logo="postman"><img src="logos%20stack/Postman_(software).png" alt="" loading="lazy" decoding="async"></span><span>Postman</span></li>
+                        <li><img src="assets/img/stack/java.svg" alt="Java" loading="lazy" decoding="async"></li>
+                        <li><img src="assets/img/stack/spring-boot.svg" alt="" loading="lazy" decoding="async"><span>Spring Boot</span></li>
+                        <li><img src="assets/img/stack/spring-security.svg" alt="" loading="lazy" decoding="async"><span>Spring Security</span></li>
+                        <li><img src="assets/img/stack/hibernate.svg" alt="" loading="lazy" decoding="async"><span>JPA / Hibernate</span></li>
+                        <li><img src="assets/img/stack/java.svg" alt="" loading="lazy" decoding="async"><span>JDBC</span></li>
+                        <li><img src="assets/img/stack/postgresql.svg" alt="PostgreSQL" loading="lazy" decoding="async"></li>
+                        <li><img src="assets/img/stack/java.svg" alt="" loading="lazy" decoding="async"><span>JSP</span></li>
+                        <li><img src="assets/img/stack/thymeleaf.svg" alt="Thymeleaf" loading="lazy" decoding="async"></li>
+                        <li><img src="assets/img/stack/html5.svg" alt="HTML5" loading="lazy" decoding="async"></li>
+                        <li><img src="assets/img/stack/css3.svg" alt="CSS3" loading="lazy" decoding="async"></li>
+                        <li><img src="assets/img/stack/javascript.svg" alt="JavaScript" loading="lazy" decoding="async"></li>
+                        <li><img src="assets/img/stack/bootstrap.svg" alt="Bootstrap" loading="lazy" decoding="async"></li>
+                        <li><img src="assets/img/stack/aws.svg" alt="AWS" loading="lazy" decoding="async"></li>
+                        <li><img src="assets/img/stack/aws-ec2.svg" alt="" loading="lazy" decoding="async"><span>Amazon EC2</span></li>
+                        <li><img src="assets/img/stack/aws-rds.svg" alt="" loading="lazy" decoding="async"><span>Amazon RDS</span></li>
+                        <li><img src="assets/img/stack/linux.svg" alt="Linux" loading="lazy" decoding="async"></li>
+                        <li><img src="assets/img/stack/nginx.svg" alt="Nginx" loading="lazy" decoding="async"></li>
+                        <li><img src="assets/img/stack/ssh.svg" alt="SSH" loading="lazy" decoding="async"></li>
+                        <li><img src="assets/img/stack/github.svg" alt="GitHub" loading="lazy" decoding="async"></li>
+                        <li><img src="assets/img/stack/intellij.svg" alt="IntelliJ IDEA" loading="lazy" decoding="async"></li>
+                        <li><img src="assets/img/stack/postman.svg" alt="Postman" loading="lazy" decoding="async"></li>
                     </ul>
                 </div>
             </div>

@@ -91,10 +91,13 @@
             <!-- Dibujo la órbita por detrás y por delante del retrato sin tapar el rostro. -->
             <figure class="hero__visual">
                 <div class="portrait-card">
+                    <svg class="orbit orbit--behind" viewBox="0 0 400 440" aria-hidden="true">
+                        <path d="M26 246C-38 309 -32 346 14 347" fill="none" stroke="currentColor" stroke-width="1.8"/>
+                    </svg>
                     <img src="assets/img/foto-portafolio.jpg" alt="Retrato de Edwar Alexander Villada Mártin" class="portrait-card__photo" fetchpriority="high">
                     <svg class="orbit" viewBox="0 0 400 440" aria-hidden="true">
-                        <path d="M26 246C-87 357 17 382 212 292S510 106 376 152" fill="none" stroke="currentColor" stroke-width="1.8"/>
-                        <path fill="currentColor" d="M375 96Q378 142 420 144Q378 147 375 192Q372 147 330 144Q372 141 375 96ZM414 77Q415 96 433 97Q415 99 414 118Q412 99 395 97Q412 96 414 77ZM24 317Q26 348 55 350Q26 352 24 383Q22 352-7 350Q22 348 24 317Z"/>
+                        <path d="M14 347C55 350 130 331 212 292S490 117 414 144" fill="none" stroke="currentColor" stroke-width="1.8"/>
+                        <path fill="currentColor" d="M414 112Q416 142 445 144Q416 146 414 176Q412 146 383 144Q412 142 414 112ZM435 74Q436 92 452 93Q436 94 435 112Q434 94 418 93Q434 92 435 74ZM19 320Q21 345 44 347Q21 349 19 374Q17 349-6 347Q17 345 19 320Z"/>
                     </svg>
                     <span class="location"><svg class="icon pin" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0ZM15 10a3 3 0 1 1-6 0 3 3 0 1 1 6 0Z"/></svg> Bogotá, Colombia</span>
                 </div>
@@ -108,6 +111,51 @@
             <div><dt><svg class="icon code" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 6l-6 6 6 6M17 6l6 6-6 6M14 3l-4 18"/></svg> 2 proyectos</dt><dd>principales de software</dd></div>
             <div><dt><svg class="icon cloud" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 19H6A5 5 0 0 1 5 9a7 7 0 0 1 14 1 4.5 4.5 0 0 1-1 9h-2m-4 2V11m-3 3 3-3 3 3"/></svg> 1 aplicación</dt><dd>en producción</dd></div>
         </dl>
+        <section class="stack-reel" aria-labelledby="stack-reel-title">
+            <h2 class="sr-only" id="stack-reel-title">Tecnologías que uso</h2>
+            <!-- Quito los fondos claros incrustados y aclaro la tinta oscura sin tocar los PNG. -->
+            <svg width="0" height="0" aria-hidden="true" style="position:absolute">
+                <defs>
+                    <filter id="reel-cutout" color-interpolation-filters="sRGB">
+                        <feColorMatrix values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  -.75 -.75 -.75 2.04 0"/>
+                    </filter>
+                    <filter id="reel-ink" color-interpolation-filters="sRGB">
+                        <feColorMatrix values="0 0 0 0 .88  0 0 0 0 1  0 0 0 0 .98  -1 -1 -1 1.42 0"/>
+                        <feComposite in2="SourceGraphic" operator="atop"/>
+                    </filter>
+                </defs>
+            </svg>
+            <div class="stack-reel__window" role="group" aria-label="Logos de tecnologías" tabindex="0">
+                <div class="stack-reel__track">
+                    <ul class="stack-reel__list" role="list">
+                        <li><span class="stack-reel__logo cutout" data-logo="java"><img src="logos%20stack/Java.png" alt="" loading="lazy" decoding="async"></span><span>Java</span></li>
+                        <li><span class="stack-reel__logo" data-logo="spring"><img src="logos%20stack/spring-boot.png" alt="" loading="lazy" decoding="async"></span><span>Spring Boot</span></li>
+                        <li><span class="stack-reel__logo cutout" data-logo="security"><img src="logos%20stack/Spring%20security.png" alt="" loading="lazy" decoding="async"></span><span>Spring Security</span></li>
+                        <li><span class="stack-reel__logo cutout" data-logo="jpa"><img src="logos%20stack/jpa%20hibernate%20png.png" alt="" loading="lazy" decoding="async"></span><span>JPA / Hibernate</span></li>
+                        <li><span class="stack-reel__logo cutout lift-ink" data-logo="jdbc"><img src="logos%20stack/jdbc.png" alt="" loading="lazy" decoding="async"></span><span>JDBC</span></li>
+                        <li><span class="stack-reel__logo lift-ink" data-logo="postgres"><img src="logos%20stack/PostgreSQL-Logo.png" alt="" loading="lazy" decoding="async"></span><span>PostgreSQL</span></li>
+                        <li><span class="stack-reel__logo cutout" data-logo="jsp"><img src="logos%20stack/jsp-featured-image.png" alt="" loading="lazy" decoding="async"></span><span>JSP</span></li>
+                        <li><span class="stack-reel__logo cutout lift-ink" data-logo="thymeleaf"><img src="logos%20stack/thymeleaf_logo_white.png" alt="" loading="lazy" decoding="async"></span><span>Thymeleaf</span></li>
+                        <li><span class="stack-reel__logo cutout lift-ink" data-logo="html"><img src="logos%20stack/html%205.png" alt="" loading="lazy" decoding="async"></span><span>HTML5</span></li>
+                        <li><span class="stack-reel__logo cutout lift-ink" data-logo="css"><img src="logos%20stack/css%20png.png" alt="" loading="lazy" decoding="async"></span><span>CSS3</span></li>
+                        <li><span class="stack-reel__logo" data-logo="js"><img src="logos%20stack/JavaScript-Symbol.png" alt="" loading="lazy" decoding="async"></span><span>JavaScript</span></li>
+                        <li><span class="stack-reel__logo cutout" data-logo="bootstrap"><img src="logos%20stack/bootstrap-logo-png_seeklogo-258859.png" alt="" loading="lazy" decoding="async"></span><span>Bootstrap</span></li>
+                        <li><span class="stack-reel__logo cutout" data-logo="aws"><img src="logos%20stack/AWS%20PNG.png" alt="" loading="lazy" decoding="async"></span><span>AWS</span></li>
+                        <li><span class="stack-reel__logo cutout" data-logo="ec2"><img src="logos%20stack/Amazon%20ec2.png" alt="" loading="lazy" decoding="async"></span><span>Amazon EC2</span></li>
+                        <li><span class="stack-reel__logo lift-ink" data-logo="rds"><img src="logos%20stack/Amazon%20rds.png" alt="" loading="lazy" decoding="async"></span><span>Amazon RDS</span></li>
+                        <li><span class="stack-reel__logo" data-logo="linux"><img src="logos%20stack/Linux_mascot_tux.png" alt="" loading="lazy" decoding="async"></span><span>Linux</span></li>
+                        <li><span class="stack-reel__logo" data-logo="nginx"><img src="logos%20stack/nginx-logo-png_seeklogo-373802.png" alt="" loading="lazy" decoding="async"></span><span>Nginx</span></li>
+                        <li><span class="stack-reel__logo" data-logo="ssh"><img src="logos%20stack/ssh.png" alt="" loading="lazy" decoding="async"></span><span>SSH</span></li>
+                        <li><span class="stack-reel__logo cutout lift-ink" data-logo="github"><img src="logos%20stack/github.png" alt="" loading="lazy" decoding="async"></span><span>GitHub</span></li>
+                        <li><span class="stack-reel__logo cutout" data-logo="idea"><img src="logos%20stack/intellij.png" alt="" loading="lazy" decoding="async"></span><span>IntelliJ IDEA</span></li>
+                        <li><span class="stack-reel__logo" data-logo="postman"><img src="logos%20stack/Postman_(software).png" alt="" loading="lazy" decoding="async"></span><span>Postman</span></li>
+                    </ul>
+                </div>
+            </div>
+            <button class="stack-reel__toggle" type="button" aria-label="Pausar carrete de tecnologías" hidden>
+                <span aria-hidden="true">Ⅱ</span>
+            </button>
+        </section>
         <section class="section reveal overview" aria-labelledby="overview-title">
             <p class="eyebrow">Perfil profesional</p>
             <h2 id="overview-title">Mi trabajo de un vistazo</h2>
@@ -118,20 +166,22 @@
                         <svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21a8 8 0 0 0-16 0m13-13a5 5 0 1 1-10 0 5 5 0 0 1 10 0Z"/></svg>
                         <span>Perfil</span>
                     </summary>
-                    <div class="overview-panel overview-panel--media">
+                    <div class="overview-panel overview-panel--profile">
                         <div class="overview-panel__body">
-                            <div class="overview-art overview-art--profile">
-                                <img src="assets/img/foto-portafolio.jpg" alt="Edwar Alexander Villada Mártin" loading="lazy">
-                            </div>
                             <div>
                                 <h3>Tecnología con contexto de negocio</h3>
                                 <p>He desarrollado software para el mismo equipo cuya operación coordiné. Busco aportar en backend junior, soporte de aplicaciones o análisis de información con Power BI.</p>
-                                <div class="overview-choices" role="group" aria-label="Capacidades profesionales">
-                                    <button type="button" aria-pressed="true" aria-controls="overview-profile-evidence" data-uso="Construí Escape Planner con Java, una API REST y una base de datos SQL.">Construir</button>
-                                    <button type="button" aria-pressed="false" aria-controls="overview-profile-evidence" data-uso="Desplegué en Linux sobre AWS, gestioné el servicio y revisé logs para diagnosticar fallos.">Operar</button>
-                                    <button type="button" aria-pressed="false" aria-controls="overview-profile-evidence" data-uso="Preparé informes comerciales mensuales, trimestrales y semestrales para la junta directiva.">Analizar</button>
-                                </div>
-                                <p class="overview-evidence" id="overview-profile-evidence" aria-live="polite" aria-atomic="true">Construí Escape Planner con Java, una API REST y una base de datos SQL.</p>
+                            </div>
+                            <div class="overview-choices overview-skills" role="group" aria-label="Capacidades profesionales">
+                                <button type="button" aria-pressed="true" aria-controls="overview-profile-evidence" data-uso="Construí Escape Planner con Java y Spring Boot. Organicé la gestión de eventos en una API REST.">Backend<span>Java · Spring Boot</span></button>
+                                <button type="button" aria-pressed="false" aria-controls="overview-profile-evidence" data-uso="Modelé y consulté datos relacionales en PostgreSQL para Escape Planner y en MySQL para Mascota Feliz.">Bases de datos<span>SQL · PostgreSQL · MySQL</span></button>
+                                <button type="button" aria-pressed="false" aria-controls="overview-profile-evidence" data-uso="Desplegué Escape Planner en AWS sobre Linux y usé los registros del servicio para diagnosticar fallos.">Operación<span>AWS · Linux · logs</span></button>
+                                <button type="button" aria-pressed="false" aria-controls="overview-profile-evidence" data-uso="Implementé autenticación y permisos por roles con Spring Security en Escape Planner.">Control de acceso<span>Spring Security · roles</span></button>
+                                <button type="button" aria-pressed="false" aria-controls="overview-profile-evidence" data-uso="Preparé informes comerciales mensuales, trimestrales y semestrales para la junta directiva.">Análisis<span>Power BI · indicadores</span></button>
+                                <button type="button" aria-pressed="false" aria-controls="overview-profile-evidence" data-uso="Coordiné equipos de hasta 10 personas y supervisé la operación diaria de la sede.">Coordinación<span>Equipos · operación de sede</span></button>
+                            </div>
+                            <div class="overview-profile-footer">
+                                <p class="overview-evidence" id="overview-profile-evidence" aria-live="polite" aria-atomic="true">Construí Escape Planner con Java y Spring Boot. Organicé la gestión de eventos en una API REST.</p>
                                 <a class="inline-link" href="sobre-mi.html">Conocer mi perfil <span aria-hidden="true">↗</span></a>
                             </div>
                         </div>

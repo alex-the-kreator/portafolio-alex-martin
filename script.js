@@ -25,7 +25,39 @@ document.addEventListener("DOMContentLoaded", () => {
     activarElementosReveal();
     activarSelecciones();
     activarFormularioContacto();
+    activarCarreteStack();
 });
+
+/* La copia visual cierra el ciclo. Los lectores de pantalla leen una sola lista. */
+function activarCarreteStack() {
+    const carrete = document.querySelector(".stack-reel");
+    if (!carrete) return;
+
+    const ventana = carrete.querySelector(".stack-reel__window");
+    const carril = carrete.querySelector(".stack-reel__track");
+    const boton = carrete.querySelector(".stack-reel__toggle");
+    const copia = carril.firstElementChild.cloneNode(true);
+    const movimientoReducido = matchMedia("(prefers-reduced-motion: reduce)");
+    copia.setAttribute("aria-hidden", "true");
+    carril.append(copia);
+
+    function aplicarMovimiento() {
+        const animar = !movimientoReducido.matches;
+        carrete.classList.toggle("is-animated", animar);
+        copia.hidden = !animar;
+        boton.hidden = !animar;
+        ventana.tabIndex = animar ? -1 : 0;
+        if (animar) ventana.scrollLeft = 0;
+    }
+
+    boton.addEventListener("click", () => {
+        const pausado = carrete.classList.toggle("is-paused");
+        boton.setAttribute("aria-label", pausado ? "Reanudar carrete de tecnologías" : "Pausar carrete de tecnologías");
+        boton.firstElementChild.textContent = pausado ? "▶" : "Ⅱ";
+    });
+    movimientoReducido.addEventListener("change", aplicarMovimiento);
+    aplicarMovimiento();
+}
 
 function activarCambioTema() {
     aplicarTemaGuardado();
@@ -88,24 +120,49 @@ function activarNavbarFlotante() {
     window.addEventListener("scroll", actualizarEstado, { passive: true });
 }
 
-/* El contenido es visible por defecto. Animo una sola vez al entrar en pantalla. */
+/* Animo cada bloque cuando empieza a entrar en pantalla, sin ocultarlo si falta JavaScript. */
 function activarElementosReveal() {
-    const elementos = document.querySelectorAll(".reveal");
-
     if (!window.IntersectionObserver || matchMedia("(prefers-reduced-motion: reduce)").matches) {
         return;
     }
 
+    const elementos = document.querySelectorAll(`
+        .metrics, .stack-reel, .overview > *, .split-layout,
+        #stack > :not(.stack), .stack > section, .editorial, #behind-the-code,
+        .intro, .timeline > details, #formacion, .project-card, #screens,
+        .filters, .certificate, .contact-layout > div, .site-footer
+    `);
+
     const observador = new IntersectionObserver((entradas) => {
         entradas.forEach((entrada) => {
             if (entrada.isIntersecting) {
+                entrada.target.classList.remove("entrada-pendiente");
                 entrada.target.classList.add("is-visible");
-                observador.unobserve(entrada.target);
+            } else if (entrada.boundingClientRect.top > 0) {
+                /* Solo reinicio los bloques que quedaron debajo de la ventana. */
+                entrada.target.classList.remove("is-visible");
+                entrada.target.classList.add("entrada-pendiente");
             }
         });
-    });
+    }, { rootMargin: "0px 0px -48px" });
 
     elementos.forEach((elemento) => observador.observe(elemento));
+
+    /* Al filtrar certificados, dejo de observar las tarjetas anteriores y registro las nuevas. */
+    const galeria = document.querySelector("#gallery");
+    if (galeria) {
+        const cambios = new MutationObserver(registros => {
+            for (const registro of registros) {
+                registro.removedNodes.forEach(nodo => {
+                    if (nodo instanceof Element) observador.unobserve(nodo);
+                });
+                registro.addedNodes.forEach(nodo => {
+                    if (nodo instanceof Element) observador.observe(nodo);
+                });
+            }
+        });
+        cambios.observe(galeria, { childList: true });
+    }
 }
 
 /* El diagrama, el stack y el resumen comparten el mismo patrón de selección. */

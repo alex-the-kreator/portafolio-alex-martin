@@ -202,7 +202,25 @@
                 <a class="inline-link" href="https://open.spotify.com/user/31b5u66xkfbhcjnqwmzdjqs66gyi" target="_blank" rel="noopener">Mi perfil de Spotify <span aria-hidden="true">↗</span></a>
             </div>
             <figure class="music-editorial__art">
-                <div class="music-disc" aria-hidden="true"></div>
+                <div class="jukebox" aria-label="Rockola de The Kreator FM" role="group" hidden>
+                    <div class="jukebox-stage" aria-hidden="true">
+                        <div class="music-disc"></div>
+                        <img class="jukebox-sleeve" alt="" width="180" height="180">
+                    </div>
+                    <div class="jukebox-info" aria-live="polite" aria-atomic="true">
+                        <strong></strong><span></span>
+                    </div>
+                    <div class="jukebox-controls">
+                        <button type="button" aria-label="Portada anterior" data-step="-1">‹</button>
+                        <div class="jukebox-reel"></div>
+                        <button type="button" aria-label="Portada siguiente" data-step="1">›</button>
+                    </div>
+                    <div class="jukebox-actions">
+                        <span class="jukebox-count"></span>
+                        <a target="_blank" rel="noopener noreferrer">Escuchar en Spotify ↗</a>
+                        <button type="button" hidden>Reproducir aquí</button>
+                    </div>
+                </div>
                 <figcaption class="music-caption"><img class="spice" src="assets/img/spice-riff.svg" alt="Clean code, good riff" width="204"></figcaption>
             </figure>
             <div class="music-editorial__catalog" data-music-editorial hidden></div>

@@ -300,7 +300,8 @@ strong { color: var(--title); }
 .overview-availability .availability,
 #stack > .eyebrow,
 #behind-the-code > div > .eyebrow,
-:is([data-page="experiencia"], [data-page="proyectos"]) .intro > .eyebrow,
+.project-card .eyebrow,
+:is([data-page="experiencia"], [data-page="proyectos"], [data-page="certificados"]) .intro > .eyebrow,
 #formacion > .eyebrow {
     font-family: "Syne Mono", monospace;
     font-weight: 400;

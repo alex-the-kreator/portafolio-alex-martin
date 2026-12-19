@@ -60,6 +60,7 @@ function montarRockola() {
     const carrete = buscar(".jukebox-reel");
     const funda = buscar(".jukebox-sleeve");
     const enlace = buscar(".jukebox-actions a");
+    const grande = buscar(".jukebox-stage");
     const escuchar = buscar(".jukebox-actions button");
     const total = discosFM.length;
     let indice = Math.max(0, discosFM.findIndex(d => d.id === portadaElegida));
@@ -70,19 +71,35 @@ function montarRockola() {
         if (this.src !== respaldo) this.src = respaldo;
     }
     funda.onerror = usarRespaldo;
-    /* Reciclo cinco botones aunque la lista completa tenga cientos de canciones. */
+    /* La tira contiene una entrada por canción. Solo cargo las imágenes cercanas. */
     carrete.replaceChildren();
-    const casillas = Array.from({ length: Math.min(5, total) }, (_, i) => {
+    const casillas = discosFM.map((disco, i) => {
         const boton = document.createElement("button");
         boton.type = "button";
+        boton.title = disco.nombre + " · " + disco.artista;
+        boton.setAttribute("aria-label", "Reproducir " + boton.title);
         const imagen = new Image();
         imagen.alt = "";
+        imagen.loading = "lazy";
         imagen.onerror = usarRespaldo;
+        imagen.src = disco.imagen;
         boton.append(imagen);
-        boton.onclick = () => elegir(Number(boton.dataset.indice));
+        boton.onclick = () => {
+            elegir(i);
+            reproducirSeleccion();
+        };
         carrete.append(boton);
         return boton;
     });
+    function reproducirSeleccion() {
+        document.dispatchEvent(new CustomEvent("fm:seleccionar", { detail: discosFM[indice].id }));
+    }
+    escuchar.onclick = reproducirSeleccion;
+    function centrar() {
+        const activo = casillas[indice];
+        carrete.scrollLeft = activo.offsetLeft - (carrete.clientWidth - activo.offsetWidth) / 2;
+    }
+    window.addEventListener("resize", centrar, { signal: pagina.signal });
     function elegir(n) {
         indice = ajustar(n);
         const disco = discosFM[indice];
@@ -92,16 +109,12 @@ function montarRockola() {
         buscar(".jukebox-info span").textContent = disco.artista;
         buscar(".jukebox-count").textContent = numero(indice + 1) + " / " + numero(total);
         enlace.href = "https://open.spotify.com/track/" + disco.id;
-        escuchar.hidden = !disco.reproducir;
-        escuchar.onclick = disco.reproducir || null;
         casillas.forEach((boton, i) => {
-            const pos = total > 5 ? ajustar(indice + i - 2) : i;
-            const pista = discosFM[pos];
-            boton.dataset.indice = pos;
-            boton.setAttribute("aria-label", pista.nombre + " · " + pista.artista);
-            boton.setAttribute("aria-pressed", pos === indice);
-            boton.firstChild.src = pista.imagen;
+            boton.tabIndex = i === indice ? 0 : -1;
+            boton.setAttribute("aria-pressed", i === indice);
         });
+        centrar();
+        grande.setAttribute("aria-label", "Reproducir " + disco.nombre);
         if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
             funda.animate([{ transform: "translateX(12%)", opacity: .6 }, { transform: "none", opacity: 1 }], { duration: 320 });
         }
@@ -116,15 +129,20 @@ function montarRockola() {
         elegir(indice + (e.key === "ArrowLeft" ? -1 : 1));
         if (carrete.contains(e.target)) buscar('[aria-pressed="true"]').focus();
     };
-    const escenario = buscar(".jukebox-stage");
     let inicio;
-    escenario.onpointerdown = e => {
+    let arrastre = false;
+    grande.onpointerdown = e => {
+        arrastre = false;
         inicio = e.clientX;
-        escenario.setPointerCapture(e.pointerId);
+        grande.setPointerCapture(e.pointerId);
     };
-    escenario.onpointerup = e => {
+    grande.onpointerup = e => {
         const distancia = e.clientX - inicio;
-        if (Math.abs(distancia) > 35) elegir(indice + (distancia < 0 ? 1 : -1));
+        arrastre = Math.abs(distancia) > 35;
+        if (arrastre) elegir(indice + (distancia < 0 ? 1 : -1));
+    };
+    grande.onclick = e => {
+        if (!arrastre || !e.detail) reproducirSeleccion();
     };
     caja.hidden = false;
     elegir(indice);
@@ -355,6 +373,7 @@ function montarKreatorFM() {
        interferir con una pausa ni con los botones del reproductor. */
     function desbloquear(evento) {
         if (!inicioPendiente || !controlador || premium?.player || modo === "carga") return;
+        if (evento.target.closest?.(".jukebox")) return;
         if (evento.target.closest?.(".music-player") && !evento.target.closest(".fm-launch")) return;
         if (evento.type === "keydown" && (evento.repeat || evento.ctrlKey || evento.altKey || evento.metaKey)) return;
         if (!["espera", "activar"].includes(modo)) return;
@@ -397,8 +416,46 @@ function montarKreatorFM() {
         }
     }
 
+    /* Al seleccionar una portada reutilizo la sesión Premium. Para invitados
+       mantengo una lista local debajo del Embed de la canción elegida. */
+    let pistaInvitada;
+    function tocarPortada(id) {
+        const disco = discosFM.find(d => d.id === id);
+        if (!disco) return;
+        if (premium?.player) {
+            const actual = premium;
+            const uri = "spotify:track:" + id;
+            const contexto = disco.enLista ? recursos[selector.selectedIndex].uri : uri;
+            actual.player.iniciar(contexto, false, disco.enLista ? uri : undefined).catch(actual.fallo);
+            return;
+        }
+        if (premium && !sesion) return;
+        if (pistaInvitada?.id === id && controlador && modo !== "carga") {
+            if (modo !== "sonando") reproducir(true);
+            return;
+        }
+        liberar();
+        pistaInvitada = recursoSpotify("spotify:track:" + id, "track");
+        if (canciones.hidden) {
+            canciones.replaceChildren();
+            for (const pista of discosFM) {
+                const boton = document.createElement("button");
+                boton.type = "button";
+                boton.dataset.uri = "spotify:track:" + pista.id;
+                boton.textContent = pista.nombre + " · " + pista.artista;
+                boton.onclick = () => tocarPortada(pista.id);
+                canciones.append(boton);
+            }
+            canciones.hidden = false;
+        }
+        canciones.querySelectorAll("button").forEach(b => b.setAttribute("aria-current", String(b.dataset.uri === pistaInvitada.uri)));
+        modulo.querySelectorAll(".fm-cover").forEach(img => img.src = disco.imagen);
+        cargar(true);
+    }
+    document.addEventListener("fm:seleccionar", e => tocarPortada(e.detail));
+
     async function cargar(automatico = false) {
-        const item = recursos[selector.selectedIndex];
+        const item = pistaInvitada || recursos[selector.selectedIndex];
         inicioPendiente = automatico;
         if (!item) {
             mostrar("vacio", "Todavía no hay una selección disponible.");
@@ -424,7 +481,7 @@ function montarKreatorFM() {
             const destino = document.createElement("div");
             embed.replaceChildren(destino);
             plazo = setTimeout(errorCarga, 15000);
-            api.createController(destino, { uri: item.uri, width: "100%", height: 352 }, nuevo => {
+            api.createController(destino, { uri: item.uri, width: "100%", height: pistaInvitada ? 152 : 352 }, nuevo => {
                 if (sesion !== solicitud) {
                     nuevo.destroy();
                     return;
@@ -465,6 +522,7 @@ function montarKreatorFM() {
         equipos.hidden = canciones.hidden = true;
         equipos.replaceChildren();
         canciones.replaceChildren();
+        pistaInvitada = null;
         discosFM = kreatorMusic.portadas;
         montarRockola();
         modulo.querySelectorAll(".fm-cover").forEach(img => img.src = portada);
@@ -545,6 +603,8 @@ function montarKreatorFM() {
         function listo(player) {
             if (premium !== intento) return;
             liberar();
+            pistaInvitada = null;
+            canciones.replaceChildren();
             intento.player = player;
             equipos.hidden = true;
             equipos.replaceChildren();
@@ -571,9 +631,9 @@ function montarKreatorFM() {
                         canciones.append(b);
                         const imagen = pista.album?.images?.[1] || pista.album?.images?.[0];
                         const recurso = recursoSpotify(pista.uri, "track");
-                        if (imagen && recurso) albumes.push({
+                        if (recurso) albumes.push({
                             id: recurso.id, nombre: pista.name, artista: pista.artists.map(a => a.name).join(", "),
-                            imagen: imagen.url, reproducir: b.onclick
+                            imagen: imagen?.url || portada, enLista: true
                         });
                     }
                     if (albumes.length) {
@@ -661,6 +721,9 @@ function montarKreatorFM() {
     buscar(".fm-close").addEventListener("click", () => contraer(true));
     /* Abrir o minimizar nunca sustituye la playlist ni reinicia su pista. */
     selector.addEventListener("change", () => {
+        pistaInvitada = null;
+        canciones.hidden = true;
+        canciones.replaceChildren();
         liberar();
         cargar(true);
     });

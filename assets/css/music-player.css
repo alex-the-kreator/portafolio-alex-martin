@@ -168,7 +168,10 @@ body:has(.music-player) .site-footer { padding-bottom: max(4.75rem, calc(4rem + 
     margin: .5rem auto 1.25rem;
     position: relative;
     touch-action: pan-y;
-    cursor: grab;
+    cursor: pointer;
+    display: block;
+    background: transparent;
+    padding: 0;
 }
 .jukebox-sleeve {
     position: absolute;
@@ -204,14 +207,28 @@ body:has(.music-player) .site-footer { padding-bottom: max(4.75rem, calc(4rem + 
     min-height: 44px;
     min-width: 1.7rem;
 }
-.jukebox-reel { display: flex; flex: 1; justify-content: center; gap: 3%; min-width: 0; }
-.jukebox-reel button { width: 17%; transition: transform .2s ease; }
+.jukebox-reel {
+    display: flex;
+    position: relative;
+    flex: 1;
+    gap: 3%;
+    min-width: 0;
+    overflow-x: auto;
+    padding: .6rem .3rem;
+    scrollbar-width: thin;
+    scrollbar-color: var(--accent) transparent;
+}
+.jukebox-reel button { flex: 0 0 17.5%; min-width: 0; transition: transform .2s ease; }
 .jukebox-reel img { display: block; width: 100%; aspect-ratio: 1; }
 .jukebox-reel button[aria-pressed="true"] { outline: 2px solid var(--accent); outline-offset: 2px; }
 .jukebox-actions { flex-wrap: wrap; border-top: 1px solid var(--line); padding-block: .6rem; font: 400 .95rem/1.4 "Syne Mono", monospace; }
 .jukebox-actions :is(a, button) { color: var(--accent); padding-block: .45rem; }
 .jukebox-actions :is(a, button):hover { text-decoration: underline; }
 .jukebox-count { color: var(--color-muted); }
+.jukebox-reel img { background: var(--soft); }
+@media (max-width: 420px) {
+    .jukebox-actions { font-size: .78rem; gap: .25rem; }
+}
 .music-editorial__art .music-caption { margin: .5rem auto 0; }
 @media (prefers-reduced-motion: no-preference) {
     .music-disc { animation: vinilo 12s linear infinite; }

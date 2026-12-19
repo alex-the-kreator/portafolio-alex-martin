@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="es">
+<head>
+    <meta charset="utf-8">
+    <meta name="referrer" content="no-referrer">
+    <meta name="robots" content="noindex">
+    <title>Conectar Spotify | The Kreator FM</title>
+</head>
+<body>
+    <p>Vuelve al portafolio. Si no se conectó Spotify, cierra esta ventana e inténtalo de nuevo.</p>
+    <script>
+        /* Devuelvo el código solo a la ventana del portafolio que inició la conexión. */
+        const params = new URLSearchParams(location.search);
+        history.replaceState(null, "", location.pathname);
+        if (window.opener) {
+            window.opener.postMessage({
+                type: "fm-spotify",
+                code: params.get("code"),
+                state: params.get("state")
+            }, location.origin);
+            window.close();
+        }
+    </script>
+</body>
+</html>

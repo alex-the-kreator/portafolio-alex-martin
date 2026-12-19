@@ -1,6 +1,8 @@
 /* Completo la URL al publicar cada playlist. El id puede deducirse del enlace
    oficial. Las colecciones pendientes quedan fuera de la interfaz. */
 const kreatorMusic = {
+    /* Aquí solo va el Client ID público del Dashboard de Spotify, nunca el secreto. */
+    clientId: "0a096ad118c5474b9e9591a300e8d394",
     perfil: "https://open.spotify.com/user/31b5u66xkfbhcjnqwmzdjqs66gyi",
     /* Si añado favoritas con title, artist, uri y category, inicio con una por sesión. */
     favoritas: [],

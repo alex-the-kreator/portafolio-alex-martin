@@ -72,6 +72,18 @@ Uso una sola instancia de la [iFrame API oficial](https://developer.spotify.com/
 - En localStorage uso `fm-musica` para activa, pausa o cerrada, y `fm-ultima` para evitar repetir favoritas. En sessionStorage uso `fm-favorita`. El tema sigue en `alex-theme`. Si el almacenamiento está bloqueado, las preferencias pueden perderse al recargar.
 - Spotify aplica sus políticas de privacidad y cookies. Puede ofrecer solo muestras, pedir inicio de sesión o restringir contenido según cuenta, región y navegador. El Embed no siempre informa la causa de una restricción; uso el aviso oficial, la opción de reintento ante fallos de carga y un enlace directo a Spotify.
 
+### Spotify Premium opcional
+
+Sin configurar nada se mantiene el Embed para invitados. Para habilitar canciones completas:
+
+1. En [Spotify for Developers](https://developer.spotify.com/dashboard) configura una aplicación con Web API y Web Playback SDK. En modo desarrollo el titular necesita Premium y debes autorizar a cada usuario en User Management (hasta cinco). No equivale a acceso público ilimitado.
+2. Registra exactamente `https://alex-the-kreator.github.io/portafolio-alex-martin/spotify-callback.html`. Para pruebas desde la raíz local agrega `http://127.0.0.1:8000/spotify-callback.html`. No uses file:// ni localhost.
+3. Copia solo el Client ID público en `clientId` de `assets/js/music-data.js`. Nunca publiques el Client Secret. El botón se oculta si falta el ID o el origen no es compatible.
+4. Abre The Kreator FM, pulsa **Conectar Spotify Premium**, autoriza en la ventana emergente y pulsa **Reproducir**. Spotify Connect usará este navegador como dispositivo de reproducción. Comprueba que pausar, minimizar, cambiar de página y reanudar no reinicien la lista.
+5. **Desconectar Spotify** vuelve al Embed. Cerrar el reproductor o recargar termina la sesión local; no cierra tu cuenta en Spotify. Para retirar la autorización visita [las aplicaciones de tu cuenta](https://www.spotify.com/account/apps/).
+
+En `assets/js/spotify-premium.js` uso OAuth con PKCE y los permisos `streaming` y `user-modify-playback-state`. Los tokens solo se mantienen en memoria. El SDK se carga al autorizar; si Spotify no permite la reproducción, se ofrecen muestras. La reproducción completa requiere una cuenta Premium autorizada, un navegador compatible y acceso al contenido.
+
 ### Navegación y pruebas
 
 Desde la raíz del repositorio, sirve los archivos por HTTP (por ejemplo, `py -m http.server 8000 --bind 127.0.0.1` en Windows con Python) y abre http://127.0.0.1:8000/. Prueba la reproducción y la pausa desde la barra compacta, el cierre, la recarga, la navegación interna y los botones atrás y adelante. Prueba también con reproducción automática restringida y con el dominio de Spotify bloqueado.

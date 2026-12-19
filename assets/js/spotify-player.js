@@ -357,8 +357,32 @@ function montarKreatorFM() {
         intento.ventana = ventana;
         conectar.textContent = "Cancelar conexión";
         aviso.textContent = "Autoriza el acceso en la ventana de Spotify.";
-        intento.fallo = () => {
-            if (premium === intento) desconectar("No se pudo conectar. Revisa tu acceso Premium o continúa con las muestras.");
+        function informar(mensaje) {
+            if (premium === intento) aviso.textContent = mensaje;
+        }
+        intento.fallo = error => {
+            if (premium !== intento) return;
+            /* No muestro códigos OAuth, tokens ni respuestas privadas del proveedor. */
+            const motivo = typeof error === "string" ? error : error?.message;
+            const mensajes = {
+                account_error: "Spotify no reconoce Premium en la cuenta autorizada. Comprueba qué cuenta usaste.",
+                authentication_error: "Spotify rechazó la sesión. Vuelve a autorizar la aplicación.",
+                permisos: "Faltan permisos de reproducción. Autoriza de nuevo The Kreator FM.",
+                initialization_error: "No se pudo iniciar el audio protegido. Habilita el contenido protegido o prueba otro navegador.",
+                playback_error: "Spotify no pudo reproducir esta pista. Prueba otra selección.",
+                not_ready: "Spotify perdió la conexión con este dispositivo. Intenta conectarlo de nuevo.",
+                timeout: "Spotify no terminó de conectar. Revisa la red y los bloqueadores del navegador.",
+                connect: "Spotify no registró este navegador como dispositivo. Comprueba el acceso de la cuenta en Gestión de usuarios.",
+                "SDK no disponible.": "No se pudo descargar el reproductor de Spotify. Comprueba si el navegador bloquea sdk.scdn.co.",
+                play_403: "Spotify denegó la reproducción (403). Revisa Premium y Gestión de usuarios.",
+                play_404: "Spotify no encontró este dispositivo (404). Vuelve a conectar.",
+                play_401: "La sesión de Spotify caducó (401). Vuelve a conectar."
+            };
+            const http = /^(token|play)_(\d{3})$/.exec(motivo);
+            const etapa = http?.[1] === "token" ? "la autorización" : "la reproducción";
+            desconectar(mensajes[motivo] || (http
+                ? "Spotify rechazó " + etapa + " (" + http[2] + "). Vuelve a conectar."
+                : "No se completó la conexión con Spotify. Revisa la red o los permisos del navegador."));
         };
         function listo(player) {
             if (premium !== intento) return;
@@ -386,11 +410,11 @@ function montarKreatorFM() {
         }
         try {
             await cargarHerramienta("spotify-premium");
-            if (premium === intento) await conectarPremiumFM(ventana, intento.signal, listo, pistaActual, intento.fallo);
+            if (premium === intento) await conectarPremiumFM(ventana, intento.signal, listo, pistaActual, intento.fallo, informar);
         } catch (error) {
             if (premium === intento && error.message === "Conexión cancelada.") {
                 desconectar("Conexión cancelada. Puedes seguir escuchando muestras.");
-            } else intento.fallo();
+            } else intento.fallo(error);
         }
     });
 

@@ -49,9 +49,15 @@ function crearTokenFM(datos, signal) {
             method: "POST", signal,
             body: new URLSearchParams({ client_id: kreatorMusic.clientId, ...datos })
         });
-        if (!respuesta.ok) throw new Error("Autorización no disponible.");
+        if (!respuesta.ok) throw new Error("token_" + respuesta.status);
         const info = await respuesta.json();
-        if (!info.access_token) throw new Error("Sesión inválida.");
+        if (!info.access_token) throw new Error("authentication_error");
+        if (typeof info.scope === "string") {
+            const permisos = info.scope.split(" ");
+            if (!permisos.includes("streaming") || !permisos.includes("user-modify-playback-state")) {
+                throw new Error("permisos");
+            }
+        }
         token = info.access_token;
         refresh = info.refresh_token || refresh;
         datos = { grant_type: "refresh_token", refresh_token: refresh };
@@ -80,12 +86,16 @@ function cargarSDKFM() {
 }
 
 /* Solo inicio audio en el dispositivo de esta pestaña, tras pulsar Reproducir. */
-async function conectarPremiumFM(ventana, signal, listo, actualizar, fallo) {
+async function conectarPremiumFM(ventana, signal, listo, actualizar, fallo, informar) {
     const datos = await autorizarFM(ventana, signal);
+    informar("Comprobando la autorización de Spotify…");
     const token = crearTokenFM(datos, signal);
-    const limite = setTimeout(fallo, 25000);
+    let limite = setTimeout(() => fallo("timeout"), 30000);
     signal.addEventListener("abort", () => clearTimeout(limite), { once: true });
-    await Promise.all([token(), cargarSDKFM()]);
+    await token();
+    signal.throwIfAborted();
+    informar("Conectando este navegador como dispositivo de Spotify…");
+    await cargarSDKFM();
     signal.throwIfAborted();
     const player = new Spotify.Player({
         name: "The Kreator FM",
@@ -93,20 +103,31 @@ async function conectarPremiumFM(ventana, signal, listo, actualizar, fallo) {
     });
     signal.addEventListener("abort", () => player.disconnect(), { once: true });
     let iniciado = false;
-    for (const tipo of ["account_error", "authentication_error", "initialization_error", "playback_error", "not_ready"]) {
-        player.addListener(tipo, fallo);
+    let dispositivo;
+    for (const tipo of ["account_error", "authentication_error", "initialization_error", "playback_error"]) {
+        player.addListener(tipo, () => fallo(tipo));
     }
+    /* Un corte breve de Spotify Connect no debería cerrar la sesión ni reiniciar la lista. */
+    player.addListener("not_ready", () => {
+        if (signal.aborted || !dispositivo) return;
+        informar("Reconectando el dispositivo de Spotify…");
+        clearTimeout(limite);
+        limite = setTimeout(() => fallo("not_ready"), 15000);
+    });
     player.addListener("player_state_changed", estado => {
         if (!signal.aborted && iniciado && estado) actualizar(estado);
     });
     player.addListener("ready", ({ device_id }) => {
         if (signal.aborted) return;
         clearTimeout(limite);
+        const reconexion = Boolean(dispositivo);
+        dispositivo = device_id;
+        if (reconexion) return informar("Spotify Premium conectado.");
         listo({
             async iniciar(uri) {
                 await player.activateElement();
                 const destino = new URL("https://api.spotify.com/v1/me/player/play");
-                destino.searchParams.set("device_id", device_id);
+                destino.searchParams.set("device_id", dispositivo);
                 const body = uri.startsWith("spotify:track:") ? { uris: [uri] } : { context_uri: uri };
                 const acceso = await token();
                 iniciado = true;
@@ -115,7 +136,7 @@ async function conectarPremiumFM(ventana, signal, listo, actualizar, fallo) {
                     headers: { Authorization: "Bearer " + acceso, "Content-Type": "application/json" },
                     body: JSON.stringify(body)
                 });
-                if (!respuesta.ok) fallo();
+                if (!respuesta.ok) fallo("play_" + respuesta.status);
             },
             pause: () => player.pause(),
             async resume() {
@@ -124,5 +145,5 @@ async function conectarPremiumFM(ventana, signal, listo, actualizar, fallo) {
             }
         });
     });
-    if (!await player.connect()) fallo();
+    if (await player.connect() === false && !dispositivo) fallo("connect");
 }

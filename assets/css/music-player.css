@@ -11,6 +11,7 @@
 }
 
 .fm-launch,
+.fm-mini .fm-skip,
 .fm-mini-action,
 .fm-panel {
     pointer-events: auto;
@@ -33,7 +34,7 @@
     letter-spacing: .04em;
 }
 
-.fm-mini { display: inline-flex; align-items: center; gap: .35rem; max-width: 100%; }
+.fm-mini { display: inline-flex; align-items: center; gap: .25rem; max-width: 100%; }
 .fm-cover { object-fit: cover; border-radius: .75rem; flex: none; }
 .fm-launch .fm-cover { border-radius: 50%; }
 .fm-launch strong { font-size: .84rem; letter-spacing: 0; }
@@ -99,6 +100,17 @@
 .fm-embed iframe { display: block; border: 0; width: 100%; border-radius: .8rem; }
 .fm-links { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: .4rem; font-size: .86rem; }
 .fm-links .inline-link { min-height: 44px; }
+.fm-skip[data-salto="anterior"] svg { transform: rotate(180deg); }
+.fm-skip:disabled { opacity: .45; cursor: default; }
+.fm-mini-action { padding: 0; }
+.fm-mini .fm-launch { flex: 1; min-width: 0; }
+.fm-mini .fm-launch strong { font-size: .8rem; line-height: 1.1; }
+.fm-mini .fm-launch > span:last-child { display: none; }
+.fm-links .inline-link { flex-basis: 100%; justify-content: center; }
+@media (max-width: 365px) {
+    .fm-mini .fm-launch strong { display: none; }
+    .fm-launch::after { content: "FM"; font-weight: 700; }
+}
 .fm-header .fm-icon-button { flex: none; }
 
 @media (max-width: 640px) {

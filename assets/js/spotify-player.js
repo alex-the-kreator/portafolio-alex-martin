@@ -103,6 +103,12 @@ function favoritaDeSesion() {
 }
 
 function montarKreatorFM() {
+    const muestras = (kreatorMusic.muestras || []).map(id => recursoSpotify("spotify:track:" + id, "track")).filter(Boolean);
+    for (let i = muestras.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [muestras[i], muestras[j]] = [muestras[j], muestras[i]];
+    }
+    let indice = 0;
     const recursos = [...listasFM];
     const favorita = favoritaDeSesion();
     if (favorita) recursos.unshift(favorita);
@@ -111,7 +117,7 @@ function montarKreatorFM() {
     modulo.setAttribute("aria-label", "THE KREATOR FM");
     modulo.innerHTML = `
         <div class="fm-mini">
-            <button class="fm-launch" type="button" aria-expanded="false" aria-controls="fm-panel">
+            <button class="fm-launch" type="button" aria-label="Abrir The Kreator FM" aria-expanded="false" aria-controls="fm-panel">
                 <img class="fm-cover" width="40" height="40" alt="">
                 <strong>THE KREATOR FM</strong>
                 <span class="fm-dot" aria-hidden="true"></span>
@@ -128,7 +134,7 @@ function montarKreatorFM() {
                     <h2 id="fm-title" tabindex="-1">THE KREATOR FM</h2>
                 </div>
                 <button class="fm-icon-button fm-minimize" type="button" aria-label="Minimizar reproductor">−</button>
-                <button class="fm-icon-button fm-close" type="button" aria-label="Cerrar y detener">×</button>
+                <button class="fm-icon-button fm-close" type="button" aria-label="Cerrar y pausar">×</button>
             </header>
             <p class="fm-tagline">Good code, loud music</p>
             <div class="fm-account" hidden>
@@ -158,6 +164,20 @@ function montarKreatorFM() {
     const fuente = buscar(".fm-source");
     const rapida = buscar(".fm-mini-action");
     const estado = buscar(".fm-status");
+    /* Los dos tamaños del reproductor comparten la misma cola y sesión. */
+    for (const boton of [accion, rapida]) {
+        for (const direccion of ["anterior", "siguiente"]) {
+            const salto = document.createElement("button");
+            salto.type = "button";
+            salto.className = "fm-icon-button fm-skip";
+            salto.dataset.salto = direccion;
+            salto.setAttribute("aria-label", "Canción " + direccion);
+            salto.innerHTML = '<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M5 5v14l11-7zM17 5h2v14h-2z"/></svg>';
+            salto.addEventListener("click", () => cambiarPista(direccion));
+            if (direccion === "anterior") boton.before(salto);
+            else boton.after(salto);
+        }
+    }
     const enlace = enlaceSpotify("Abrir en Spotify ↗", recursos[0]?.url || "");
     enlace.hidden = !recursos.length;
     buscar(".fm-links").append(enlace);
@@ -169,13 +189,6 @@ function montarKreatorFM() {
     let sesion;
     let controlador;
     let plazo;
-    let preferencia;
-    try { preferencia = localStorage.getItem("fm-musica"); } catch { /* Es opcional. */ }
-    function guardar(valor) {
-        if (preferencia === valor) return;
-        preferencia = valor;
-        try { localStorage.setItem("fm-musica", valor); } catch { /* Mantengo la decisión en memoria. */ }
-    }
 
     function mostrar(nuevo, texto) {
         const suena = nuevo === "sonando";
@@ -192,9 +205,13 @@ function montarKreatorFM() {
         rapida.hidden = !etiqueta || modo === "error";
         if (etiqueta) {
             accion.textContent = etiqueta;
-            rapida.textContent = suena ? "Ⅱ" : etiqueta;
+            rapida.textContent = suena ? "Ⅱ" : modo === "espera" ? "■" : "▶";
             rapida.setAttribute("aria-label", etiqueta);
         }
+        modulo.querySelectorAll(".fm-skip").forEach(b => {
+            b.disabled = !["sonando", "pausa", "activar"].includes(modo) ||
+                (!premium?.player && muestras.length < 2);
+        });
     }
 
     function liberar() {
@@ -212,7 +229,6 @@ function montarKreatorFM() {
     }
 
     function pausar() {
-        guardar("pausa");
         clearTimeout(plazo);
         try {
             mostrar("pausando", "Pausando…");
@@ -247,7 +263,6 @@ function montarKreatorFM() {
     function confirmar() {
         if (modo === "pausando") return;
         clearTimeout(plazo);
-        guardar("activa");
         mostrar("sonando", "Reproduciendo en Spotify.");
     }
 
@@ -266,15 +281,31 @@ function montarKreatorFM() {
             }
         } else if (!data.isPaused && data.playingURI) {
             confirmar();
+        } else if (data.isPaused && modo === "sonando" && muestras.length > 1 &&
+            data.duration > 0 && data.position >= data.duration - 200) {
+            cambiarPista("siguiente");
         } else if (data.isPaused && (modo === "sonando" || modo === "pausando")) {
             clearTimeout(plazo);
-            guardar("pausa");
             mostrar("pausa", "Música en pausa.");
         }
     }
 
+    async function cambiarPista(direccion) {
+        if (premium?.player) {
+            const actual = premium;
+            try { await actual.player[direccion](); }
+            catch { if (actual === premium) aviso.textContent = "Spotify no pudo cambiar la pista."; }
+            return;
+        }
+        if (muestras.length < 2) return;
+        indice = (indice + (direccion === "anterior" ? -1 : 1) + muestras.length) % muestras.length;
+        liberar();
+        cargar(true);
+    }
+
     async function cargar(automatico = false) {
-        const item = recursos[selector.selectedIndex];
+        const seleccion = recursos[selector.selectedIndex];
+        const item = seleccion === listasFM[0] && muestras.length ? muestras[indice] : seleccion;
         if (!item) {
             mostrar("vacio", "Todavía no hay una selección disponible.");
             return;
@@ -371,7 +402,8 @@ function montarKreatorFM() {
                 initialization_error: "No se pudo iniciar el audio protegido. Habilita el contenido protegido o prueba otro navegador.",
                 playback_error: "Spotify no pudo reproducir esta pista. Prueba otra selección.",
                 not_ready: "Spotify perdió la conexión con este dispositivo. Intenta conectarlo de nuevo.",
-                timeout: "Spotify no terminó de conectar. Revisa la red y los bloqueadores del navegador.",
+                timeout_token: "Spotify no respondió al validar la autorización. Comprueba el acceso a accounts.spotify.com.",
+                timeout_device: "Sesión autorizada, pero Spotify Connect no registró este navegador tras dos intentos. Comprueba el contenido protegido y los bloqueadores.",
                 connect: "Spotify no registró este navegador como dispositivo. Comprueba el acceso de la cuenta en Gestión de usuarios.",
                 "SDK no disponible.": "No se pudo descargar el reproductor de Spotify. Comprueba si el navegador bloquea sdk.scdn.co.",
                 play_403: "Spotify denegó la reproducción (403). Revisa Premium y Gestión de usuarios.",
@@ -395,6 +427,7 @@ function montarKreatorFM() {
             enlace.href = item.url;
             enlace.textContent = "Abrir en Spotify ↗";
             mostrar("lista", item.nombre + " · Canciones completas");
+            actuar(true);
         }
         function pistaActual({ paused, track_window }) {
             const pista = track_window?.current_track;
@@ -418,14 +451,17 @@ function montarKreatorFM() {
         }
     });
 
-    function actuar() {
+    function actuar(automatico = false) {
         if (premium?.player) {
             const actual = premium;
             const { player, fallo } = actual;
             const accionActual = modo;
             mostrar("procesando", "Esperando a Spotify…");
-            actual.plazo = setTimeout(fallo, 15000);
-            if (accionActual === "lista") player.iniciar(recursos[selector.selectedIndex].uri).catch(fallo);
+            actual.plazo = setTimeout(() => {
+                if (actual !== premium) return;
+                mostrar(accionActual, "Spotify no confirmó la acción. Pulsa el control para reintentar.");
+            }, 12000);
+            if (accionActual === "lista") player.iniciar(recursos[selector.selectedIndex].uri, automatico === true).catch(fallo);
             else if (accionActual === "sonando") player.pause().catch(fallo);
             else player.resume().catch(fallo);
             return;
@@ -437,10 +473,14 @@ function montarKreatorFM() {
 
     function contraer(cerrar = false) {
         if (cerrar) {
-            if (premium) desconectar("Puedes volver a conectar Spotify.", false);
-            guardar("cerrada");
-            liberar();
-            mostrar("cerrada", "Reproductor cerrado.");
+            if (premium && !premium.player) desconectar("Conexión cancelada.", false);
+            if (modo === "sonando" || modo === "espera") actuar();
+            else if (modo === "carga") {
+                liberar();
+                cargar(false);
+            } else if (modo === "procesando" && premium?.player) {
+                premium.player.pause().catch(premium.fallo);
+            }
         }
         panel.inert = true;
         mini.hidden = false;
@@ -459,7 +499,6 @@ function montarKreatorFM() {
     buscar(".fm-minimize").addEventListener("click", () => contraer());
     buscar(".fm-close").addEventListener("click", () => contraer(true));
     selector.addEventListener("change", () => {
-        guardar("pausa");
         if (!controlador || modo === "carga") liberar();
         cargar();
     });
@@ -468,8 +507,7 @@ function montarKreatorFM() {
     });
 
     /* Solo intento iniciar una vez por documento, nunca al cambiar de sección. */
-    if (preferencia === "cerrada") mostrar("cerrada", "Reproductor cerrado.");
-    else cargar(preferencia !== "pausa");
+    cargar(true);
 }
 
 montarKreatorFM();

@@ -67,7 +67,7 @@ El formulario valida los campos y abre un borrador mediante `mailto`. El visitan
 Uso una sola instancia de la [iFrame API oficial](https://developer.spotify.com/documentation/embeds/references/iframe-api) para las ocho páginas. La [playlist principal](https://open.spotify.com/playlist/2mG0ulfJL233WczJRvLp76) está en `assets/js/music-data.js`. La miniportada local es `assets/img/kreator-fm.png`; el contenido, la portada de Spotify y sus controles pertenecen al Embed. No guardo audio, credenciales ni tokens.
 
 - Para cambiar la selección, edita el enlace público o URI de la primera playlist. Las entradas vacías se ignoran. Si configuras varias, el selector carga la elegida con `loadEntity`.
-- En `muestras` mantengo una selección de identificadores de la playlist. Mezclo esa selección al cargar la página. Los controles de invitados recorren esas pistas, no todo el catálogo de Spotify.
+- Inicio con la playlist oficial para mostrar su portada y la lista de canciones. Los saltos externos de invitados usan la selección mezclada de `muestras`. El botón **Ver playlist completa** vuelve al reproductor de la lista.
 - Al cargar intento reproducir automáticamente. Si el navegador lo bloquea, pulsa el botón de reproducción. Minimizar o pulsar Escape conserva la música. La X pausa y deja los controles en la barra compacta.
 - Spotify aplica sus políticas de privacidad y cookies. Puede ofrecer solo muestras, pedir inicio de sesión o restringir contenido según cuenta, región y navegador. El Embed no siempre informa la causa de una restricción; uso el aviso oficial, la opción de reintento ante fallos de carga y un enlace directo a Spotify.
 
@@ -81,7 +81,9 @@ Sin configurar nada se mantiene el Embed para invitados. Para habilitar cancione
 4. Pulsa **Conectar Spotify Premium** y autoriza. Intento registrar este navegador hasta dos veces. Cuando está listo inicio la playlist y solicito la reproducción aleatoria en ese dispositivo. Si el navegador exige interacción, pulsa Reproducir.
 5. **Desconectar Spotify** vuelve al Embed. Recargar termina la sesión local; no cierra tu cuenta en Spotify. Para retirar la autorización visita [las aplicaciones de tu cuenta](https://www.spotify.com/account/apps/).
 
-En `assets/js/spotify-premium.js` uso OAuth con PKCE y los permisos `streaming` y `user-modify-playback-state`. Los tokens solo se mantienen en memoria. El SDK se carga al autorizar; si Spotify no permite la reproducción, se ofrecen muestras. La reproducción completa requiere una cuenta Premium autorizada, un navegador compatible y acceso al contenido.
+En `assets/js/spotify-premium.js` uso OAuth con PKCE y los permisos `streaming`, `user-modify-playback-state` y `user-read-playback-state`. Los tokens se mantienen solo en memoria. Al conectar, retiro el Embed antes de registrar el navegador. Si tarda en responder, ofrezco los dispositivos disponibles de Spotify Connect. Solo envío la playlist a otro equipo cuando el visitante lo selecciona. Desconectar el control remoto no cierra la aplicación Spotify del otro equipo.
+
+La lista Premium se consulta por páginas desde la Web API. Requiere una cuenta Premium autorizada y acceso al contenido. Si el navegador bloquea el audio automático, reintento al interactuar con la página y mantengo disponible el control de reproducción.
 
 ### Navegación y pruebas
 

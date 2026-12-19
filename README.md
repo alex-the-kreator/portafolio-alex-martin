@@ -67,7 +67,7 @@ El formulario valida los campos y abre un borrador mediante `mailto`. El visitan
 Uso una sola instancia de la [iFrame API oficial](https://developer.spotify.com/documentation/embeds/references/iframe-api) para las ocho páginas. La [playlist principal](https://open.spotify.com/playlist/2mG0ulfJL233WczJRvLp76) está en `assets/js/music-data.js`. La miniportada local es `assets/img/kreator-fm.png`; el contenido, la portada de Spotify y sus controles pertenecen al Embed. No guardo audio, credenciales ni tokens.
 
 - Para cambiar la selección, edita el enlace público o URI de la primera playlist. Las entradas vacías se ignoran. Si configuras varias, el selector carga la elegida con `loadEntity`.
-- Inicio con la playlist oficial para mostrar su portada y la lista de canciones. Los saltos externos de invitados usan la selección mezclada de `muestras`. El botón **Ver playlist completa** vuelve al reproductor de la lista.
+- Para invitados mantengo la playlist oficial montada. **Ver lista** abre el panel sin cambiar la pista. Los saltos de invitados se hacen desde el reproductor de Spotify. Los controles externos anterior y siguiente se habilitan con Premium.
 - Al cargar intento reproducir automáticamente. Si el navegador lo bloquea, pulsa el botón de reproducción. Minimizar o pulsar Escape conserva la música. La X pausa y deja los controles en la barra compacta.
 - Spotify aplica sus políticas de privacidad y cookies. Puede ofrecer solo muestras, pedir inicio de sesión o restringir contenido según cuenta, región y navegador. El Embed no siempre informa la causa de una restricción; uso el aviso oficial, la opción de reintento ante fallos de carga y un enlace directo a Spotify.
 

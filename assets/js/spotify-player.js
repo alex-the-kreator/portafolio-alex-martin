@@ -103,12 +103,6 @@ function favoritaDeSesion() {
 }
 
 function montarKreatorFM() {
-    const muestras = (kreatorMusic.muestras || []).map(id => recursoSpotify("spotify:track:" + id, "track")).filter(Boolean);
-    for (let i = muestras.length - 1; i > 0; i--) {
-        const j = Math.floor(Math.random() * (i + 1));
-        [muestras[i], muestras[j]] = [muestras[j], muestras[i]];
-    }
-    let indice = 0;
     const recursos = [...listasFM];
     const favorita = favoritaDeSesion();
     if (favorita) recursos.unshift(favorita);
@@ -122,7 +116,7 @@ function montarKreatorFM() {
                 <strong>THE KREATOR FM</strong>
                 <span class="fm-dot" aria-hidden="true"></span>
                 <span class="sr-only fm-launch-state"></span>
-                <span aria-hidden="true">+</span>
+                <span class="fm-list" aria-hidden="true">Ver lista</span>
             </button>
             <button class="fm-mini-action" type="button" hidden></button>
         </div>
@@ -143,7 +137,6 @@ function montarKreatorFM() {
             </div>
             <label class="fm-source" hidden>Selección <select class="fm-select"></select></label>
             <div class="fm-embed"></div>
-            <button class="fm-action fm-list" type="button" hidden>Ver playlist completa</button>
             <div class="fm-devices" hidden></div>
             <div class="fm-tracks" hidden aria-label="Canciones de la playlist"></div>
             <p class="fm-status" role="status"></p>
@@ -164,7 +157,6 @@ function montarKreatorFM() {
     const equipos = buscar(".fm-devices");
     const canciones = buscar(".fm-tracks");
     const portada = new URL("assets/img/kreator-fm.png", baseSitio).href;
-    let individual = false;
     let inicioPendiente = true;
     const selector = buscar(".fm-select");
     const accion = buscar(".fm-links .fm-action");
@@ -179,6 +171,7 @@ function montarKreatorFM() {
             const salto = document.createElement("button");
             salto.type = "button";
             salto.className = "fm-icon-button fm-skip";
+            salto.hidden = true;
             salto.dataset.salto = direccion;
             salto.setAttribute("aria-label", "Canción " + direccion);
             salto.innerHTML = '<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M5 5v14l11-7zM17 5h2v14h-2z"/></svg>';
@@ -212,14 +205,15 @@ function montarKreatorFM() {
             error: "Reintentar", espera: "Cancelar" }[modo];
         accion.hidden = !etiqueta;
         rapida.hidden = !etiqueta || modo === "error";
+        lista.hidden = Boolean(premium?.player);
         if (etiqueta) {
             accion.textContent = etiqueta;
-            rapida.textContent = suena ? "Ⅱ" : modo === "espera" ? "■" : "▶";
+            rapida.textContent = suena ? "Ⅱ" : modo === "espera" ? "■" : modo === "activar" ? "▶ Activar" : "▶";
             rapida.setAttribute("aria-label", etiqueta);
         }
         modulo.querySelectorAll(".fm-skip").forEach(b => {
-            b.disabled = !["sonando", "pausa", "activar"].includes(modo) ||
-                (!premium?.player && muestras.length < 2);
+            b.hidden = !premium?.player;
+            b.disabled = !["sonando", "pausa"].includes(modo);
         });
     }
 
@@ -259,7 +253,7 @@ function montarKreatorFM() {
                 ? "Prueba el botón de Spotify. La disponibilidad depende de tu cuenta y región."
                 : "Activa la música cuando quieras.");
         };
-        plazo = setTimeout(sinConfirmar, 4500);
+        plazo = setTimeout(sinConfirmar, manual ? 4500 : 2500);
         try {
             /* resume también inicia una selección nueva sin reiniciar una pista pausada. */
             if (manual) controlador.resume();
@@ -281,10 +275,12 @@ function montarKreatorFM() {
     function desbloquear(evento) {
         if (!inicioPendiente || !controlador || premium?.player || modo === "carga") return;
         if (evento.target.closest?.(".music-player") && !evento.target.closest(".fm-launch")) return;
+        if (evento.type === "keydown" && (evento.repeat || evento.ctrlKey || evento.altKey || evento.metaKey)) return;
         if (!["espera", "activar"].includes(modo)) return;
         inicioPendiente = false;
         reproducir(true);
     }
+    document.addEventListener("pointerup", desbloquear, true);
     document.addEventListener("click", desbloquear, true);
     document.addEventListener("keydown", desbloquear, true);
 
@@ -293,10 +289,6 @@ function montarKreatorFM() {
         /* Si el embed ofrece una muestra, el enlace lleva a la pista, no al inicio de la lista. */
         const pista = recursoSpotify(data.playingURI, "track");
         if (!data.isPaused && !data.isBuffering && data.position > 0) inicioPendiente = false;
-        if (!individual && pista) {
-            const posicion = muestras.findIndex(m => m.id === pista.id);
-            if (posicion >= 0) indice = posicion;
-        }
         if (pista && enlace.href !== pista.url) {
             enlace.href = pista.url;
             enlace.textContent = "Escuchar canción en Spotify ↗";
@@ -304,13 +296,11 @@ function montarKreatorFM() {
         if (data.isBuffering) {
             if (modo === "sonando") {
                 mostrar("espera", "Cargando audio…");
-                plazo = setTimeout(() => mostrar("activar", "Comprueba tu conexión o abre Spotify."), 12000);
+                clearTimeout(plazo);
+                plazo = setTimeout(() => mostrar("activar", "Pulsa Activar música para continuar."), inicioPendiente ? 2500 : 12000);
             }
-        } else if (!data.isPaused && data.playingURI) {
+        } else if (!data.isPaused && data.playingURI && data.position > 0) {
             confirmar();
-        } else if (individual && data.isPaused && modo === "sonando" && muestras.length > 1 &&
-            data.duration > 0 && data.position >= data.duration - 200) {
-            cambiarPista("siguiente");
         } else if (data.isPaused && (modo === "sonando" || modo === "pausando")) {
             clearTimeout(plazo);
             mostrar("pausa", "Música en pausa.");
@@ -324,17 +314,11 @@ function montarKreatorFM() {
             catch { if (actual === premium) aviso.textContent = "Spotify no pudo cambiar la pista."; }
             return;
         }
-        if (muestras.length < 2) return;
-        individual = true;
-        indice = (indice + (direccion === "anterior" ? -1 : 1) + muestras.length) % muestras.length;
-        liberar();
-        cargar(true);
     }
 
     async function cargar(automatico = false) {
-        const seleccion = recursos[selector.selectedIndex];
-        const item = individual && seleccion === listasFM[0] && muestras.length ? muestras[indice] : seleccion;
-        lista.hidden = !individual;
+        const item = recursos[selector.selectedIndex];
+        inicioPendiente = automatico;
         if (!item) {
             mostrar("vacio", "Todavía no hay una selección disponible.");
             return;
@@ -359,7 +343,7 @@ function montarKreatorFM() {
             const destino = document.createElement("div");
             embed.replaceChildren(destino);
             plazo = setTimeout(errorCarga, 15000);
-            api.createController(destino, { uri: item.uri, width: "100%", height: individual ? 152 : 352 }, nuevo => {
+            api.createController(destino, { uri: item.uri, width: "100%", height: 352 }, nuevo => {
                 if (sesion !== solicitud) {
                     nuevo.destroy();
                     return;
@@ -373,9 +357,7 @@ function montarKreatorFM() {
                     if (automatico && modo === "carga") reproducir(false);
                     else if (modo === "carga") mostrar("activar", "Activa la música cuando quieras.");
                 });
-                nuevo.addListener("playback_started", () => {
-                    if (sesion === solicitud) confirmar();
-                });
+                /* Espero el avance real: playback_started puede llegar antes del audio. */
                 nuevo.addListener("playback_update", evento => {
                     if (sesion === solicitud) actualizar(evento);
                 });
@@ -404,7 +386,6 @@ function montarKreatorFM() {
         canciones.replaceChildren();
         modulo.querySelectorAll(".fm-cover").forEach(img => img.src = portada);
         if (volver && !sesion) {
-            individual = false;
             cargar(false);
         }
     }
@@ -430,7 +411,6 @@ function montarKreatorFM() {
         function autorizado() {
             if (premium !== intento) return;
             liberar();
-            lista.hidden = true;
             mostrar("carga", "Preparando Spotify Premium…");
         }
         function elegirEquipo(dispositivos, elegir, refrescar) {
@@ -585,13 +565,11 @@ function montarKreatorFM() {
     rapida.addEventListener("click", actuar);
     buscar(".fm-minimize").addEventListener("click", () => contraer());
     buscar(".fm-close").addEventListener("click", () => contraer(true));
-    function volverALista() {
-        individual = false;
+    /* Abrir o minimizar nunca sustituye la playlist ni reinicia su pista. */
+    selector.addEventListener("change", () => {
         liberar();
         cargar(true);
-    }
-    lista.addEventListener("click", volverALista);
-    selector.addEventListener("change", volverALista);
+    });
     modulo.addEventListener("keydown", evento => {
         if (evento.key === "Escape" && !panel.inert) contraer();
     });

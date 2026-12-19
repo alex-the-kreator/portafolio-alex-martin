@@ -3,11 +3,6 @@
 const kreatorMusic = {
     /* Aquí solo va el Client ID público del Dashboard de Spotify, nunca el secreto. */
     clientId: "0a096ad118c5474b9e9591a300e8d394",
-    /* Selección de la playlist para los controles externos del Embed. */
-    muestras: [
-        "0DMU0QiSypeYxL6BYdxjcy", "6z6zmJ1DpSbfq3G83MtMUw",
-        "2AT8iROs4FQueDv2c8q2KE", "5nvrS9pc935LQuqgXHlzCc"
-    ],
     perfil: "https://open.spotify.com/user/31b5u66xkfbhcjnqwmzdjqs66gyi",
     /* Si añado favoritas con title, artist, uri y category, inicio con una por sesión. */
     favoritas: [],

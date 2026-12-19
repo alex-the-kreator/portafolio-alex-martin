@@ -98,7 +98,7 @@
 .fm-source { gap: .35rem; margin-bottom: .7rem; }
 .fm-select { padding: .5rem .7rem; }
 .fm-embed iframe { display: block; border: 0; width: 100%; border-radius: .8rem; }
-.fm-list, .fm-devices button { width: 100%; margin-top: .5rem; }
+.fm-devices button { width: 100%; margin-top: .5rem; }
 .fm-tracks { max-height: 13rem; overflow-y: auto; border-radius: .8rem; background: var(--tint); }
 .fm-tracks button { display: block; width: 100%; min-height: 44px; padding: .6rem .8rem; color: var(--title); text-align: left; font-size: .85rem; }
 .fm-tracks button:is(:hover, [aria-current="true"]) { color: var(--accent); background: var(--soft); }
@@ -110,7 +110,8 @@
 .fm-mini-action { padding: 0; }
 .fm-mini .fm-launch { flex: 1; min-width: 0; }
 .fm-mini .fm-launch strong { font-size: .8rem; line-height: 1.1; }
-.fm-mini .fm-launch > span:last-child { display: none; }
+.fm-list { color: var(--accent); font-size: .78rem; white-space: nowrap; }
+.music-player[data-estado="activar"] .fm-mini-action { padding-inline: .8rem; white-space: nowrap; }
 .fm-links .inline-link { flex-basis: 100%; justify-content: center; }
 @media (max-width: 365px) {
     .fm-mini .fm-launch strong { display: none; }
